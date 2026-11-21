@@ -1,56 +1,257 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-tema="escuro">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cauã Henrique Cardozo Carneiro Parente - Início</title>
+    <title>Cauã Parente · Início</title>
+    <meta name="description" content="Portfólio de Cauã Henrique Cardozo Carneiro Parente, estudante de Ciência da Computação na CESAR School. Projetos de back-end, sistemas em C, web e jogos.">
+    <meta name="theme-color" content="#1a103c">
+    <meta property="og:title" content="Cauã Parente · Portfólio">
+    <meta property="og:description" content="Estudante de Ciência da Computação na CESAR School. Back-end, sistemas, web e jogos.">
+    <meta property="og:image" content="assets/foto.jpg">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234a2f8c'/><text x='16' y='22' font-family='Arial' font-weight='700' font-size='17' fill='white' text-anchor='middle'>C</text></svg>">
+    <script>(function(d){var t='escuro',m=matchMedia('(prefers-reduced-motion: reduce)').matches?'reduzido':'completo';try{if(localStorage.getItem('theme')==='claro')t='claro';var s=localStorage.getItem('movimento');if(s==='completo'||s==='reduzido')m=s}catch(e){}d.dataset.tema=t;d.dataset.movimento=m;d.classList.add('js')})(document.documentElement)</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
-<body class="modo-escuro">
-    <header>
-        <h1>Cauã Henrique Cardozo Carneiro Parente</h1>
-        <nav>
-            <ul>
-                <li><a href="index.html" class="fica-colorido">Início</a></li>
-                <li><a href="portfolio.html">Portfólio</a></li>
-                <li><a href="biografia.html">Biografia</a></li>
-            </ul>
-            <div class="botoes">
-                <button id="botao-de-troca" title="Alternar Modo">
-                    <span class="icones">
-                        <svg class="icone-sol" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.25a.75.75 0 01.75.75v2.25a.75.75 0 01-1.5 0V3a.75.75 0 01.75-.75zM7.5 12a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0zM18.894 6.106a.75.75 0 010 1.06l-1.591 1.59a.75.75 0 11-1.06-1.06l1.59-1.59a.75.75 0 011.06 0zM21.75 12a.75.75 0 01-.75.75h-2.25a.75.75 0 010-1.5H21a.75.75 0 01.75.75zM17.834 18.894a.75.75 0 01-1.06 0l-1.59-1.591a.75.75 0 111.06-1.06l1.59 1.59a.75.75 0 010 1.06zM12 21.75a.75.75 0 01-.75-.75v-2.25a.75.75 0 011.5 0V21a.75.75 0 01-.75-.75zM5.106 17.834a.75.75 0 010-1.06l1.591-1.59a.75.75 0 011.06 1.06l-1.59 1.59a.75.75 0 01-1.06 0zM3 12a.75.75 0 01.75-.75h2.25a.75.75 0 010 1.5H3.75A.75.75 0 013 12zM6.106 5.106a.75.75 0 011.06 0l1.59 1.591a.75.75 0 01-1.06 1.06L5.106 6.166a.75.75 0 010-1.06z"></path></svg>
-                        <svg class="icone-lua" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M9.528 1.718a.75.75 0 01.162.819A8.97 8.97 0 009 6a9 9 0 009 9 8.97 8.97 0 003.463-.69a.75.75 0 01.981.98 10.503 10.503 0 01-9.694 6.46c-5.799 0-10.5-4.701-10.5-10.5 0-3.51 1.713-6.638 4.398-8.495a.75.75 0 01.82.161z" clip-rule="evenodd"></path></svg>
-                    </span>
-                </button>
-                <button id="falar" title="Lê a página"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg></button>
-            </div>
-        </nav>
+<body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <div class="progresso" aria-hidden="true"></div>
+
+    <header class="cabecalho">
+        <div class="container">
+            <a class="marca" href="index.html" aria-label="Cauã Parente, página inicial">
+                <span class="marca-logo" aria-hidden="true">C</span>
+                <span class="marca-texto">caua<span>.</span>parente</span>
+            </a>
+            <nav class="navegacao" aria-label="Principal">
+                <ul class="menu" id="menu">
+                    <li><a href="index.html" aria-current="page">Início</a></li>
+                    <li><a href="portfolio.html">Projetos</a></li>
+                    <li><a href="certificados.html">Certificados</a></li>
+                    <li><a href="biografia.html">Sobre mim</a></li>
+                    <li><a href="index.html#contato">Contato</a></li>
+                </ul>
+                <div class="botoes">
+                    <button type="button" class="botao-icone" id="botao-de-troca" aria-label="Ativar modo claro" data-dica="Modo claro (T)">
+                        <span class="icones-tema">
+                            <svg class="icone icone-sol" aria-hidden="true"><use href="#i-sol"></use></svg>
+                            <svg class="icone icone-lua" aria-hidden="true"><use href="#i-lua"></use></svg>
+                        </span>
+                    </button>
+                    <button type="button" class="botao-icone" id="botao-movimento" aria-pressed="true" aria-label="Reduzir animações" data-dica="Reduzir animações (A)">
+                        <svg class="icone" aria-hidden="true"><use href="#i-brilho"></use></svg>
+                    </button>
+                    <button type="button" class="botao-icone" id="falar" aria-pressed="false" aria-label="Ler a página em voz alta" data-dica="Ouvir a página">
+                        <svg class="icone" aria-hidden="true"><use href="#i-som"></use></svg>
+                    </button>
+                    <button type="button" class="botao-icone botao-menu" id="botao-menu" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+                        <svg class="icone" aria-hidden="true"><use href="#i-menu"></use></svg>
+                    </button>
+                </div>
+            </nav>
+        </div>
     </header>
-    <main>
-        <section id="apresentacao">
-            <div class="texto-de-apresentacao">
-                <h2>Opa, Iaê! Meu nome é <span class="deixar-colorido">Cauã Henrique Cardozo Carneiro Parente</span></h2>
-                <p class="subtitulo">Eu sou estudante de Ciência da computação na CESAR School. Seja Bem-vindo(a) ao meu site portifólio, onde eu compartilho sobre mim e meus projetos.</p>
+
+    <main id="conteudo" tabindex="-1">
+        <section class="hero" aria-labelledby="titulo-hero">
+            <canvas id="constelacao" aria-hidden="true"></canvas>
+            <div class="container">
+                <div>
+                    <p class="saudacao">Opa, iaê! 👋 Meu nome é</p>
+                    <h1 id="titulo-hero" data-animar-titulo>Cauã Henrique Cardozo Carneiro <span class="nome-destaque">Parente</span></h1>
+                    <p class="funcao" aria-label="Desenvolvedor back-end, programador de sistemas em C, criador de jogos e estudante de finlandês">
+                        <span class="prompt" aria-hidden="true">&gt;</span>
+                        <span id="digitado" aria-hidden="true" data-frases='["Desenvolvedor back-end","Programador de sistemas em C","Criador de jogos","Estudante de finlandês","Sempre construindo algo novo"]'>Desenvolvedor back-end</span><span class="cursor" aria-hidden="true"></span>
+                    </p>
+                    <p class="subtitulo">Sou estudante de Ciência da Computação na <strong>CESAR School</strong>, em Recife. Reuni aqui os projetos que criei e aqueles de que participei, desde um shell e um escalonador de processos em C até sistemas web desenvolvidos para clientes reais.</p>
+                    <div class="acoes">
+                        <a class="botao botao-primario" href="portfolio.html">
+                            Ver os <span data-total-projetos>21</span> projetos
+                            <svg class="icone" aria-hidden="true"><use href="#i-seta"></use></svg>
+                        </a>
+                        <a class="botao botao-secundario" href="#contato">
+                            <svg class="icone" aria-hidden="true"><use href="#i-email"></use></svg>
+                            Fale comigo
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="foto-moldura">
+                        <img src="assets/foto.jpg" alt="Foto de Cauã de perfil, sorrindo, de óculos e camisa social escura" width="405" height="456">
+                    </div>
+                    <span class="selo-flutuante" aria-hidden="true">Python</span>
+                    <span class="selo-flutuante" aria-hidden="true">Unity · C#</span>
+                    <span class="selo-flutuante" aria-hidden="true">C</span>
+                    <div class="terminal" aria-label="Resumo: moro em Olinda, curso Ciência da Computação, foco em back-end, sistemas e jogos, e estudo MySQL, redes e finlandês" role="img">
+                        <div class="terminal-barra" aria-hidden="true"><i></i><i></i><i></i><span>~/caua</span></div>
+<pre class="terminal-corpo" aria-hidden="true"><span class="linha" style="--i:0"><span class="p">$</span> whoami</span><span class="linha" style="--i:1"><span class="c">local  </span> Olinda, PE</span><span class="linha" style="--i:2"><span class="c">curso  </span> Ciência da Computação</span><span class="linha" style="--i:3"><span class="c">foco   </span> back-end · sistemas · jogos</span><span class="linha" style="--i:4"><span class="c">agora  </span> MySQL · redes · finlandês</span></pre>
+                    </div>
+                </div>
             </div>
-            <div class="minha-foto">
-                <img src="Imagens/MinhaFoto.jpg" alt="Minha foto">
+        </section>
+
+        <div class="faixa" aria-hidden="true">
+            <div class="faixa-trilho">
+                <span>Python</span><span>Java</span><span>C</span><span>C++</span><span>C#</span><span>JavaScript</span><span>TypeScript</span><span>SQL</span><span>Django</span><span>FastAPI</span><span>React</span><span>Unity</span><span>Raylib</span><span>Arduino</span><span>MySQL</span><span>PostgreSQL</span><span>Docker</span><span>Git</span><span>Linux</span>
+                <span class="copia">Python</span><span class="copia">Java</span><span class="copia">C</span><span class="copia">C++</span><span class="copia">C#</span><span class="copia">JavaScript</span><span class="copia">TypeScript</span><span class="copia">SQL</span><span class="copia">Django</span><span class="copia">FastAPI</span><span class="copia">React</span><span class="copia">Unity</span><span class="copia">Raylib</span><span class="copia">Arduino</span><span class="copia">MySQL</span><span class="copia">PostgreSQL</span><span class="copia">Docker</span><span class="copia">Git</span><span class="copia">Linux</span>
+            </div>
+            <div class="faixa-trilho reverso">
+                <span>Back-end</span><span>Sistemas operacionais</span><span>Banco de dados</span><span>Desenvolvimento de jogos</span><span>Open source</span><span>Inteligência artificial</span><span>Segurança</span><span>Acessibilidade</span>
+                <span class="copia">Back-end</span><span class="copia">Sistemas operacionais</span><span class="copia">Banco de dados</span><span class="copia">Desenvolvimento de jogos</span><span class="copia">Open source</span><span class="copia">Inteligência artificial</span><span class="copia">Segurança</span><span class="copia">Acessibilidade</span>
+            </div>
+        </div>
+
+        <section class="numeros" aria-label="Números do portfólio">
+            <div class="container">
+                <ul class="revelar">
+                    <li><strong data-numero="total" data-contar>21</strong><span>projetos publicados</span></li>
+                    <li><strong data-numero="equipe" data-contar>7</strong><span>projetos em colaboração</span></li>
+                    <li><strong data-numero="certificados" data-contar>18</strong><span>certificados</span></li>
+                    <li><strong><span data-numero="horas" data-contar>132</span>&#8239;h</strong><span>em cursos e eventos</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="secao" aria-labelledby="titulo-destaques">
+            <div class="container">
+                <div class="cabeca-secao">
+                    <div>
+                        <p class="rotulo">01 · destaques</p>
+                        <h2 class="titulo-secao" id="titulo-destaques">Projetos em <span class="deixar-colorido">destaque</span></h2>
+                        <p class="texto-secao">Estes são os trabalhos mais completos que desenvolvi, alguns individualmente e outros em equipe, tanto para disciplinas quanto para clientes reais.</p>
+                    </div>
+                    <a class="link-seta" href="portfolio.html">Ver todos os projetos <svg class="icone" aria-hidden="true"><use href="#i-seta"></use></svg></a>
+                </div>
+                <ul class="grade-projetos grade-destaques revelar" id="destaques">
+                    <noscript><li>Ative o JavaScript para ver os destaques ou acesse <a href="https://github.com/CauaParente05?tab=repositories">meu GitHub</a>.</li></noscript>
+                </ul>
+            </div>
+        </section>
+
+        <section class="secao" aria-labelledby="titulo-certificados">
+            <div class="container">
+                <div class="cabeca-secao">
+                    <div>
+                        <p class="rotulo">02 · certificações</p>
+                        <h2 class="titulo-secao" id="titulo-certificados">Aprendizado <span class="deixar-colorido">comprovado</span></h2>
+                        <p class="texto-secao">Cursos, eventos e exames de idioma. Sempre que o emissor oferece uma página de verificação, o certificado traz um link para ela.</p>
+                    </div>
+                    <a class="link-seta" href="certificados.html">Ver todos os certificados <svg class="icone" aria-hidden="true"><use href="#i-seta"></use></svg></a>
+                </div>
+                <ul class="grade-projetos grade-destaques revelar" id="certificados-destaque">
+                    <noscript><li>Ative o JavaScript para ver os certificados.</li></noscript>
+                </ul>
+            </div>
+        </section>
+
+        <section class="secao" aria-labelledby="titulo-stack">
+            <div class="container">
+                <p class="rotulo">03 · ferramentas</p>
+                <h2 class="titulo-secao" id="titulo-stack">Com o que eu <span class="deixar-colorido">trabalho</span></h2>
+                <p class="texto-secao">Estas são as tecnologias que já usei em projetos, disciplinas e estudos. Unity e C#, por exemplo, foram a base do jogo CESAR 30 anos, desenvolvido com a FORJA Game Studio.</p>
+                <div class="stack revelar">
+                    <div class="stack-bloco cartao-vivo">
+                        <h3><svg class="icone" aria-hidden="true"><use href="#i-codigo"></use></svg>Linguagens</h3>
+                        <ul class="tags">
+                            <li>Python</li><li>Java</li><li>C</li><li>C++</li><li>C#</li><li>JavaScript</li><li>TypeScript</li><li>SQL</li><li>HTML e CSS</li>
+                        </ul>
+                    </div>
+                    <div class="stack-bloco cartao-vivo">
+                        <h3><svg class="icone" aria-hidden="true"><use href="#i-camadas"></use></svg>Frameworks e bibliotecas</h3>
+                        <ul class="tags">
+                            <li>Django</li><li>FastAPI</li><li>React</li><li>Raylib</li><li>Unity</li><li>Arduino</li><li>pthreads</li><li>OpenMP</li>
+                        </ul>
+                    </div>
+                    <div class="stack-bloco cartao-vivo">
+                        <h3><svg class="icone" aria-hidden="true"><use href="#i-ferramenta"></use></svg>Dados e ferramentas</h3>
+                        <ul class="tags">
+                            <li>MySQL</li><li>PostgreSQL</li><li>Git</li><li>GitHub</li><li>Docker</li><li>Azure</li><li>Figma</li><li>Linux e WSL</li>
+                        </ul>
+                    </div>
+                    <div class="stack-bloco cartao-vivo">
+                        <h3><svg class="icone" aria-hidden="true"><use href="#i-globo"></use></svg>Idiomas</h3>
+                        <ul class="idiomas">
+                            <li><strong>Português</strong><span>nativo</span></li>
+                            <li><strong>Inglês</strong><span>B2 · Cambridge</span></li>
+                            <li><strong>Finlandês</strong><span class="aprendendo-agora">em aprendizado</span></li>
+                        </ul>
+                    </div>
+                </div>
+                <p class="aprendendo revelar"><strong>Estudando agora:</strong> bancos de dados relacionais (modelagem, SQL e normalização), infraestrutura de redes e finlandês. Em paralelo, continuo aprofundando Python e orientação a objetos.</p>
+            </div>
+        </section>
+
+        <section class="secao" id="contato" aria-labelledby="titulo-contato">
+            <div class="container">
+                <div class="contato-caixa revelar">
+                    <div>
+                        <p class="rotulo">04 · contato</p>
+                        <h2 id="titulo-contato">Vamos conversar?</h2>
+                        <p>Se quiser conversar sobre projetos, oportunidades ou tecnologia, é só me chamar por e-mail ou pelo LinkedIn.</p>
+                    </div>
+                    <ul class="contato-lista">
+                        <li class="contato-item">
+                            <svg class="icone" aria-hidden="true"><use href="#i-email"></use></svg>
+                            <a href="mailto:cauahenriqueccpar@gmail.com"><small>E-mail</small>cauahenriqueccpar@gmail.com</a>
+                            <button type="button" class="botao-copiar" data-copiar="cauahenriqueccpar@gmail.com" aria-label="Copiar endereço de e-mail">
+                                <svg class="icone" aria-hidden="true"><use href="#i-copiar"></use></svg>Copiar
+                            </button>
+                        </li>
+                        <li class="contato-item">
+                            <svg class="icone icone-cheio" aria-hidden="true"><use href="#i-linkedin"></use></svg>
+                            <a href="https://www.linkedin.com/in/cauaparente/" target="_blank" rel="noopener noreferrer"><small>LinkedIn</small>in/cauaparente<span class="sr-only"> (abre em nova aba)</span></a>
+                        </li>
+                        <li class="contato-item">
+                            <svg class="icone icone-cheio" aria-hidden="true"><use href="#i-github"></use></svg>
+                            <a href="https://github.com/CauaParente05" target="_blank" rel="noopener noreferrer"><small>GitHub</small>@CauaParente05<span class="sr-only"> (abre em nova aba)</span></a>
+                        </li>
+                    </ul>
+                </div>
             </div>
         </section>
     </main>
-    <footer>
-         <div class="links-das-redessociais">
-        <a href="https://github.com/CauaParente05" target="_blank" title="GitHub">
-            <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>
-        </a>
-        <a href="https://www.linkedin.com/in/cauaparente/" target="_blank" title="LinkedIn">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 114.75 6.5 1.75 1.75 0 016.5 8.25zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93-.94 0-1.62.61-1.62 1.93V19h-3v-9h2.9v1.3a3.11 3.11 0 012.7-1.4c1.55 0 3.38.99 3.38 3.5z"></path></svg>
-        </a>
-        <a href="mailto:cauahenriqueccpar@gmail.com" target="_blank" title="Email">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6zm-2 0l-8 5-8-5h16zm0 12H4V8l8 5 8-5v10z"></path></svg>
-        </a>
-    </div>
-        <p>&copy; 2025 Cauã Henrique Cardozo Carneiro Parente. Todos os direitos reservados.</p>
+
+    <footer class="rodape">
+        <div class="container">
+            <ul class="redes">
+                <li><a href="https://github.com/CauaParente05" target="_blank" rel="noopener noreferrer" aria-label="GitHub (abre em nova aba)" data-dica="GitHub"><svg class="icone icone-cheio" aria-hidden="true"><use href="#i-github"></use></svg></a></li>
+                <li><a href="https://www.linkedin.com/in/cauaparente/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (abre em nova aba)" data-dica="LinkedIn"><svg class="icone icone-cheio" aria-hidden="true"><use href="#i-linkedin"></use></svg></a></li>
+                <li><a href="mailto:cauahenriqueccpar@gmail.com" aria-label="Enviar e-mail" data-dica="E-mail"><svg class="icone" aria-hidden="true"><use href="#i-email"></use></svg></a></li>
+            </ul>
+            <p class="rodape-dica"><button type="button" class="botao-texto" data-abrir-atalhos>Atalhos de teclado</button> · pressione <kbd>?</kbd></p>
+            <p>&copy; <span data-ano>2026</span> Cauã Henrique Cardozo Carneiro Parente</p>
+        </div>
     </footer>
+
+    <button type="button" class="voltar-topo" aria-label="Voltar ao topo" title="Voltar ao topo">
+        <svg class="icone" aria-hidden="true"><use href="#i-topo"></use></svg>
+    </button>
+
+    <dialog class="dialogo" id="atalhos" aria-labelledby="titulo-atalhos">
+        <div class="dialogo-cabeca">
+            <h2 id="titulo-atalhos">Atalhos de teclado</h2>
+            <button type="button" class="botao-icone" data-fechar aria-label="Fechar"><svg class="icone" aria-hidden="true"><use href="#i-fechar"></use></svg></button>
+        </div>
+        <div class="dialogo-corpo">
+            <dl>
+                <dt><kbd>T</kbd></dt><dd>Alternar entre modo claro e escuro</dd>
+                <dt><kbd>A</kbd></dt><dd>Ativar ou reduzir as animações</dd>
+                <dt><kbd>/</kbd></dt><dd>Buscar projetos (na página Projetos)</dd>
+                <dt><kbd>Esc</kbd></dt><dd>Fechar menus, diálogos ou limpar a busca</dd>
+                <dt><kbd>Tab</kbd></dt><dd>Navegar entre links e botões</dd>
+                <dt><kbd>?</kbd></dt><dd>Abrir esta ajuda</dd>
+            </dl>
+            <p class="dialogo-nota">Dica: o botão de alto-falante, no topo, lê a página em voz alta; para interromper, basta clicar nele de novo. Além disso, talvez exista um código secreto de fliperama escondido por aqui: ↑↑↓↓←→←→BA.</p>
+        </div>
+    </dialog>
+
     <script src="script.js"></script>
+    <script src="animacoes.js"></script>
+    <script src="projetos.js"></script>
+    <script src="certificados.js"></script>
 </body>
 </html>

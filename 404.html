@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="escuro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página não encontrada · Cauã Parente</title>
+    <meta name="description" content="Página não encontrada.">
+    <meta name="theme-color" content="#1a103c">
+    <meta property="og:title" content="Cauã Parente · Portfólio">
+    <meta property="og:description" content="Estudante de Ciência da Computação na CESAR School. Back-end, sistemas, web e jogos.">
+    <meta property="og:image" content="assets/foto.jpg">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234a2f8c'/><text x='16' y='22' font-family='Arial' font-weight='700' font-size='17' fill='white' text-anchor='middle'>C</text></svg>">
+    <script>(function(d){var t='escuro',m=matchMedia('(prefers-reduced-motion: reduce)').matches?'reduzido':'completo';try{if(localStorage.getItem('theme')==='claro')t='claro';var s=localStorage.getItem('movimento');if(s==='completo'||s==='reduzido')m=s}catch(e){}d.dataset.tema=t;d.dataset.movimento=m;d.classList.add('js')})(document.documentElement)</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <div class="progresso" aria-hidden="true"></div>
+
+    <header class="cabecalho">
+        <div class="container">
+            <a class="marca" href="index.html" aria-label="Cauã Parente, página inicial">
+                <span class="marca-logo" aria-hidden="true">C</span>
+                <span class="marca-texto">caua<span>.</span>parente</span>
+            </a>
+            <nav class="navegacao" aria-label="Principal">
+                <ul class="menu" id="menu">
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="portfolio.html">Projetos</a></li>
+                    <li><a href="certificados.html">Certificados</a></li>
+                    <li><a href="biografia.html">Sobre mim</a></li>
+                    <li><a href="index.html#contato">Contato</a></li>
+                </ul>
+                <div class="botoes">
+                    <button type="button" class="botao-icone" id="botao-de-troca" aria-label="Ativar modo claro" data-dica="Modo claro (T)">
+                        <span class="icones-tema">
+                            <svg class="icone icone-sol" aria-hidden="true"><use href="#i-sol"></use></svg>
+                            <svg class="icone icone-lua" aria-hidden="true"><use href="#i-lua"></use></svg>
+                        </span>
+                    </button>
+                    <button type="button" class="botao-icone" id="botao-movimento" aria-pressed="true" aria-label="Reduzir animações" data-dica="Reduzir animações (A)">
+                        <svg class="icone" aria-hidden="true"><use href="#i-brilho"></use></svg>
+                    </button>
+                    <button type="button" class="botao-icone" id="falar" aria-pressed="false" aria-label="Ler a página em voz alta" data-dica="Ouvir a página">
+                        <svg class="icone" aria-hidden="true"><use href="#i-som"></use></svg>
+                    </button>
+                    <button type="button" class="botao-icone botao-menu" id="botao-menu" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+                        <svg class="icone" aria-hidden="true"><use href="#i-menu"></use></svg>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main id="conteudo" tabindex="-1">
+        <section class="erro">
+            <div class="container">
+                <p class="erro-codigo" aria-hidden="true">404</p>
+                <h1>Game over: página não encontrada</h1>
+                <p>O endereço que você tentou acessar não existe ou mudou de lugar. Sem problema: escolha uma fase para continuar.</p>
+                <div class="acoes">
+                    <a class="botao botao-primario" href="index.html">Voltar ao início</a>
+                    <a class="botao botao-secundario" href="portfolio.html">Ver projetos</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <div class="container">
+            <ul class="redes">
+                <li><a href="https://github.com/CauaParente05" target="_blank" rel="noopener noreferrer" aria-label="GitHub (abre em nova aba)" data-dica="GitHub"><svg class="icone icone-cheio" aria-hidden="true"><use href="#i-github"></use></svg></a></li>
+                <li><a href="https://www.linkedin.com/in/cauaparente/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (abre em nova aba)" data-dica="LinkedIn"><svg class="icone icone-cheio" aria-hidden="true"><use href="#i-linkedin"></use></svg></a></li>
+                <li><a href="mailto:cauahenriqueccpar@gmail.com" aria-label="Enviar e-mail" data-dica="E-mail"><svg class="icone" aria-hidden="true"><use href="#i-email"></use></svg></a></li>
+            </ul>
+            <p class="rodape-dica"><button type="button" class="botao-texto" data-abrir-atalhos>Atalhos de teclado</button> · pressione <kbd>?</kbd></p>
+            <p>&copy; <span data-ano>2026</span> Cauã Henrique Cardozo Carneiro Parente</p>
+        </div>
+    </footer>
+
+    <button type="button" class="voltar-topo" aria-label="Voltar ao topo" title="Voltar ao topo">
+        <svg class="icone" aria-hidden="true"><use href="#i-topo"></use></svg>
+    </button>
+
+    <dialog class="dialogo" id="atalhos" aria-labelledby="titulo-atalhos">
+        <div class="dialogo-cabeca">
+            <h2 id="titulo-atalhos">Atalhos de teclado</h2>
+            <button type="button" class="botao-icone" data-fechar aria-label="Fechar"><svg class="icone" aria-hidden="true"><use href="#i-fechar"></use></svg></button>
+        </div>
+        <div class="dialogo-corpo">
+            <dl>
+                <dt><kbd>T</kbd></dt><dd>Alternar entre modo claro e escuro</dd>
+                <dt><kbd>A</kbd></dt><dd>Ativar ou reduzir as animações</dd>
+                <dt><kbd>/</kbd></dt><dd>Buscar projetos (na página Projetos)</dd>
+                <dt><kbd>Esc</kbd></dt><dd>Fechar menus, diálogos ou limpar a busca</dd>
+                <dt><kbd>Tab</kbd></dt><dd>Navegar entre links e botões</dd>
+                <dt><kbd>?</kbd></dt><dd>Abrir esta ajuda</dd>
+            </dl>
+            <p class="dialogo-nota">Dica: o botão de alto-falante, no topo, lê a página em voz alta; para interromper, basta clicar nele de novo. Além disso, talvez exista um código secreto de fliperama escondido por aqui: ↑↑↓↓←→←→BA.</p>
+        </div>
+    </dialog>
+
+    <script src="script.js"></script>
+    <script src="animacoes.js"></script>
+</body>
+</html>
