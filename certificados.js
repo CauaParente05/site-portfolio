@@ -170,10 +170,15 @@ function formatarHoras(h) {
     return minutos ? `${inteiras} h ${minutos} min` : `${inteiras} h`;
 }
 
+// Escapa texto antes de ir para o HTML, inclusive aspas (para valer dentro de atributos)
 function textoSeguro(texto) {
-    const div = document.createElement('div');
-    div.textContent = texto;
-    return div.innerHTML;
+    return String(texto ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+}
+
+// Links de verificação precisam ser https; qualquer outro esquema vira "#"
+function linkCert(url) {
+    try { if (new URL(url).protocol === 'https:') return textoSeguro(url); } catch { /* endereço inválido */ }
+    return '#';
 }
 
 function iconeCert(id, classe = 'icone') {
@@ -196,7 +201,7 @@ function criarCertificado(c, nivelTitulo = 'h3', indice = 0) {
 
     let verificacao;
     if (c.verificar) {
-        verificacao = `<a class="botao-projeto" href="${c.verificar}" target="_blank" rel="noopener noreferrer">${iconeCert('i-selo')}Verificar${externo}</a>`;
+        verificacao = `<a class="botao-projeto" href="${linkCert(c.verificar)}" target="_blank" rel="noopener noreferrer">${iconeCert('i-selo')}Verificar${externo}</a>`;
     } else {
         verificacao = `<span class="cert-sob-pedido">${iconeCert('i-cadeado')}Disponível sob solicitação</span>`;
     }
@@ -206,7 +211,7 @@ function criarCertificado(c, nivelTitulo = 'h3', indice = 0) {
             <summary>Ver os ${c.cursos.length} cursos da trilha</summary>
             <ul>${c.cursos.map(cur => `
                 <li>
-                    <a href="${cur.verificar}" target="_blank" rel="noopener noreferrer">${textoSeguro(cur.titulo)}<span class="sr-only"> (abre em nova aba)</span></a>
+                    <a href="${linkCert(cur.verificar)}" target="_blank" rel="noopener noreferrer">${textoSeguro(cur.titulo)}<span class="sr-only"> (abre em nova aba)</span></a>
                     <span>${formatarHoras(cur.horas)} · ${dataCertificado(cur.data)}</span>
                 </li>`).join('')}
             </ul>

@@ -17,6 +17,7 @@ const CATEGORIAS = {
 const PROJETOS = [
     {
         titulo: 'HEALTH-SEC · Sala de Vacina',
+        demos: [{"tipo": "video", "rotulo": "Assistir", "src": "midia/health-sec.mp4", "capa": "midia/health-sec.webp", "legenda": "Execução local com o banco MySQL e os dados de teste do próprio projeto: dashboard estatístico, estoque por lote e as funções da Etapa 05 rodando no banco."}],
         descricao: 'Sistema de gestão da sala de vacina de uma UBS, integrado a um banco MySQL. Reúne CRUDs, funções, procedures, triggers, views e um dashboard estatístico com 8 indicadores e gráficos em SVG desenhados à mão.',
         contexto: 'Projeto acadêmico em equipe · Banco de Dados',
         categoria: 'web',
@@ -28,6 +29,7 @@ const PROJETOS = [
     },
     {
         titulo: 'SENSE · SEBRAE-PE',
+        demos: [{"tipo": "video", "rotulo": "Assistir", "src": "midia/sense.mp4", "capa": "midia/sense.webp", "legenda": "Execução local com Docker e os clientes fictícios que a própria API cria: login, dashboard de saúde dos clientes, fila priorizada, alertas e o Mini Sebrae."}],
         descricao: 'MVP de inteligência de dados que calcula o Customer Health Score de forma preditiva, identifica risco de churn e prioriza o atendimento da equipe de CX em um dashboard reativo.',
         contexto: 'Projeto em equipe para o SEBRAE-PE',
         categoria: 'web',
@@ -39,6 +41,7 @@ const PROJETOS = [
     },
     {
         titulo: 'JC REC.O · Jornal do Commercio',
+        demos: [{"tipo": "video", "rotulo": "Assistir", "src": "midia/jc-reco.mp4", "capa": "midia/jc-reco.webp", "legenda": "Gravação de uma execução local do projeto, com conteúdo de exemplo cadastrado para a demonstração."}],
         descricao: 'Sistema de recomendação de notícias criado para o Jornal do Commercio. O objetivo é encurtar o caminho do leitor até o conteúdo que procura e tornar o layout mais convidativo.',
         contexto: 'Projeto em equipe · CESAR School, Projetos 2',
         categoria: 'web',
@@ -50,17 +53,18 @@ const PROJETOS = [
     },
     {
         titulo: 'SushiEmCasa',
+        demos: [{"tipo": "video", "rotulo": "Assistir", "src": "midia/sushiemcasa.mp4", "capa": "midia/sushiemcasa.webp", "legenda": "Gravação de uma execução local do projeto, com conteúdo de exemplo cadastrado para a demonstração."}],
         descricao: 'Aplicação web de delivery de sushi desenvolvida para uma cliente real, com cardápio, agenda de disponibilidade, acompanhamento de pedidos e um painel para a administradora.',
         contexto: 'Projeto em equipe para cliente real',
         categoria: 'web',
         papel: 'colaborador',
         tags: ['Python', 'Django', 'PostgreSQL', 'Azure'],
         repo: 'https://github.com/jarthur-duarte/SushiEmCasa',
-        demo: 'https://sushiemcasa-atgpdfcggsdccvbs.brazilsouth-01.azurewebsites.net/',
         data: '2026-10'
     },
     {
         titulo: 'Revitaliza Recife',
+        demos: [{"tipo": "jogo", "rotulo": "Jogar", "src": "jogos/revitaliza/", "capa": "midia/revitaliza.webp", "proporcao": "1280 / 720", "legenda": "O código original em C foi compilado para WebAssembly. Use o mouse nos menus e Espaço para rolar o dado."}, {"tipo": "imagem", "rotulo": "Avatares", "src": "midia/revitaliza-avatares.webp", "legenda": "Escolha de avatar: Frevo, Manguebeat, Monumento ou Tecnologia."}],
         descricao: 'Jogo de tabuleiro digital no estilo Monopoly, ambientado na revitalização do Recife Antigo e do Porto Digital. O tabuleiro é uma lista duplamente encadeada circular, as cartas ficam em uma tabela hash e o ranking final é ordenado com Insertion Sort.',
         contexto: 'Projeto em equipe · CESAR School, Algoritmos e Estruturas de Dados',
         categoria: 'jogos',
@@ -83,6 +87,7 @@ const PROJETOS = [
     },
     {
         titulo: 'Metroid Leveling',
+        demos: [{"tipo": "jogo", "rotulo": "Jogar", "src": "jogos/metroid/", "capa": "midia/metroid.webp", "proporcao": "1000 / 600", "legenda": "O código original em C foi compilado para WebAssembly. Controles: A e D andam, W pula, Espaço ataca."}, {"tipo": "imagem", "rotulo": "Introdução", "src": "midia/metroid-intro.webp", "legenda": "Abertura do jogo, que conta a origem dos portais."}],
         descricao: 'Demo de um jogo de plataforma inspirado em Hollow Knight, com a estética de Solo Leveling. O jogador controla Helena, que investiga os portais responsáveis por trazer monstros ao mundo.',
         contexto: 'Projeto acadêmico em equipe',
         categoria: 'jogos',
@@ -93,6 +98,7 @@ const PROJETOS = [
     },
     {
         titulo: 'Brasilino',
+        demos: [{"tipo": "video", "rotulo": "Ver o PR", "src": "midia/brasilino-pr.mp4", "capa": "midia/brasilino-pr.webp", "legenda": "Alterações do pull request #112, aceito no repositório oficial."}],
         descricao: 'Biblioteca que permite programar Arduino com comandos em português. Contribuí com o tipo "frase" (String) e com funções avançadas de Serial, e o pull request foi aceito no repositório oficial.',
         contexto: 'Contribuição open source · PR #112 aceito',
         categoria: 'jogos',
@@ -106,6 +112,7 @@ const PROJETOS = [
     },
     {
         titulo: 'Caça as Estrelas',
+        demos: [{"tipo": "video", "rotulo": "Assistir", "src": "midia/caca-estrelas.mp4", "capa": "midia/caca-estrelas.webp", "legenda": "Site do projeto, com a proposta do jogo e a foto do protótipo físico."}],
         descricao: 'Jogo figital pensado para incluir pessoas com deficiência motora. O controle é feito pelo sopro, um recurso comum em fisioterapia, captado por sensores de pressão e exibido em uma tela LCD.',
         contexto: 'CESAR School · Projetos 1',
         categoria: 'jogos',
@@ -118,6 +125,7 @@ const PROJETOS = [
     },
     {
         titulo: 'Algoritmo do Banqueiro',
+        demos: [{"tipo": "terminal", "rotulo": "Ver executando", "sessao": "banqueiro", "previa": ["$ ./banker 10 5 7", "Processamento concluido! Cheque o result.txt.", "$ cat result.txt", "Allocate to customer 0 the resources 0 1 0", "Allocate to customer 1 the resources 2 0 0"], "legenda": "Execução real com 5 clientes e 3 tipos de recurso, incluindo uma requisição negada por estado inseguro."}],
         descricao: 'Implementação do Algoritmo do Banqueiro para prevenção de deadlocks, com entrada por arquivos e log de cada requisição, liberação e estado do sistema.',
         contexto: 'CESAR School · Sistemas Operacionais',
         categoria: 'sistemas',
@@ -128,6 +136,7 @@ const PROJETOS = [
     },
     {
         titulo: 'Sincronização no Metrô',
+        demos: [{"tipo": "terminal", "rotulo": "Ver executando", "sessao": "sincronizacao", "previa": ["$ ./sync_car", "Cenario 1: passageiros chegam antes do vagao", "  [OK] ninguem embarca antes de o vagao chegar", "  [OK] vagao so retorna depois de todos sentados"], "legenda": "Execução real dos cenários de teste de sincronização."}],
         descricao: 'Simulação do embarque em um metrô, sincronizada com threads POSIX e variáveis de condição para evitar condições de corrida.',
         contexto: 'CESAR School · Sistemas Operacionais',
         categoria: 'sistemas',
@@ -138,6 +147,7 @@ const PROJETOS = [
     },
     {
         titulo: 'Escalonador de CPU',
+        demos: [{"tipo": "terminal", "rotulo": "Ver executando", "sessao": "escalonador", "previa": ["$ ./rate input.txt", "$ head -n 24 rate_*.out", "EXECUTION BY RATE", "[T1] for 25 units - F", "[T2] for 25 units - H"], "legenda": "Execução real dos simuladores Rate Monotonic e EDF com o mesmo conjunto de tarefas."}],
         descricao: 'Simulador de escalonamento para sistemas de tempo real com os algoritmos Rate Monotonic e Earliest Deadline First. Ao final, gera um log com a execução, os deadlines perdidos e os processos encerrados.',
         contexto: 'CESAR School · Infraestrutura de Software',
         categoria: 'sistemas',
@@ -148,6 +158,7 @@ const PROJETOS = [
     },
     {
         titulo: 'Produto Tensorial Paralelo',
+        demos: [{"tipo": "terminal", "rotulo": "Ver executando", "sessao": "tensorial", "previa": ["$ ./tensor g1.txt g2.txt", "[Serial] Tempo de execução: 0.020595 segundos", "[OpenMP] Tempo de execução: 0.008881 segundos", "[PThreads V2] Tempo de execução: 0.005191 segundos"], "legenda": "Execução real: primeiro com matrizes 2x2, depois com matrizes 40x40, em que o paralelismo compensa."}],
         descricao: 'Cálculo do produto de Kronecker de N matrizes com quatro abordagens (serial, OpenMP e duas estratégias com Pthreads), para comparar o desempenho de cada uma.',
         contexto: 'CESAR School · Infraestrutura de Software',
         categoria: 'sistemas',
@@ -158,6 +169,7 @@ const PROJETOS = [
     },
     {
         titulo: 'Shell em C',
+        demos: [{"tipo": "terminal", "rotulo": "Ver executando", "sessao": "shell", "previa": ["$ ./shell", "meuShell seq> ls source | sort -r", "shell.h", "shell.c", "main.c"], "legenda": "Execução real: compilação, comandos em sequência e em paralelo, pipe e redirecionamento."}],
         descricao: 'Interpretador de linha de comando que executa processos em modo sequencial ou paralelo, com background, pipes e redirecionamento de entrada e saída.',
         contexto: 'CESAR School · Infraestrutura de Software',
         categoria: 'sistemas',
@@ -168,6 +180,7 @@ const PROJETOS = [
     },
     {
         titulo: 'Prática FastAPI',
+        demos: [{"tipo": "terminal", "rotulo": "Requisições", "sessao": "fastapi", "previa": ["$ curl -s localhost:8765/api/hello", "{\"Hello\":\"World\"}", "$ curl -s localhost:8765/api/restaurantes/nomes", "Restaurantes:", "Pizza Hut"], "legenda": "Execução real: a API rodando localmente e respondendo a requisições."}, {"tipo": "imagem", "rotulo": "Documentação", "src": "midia/fastapi-docs.webp", "legenda": "Documentação interativa gerada automaticamente pelo FastAPI em /docs."}],
         descricao: 'Estudos de FastAPI para entender como funcionam os endpoints, os métodos HTTP e a persistência de dados em arquivos JSON.',
         contexto: 'Estudo pessoal',
         categoria: 'python',
@@ -188,6 +201,7 @@ const PROJETOS = [
     },
     {
         titulo: 'Click Delivery',
+        demos: [{"tipo": "terminal", "rotulo": "Ver executando", "sessao": "clickdelivery", "largo": true, "previa": ["$ python3 app.py", "1 - Cadastrar Restaurante", "2 - Listar Restaurantes", "3 - Alterar Estado do Restaurante", "4 - Sair"], "legenda": "Execução real: cadastro de um restaurante, troca do estado para ativado e listagem final."}],
         descricao: 'Aplicação de linha de comando para gerenciar os restaurantes de uma plataforma de delivery, permitindo cadastrar, listar e ativar ou desativar cada um deles.',
         contexto: 'Estudo pessoal',
         categoria: 'python',
@@ -198,6 +212,7 @@ const PROJETOS = [
     },
     {
         titulo: 'Pet Care',
+        demos: [{"tipo": "terminal", "rotulo": "Ver executando", "sessao": "petcare", "previa": ["$ python3 main.py", "MENU PRINCIPAL COM O PET", "1. Adicionar PETS (Cachorro/Gato/Ave)", "2. Visualizar Pet (Cachorro/Gato/Ave)", "6. Menu de Cuidados com Pet"], "legenda": "Execução real: cadastro de um pet e consulta dos cuidados recomendados."}],
         descricao: 'Sistema de gerenciamento de pets com cadastro, histórico de vacinas, consultas e medicamentos, além de recomendações por espécie, idade e porte.',
         contexto: 'CESAR School · Fundamentos da Programação',
         categoria: 'python',
@@ -229,6 +244,7 @@ const PROJETOS = [
     },
     {
         titulo: 'Jogo do Número Secreto',
+        demos: [{"tipo": "site", "rotulo": "Jogar", "src": "https://jogo-pearl-chi.vercel.app", "capa": "midia/numero-secreto.webp", "proporcao": "16 / 9", "legenda": "Versão publicada na Vercel, carregada aqui dentro."}],
         descricao: 'Jogo web em que o jogador tenta adivinhar um número entre 1 e 50. Meu primeiro contato com lógica em JavaScript, Git e GitHub.',
         contexto: 'Curso Alura',
         categoria: 'web',
@@ -249,14 +265,43 @@ function formatarData(aaaamm) {
     return `${MESES[Number(mes) - 1]} ${ano}`;
 }
 
+// Escapa texto antes de ir para o HTML, inclusive aspas (para valer dentro de atributos)
 function escapar(texto) {
-    const div = document.createElement('div');
-    div.textContent = texto;
-    return div.innerHTML;
+    return String(texto ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+}
+
+// Só aceita links https ou caminhos do próprio site; javascript:, data: e afins viram "#"
+function linkSeguro(url) {
+    try {
+        // new URL interpreta o endereço como o navegador (ignora espaços e tabulações escondidos)
+        const destino = new URL(url, location.href);
+        if (destino.protocol === 'https:' || destino.origin === location.origin) return escapar(url);
+    } catch { /* endereço inválido */ }
+    return '#';
 }
 
 function icone(id, classe = 'icone') {
     return `<svg class="${classe}" aria-hidden="true"><use href="#${id}"></use></svg>`;
+}
+
+const ICONE_DEMO = { jogo: 'i-controle', site: 'i-controle', video: 'i-play', terminal: 'i-terminal', imagem: 'i-imagem' };
+const SELO_DEMO = { jogo: 'Jogável no navegador', site: 'Jogável no navegador', video: 'Vídeo', terminal: 'Execução real', imagem: 'Imagem' };
+
+// Capa clicável no topo do card: imagem da demonstração ou uma prévia de terminal
+function criarCapa(p, demo) {
+    const rotulo = `${demo.rotulo}: ${p.titulo}`;
+    const acao = `<span class="capa-acao">${icone(ICONE_DEMO[demo.tipo])}${demo.rotulo}</span>`;
+    const selo = `<span class="capa-selo">${SELO_DEMO[demo.tipo]}</span>`;
+    if (demo.capa) {
+        return `<button type="button" class="projeto-capa" data-demo="${slug(p.titulo)}" aria-label="${escapar(rotulo)}">
+            <img src="${demo.capa}" alt="" loading="lazy" decoding="async">${selo}${acao}</button>`;
+    }
+    const linhas = demo.previa.map(l => l.startsWith('$ ')
+        ? `<span class="p">$</span> <span class="c">${escapar(l.slice(2))}</span>`
+        : escapar(l)).join('\n');
+    return `<button type="button" class="projeto-capa capa-terminal" data-demo="${slug(p.titulo)}" aria-label="${escapar(rotulo)}">
+        <span class="mini-barra" aria-hidden="true"><i></i><i></i><i></i></span>
+        <code aria-hidden="true">${linhas}<b class="cursor"></b></code>${selo}${acao}</button>`;
 }
 
 function criarCard(p, nivelTitulo = 'h3', indice = 0) {
@@ -269,15 +314,21 @@ function criarCard(p, nivelTitulo = 'h3', indice = 0) {
     const externo = `${icone('i-externo', 'icone externo')}<span class="sr-only"> (abre em nova aba)</span>`;
     const links = [p.privado
         ? `<span class="botao-projeto privado" title="Repositório privado da organização">${icone('i-cadeado')}Código privado</span>`
-        : `<a class="botao-projeto secundario" href="${p.repo}" target="_blank" rel="noopener noreferrer">${icone('i-github', 'icone icone-cheio')}${p.repoTexto || 'Código'}${externo}</a>`
+        : `<a class="botao-projeto secundario" href="${linkSeguro(p.repo)}" target="_blank" rel="noopener noreferrer">${icone('i-github', 'icone icone-cheio')}${escapar(p.repoTexto || 'Código')}${externo}</a>`
     ];
+    const demo = p.demos?.[0];
     if (p.demo) {
-        links.unshift(`<a class="botao-projeto" href="${p.demo}" target="_blank" rel="noopener noreferrer">${icone('i-play')}${p.demoTexto || 'Ver online'}${externo}</a>`);
+        // com demonstração embutida, o site externo vira um link secundário
+        links.unshift(`<a class="botao-projeto${demo ? ' secundario' : ''}" href="${linkSeguro(p.demo)}" target="_blank" rel="noopener noreferrer">${icone('i-play')}${escapar(p.demoTexto || 'Ver online')}${externo}</a>`);
+    }
+    if (demo) {
+        links.unshift(`<button type="button" class="botao-projeto" data-demo="${slug(p.titulo)}">${icone(ICONE_DEMO[demo.tipo])}${escapar(demo.rotulo)}</button>`);
     }
 
     return `
         <li class="entrada" style="--i:${indice}">
-            <article class="projeto cartao-vivo" aria-labelledby="proj-${slug(p.titulo)}">
+            <article class="projeto cartao-vivo${demo ? ' com-capa' : ''}" aria-labelledby="proj-${slug(p.titulo)}">
+                ${demo ? criarCapa(p, demo) : ''}
                 <div class="projeto-topo">
                     <span class="projeto-categoria">${CATEGORIAS[p.categoria]}</span>
                     ${selo}
@@ -351,8 +402,14 @@ function iniciarPortfolio() {
         q: params.get('q') || '',
         categoria: CATEGORIAS[params.get('categoria')] ? params.get('categoria') : 'todas',
         papel: ['autor', 'colaborador'].includes(params.get('papel')) ? params.get('papel') : 'todos',
-        ordem: params.get('ordem') === 'az' ? 'az' : 'recentes'
+        ordem: params.get('ordem') === 'az' ? 'az' : 'recentes',
+        demo: params.get('demo') === '1'
     };
+
+    // Filtro extra: só projetos que podem ser vistos funcionando aqui no site
+    const botaoDemo = document.getElementById('filtro-demo');
+    botaoDemo.querySelector('.contador').textContent = PROJETOS.filter(p => p.demos).length;
+    botaoDemo.addEventListener('click', () => { estado.demo = !estado.demo; renderizar(); });
 
     busca.value = estado.q;
     ordem.value = estado.ordem;
@@ -367,6 +424,7 @@ function iniciarPortfolio() {
         if (estado.categoria !== 'todas') p.set('categoria', estado.categoria);
         if (estado.papel !== 'todos') p.set('papel', estado.papel);
         if (estado.ordem !== 'recentes') p.set('ordem', estado.ordem);
+        if (estado.demo) p.set('demo', '1');
         const qs = p.toString();
         history.replaceState(null, '', qs ? `?${qs}` : location.pathname);
     }
@@ -376,6 +434,7 @@ function iniciarPortfolio() {
         let resultado = PROJETOS.filter(p => {
             if (estado.categoria !== 'todas' && p.categoria !== estado.categoria) return false;
             if (estado.papel !== 'todos' && p.papel !== estado.papel) return false;
+            if (estado.demo && !p.demos) return false;
             if (!termo) return true;
             const alvo = normalizar([p.titulo, p.descricao, p.contexto, ...p.tags].join(' '));
             return termo.split(/\s+/).every(t => alvo.includes(t));
@@ -385,7 +444,8 @@ function iniciarPortfolio() {
         lista.innerHTML = resultado.map((p, i) => criarCard(p, 'h2', i)).join('');
         vazio.hidden = resultado.length > 0;
 
-        const filtrado = estado.q || estado.categoria !== 'todas' || estado.papel !== 'todos';
+        const filtrado = estado.q || estado.categoria !== 'todas' || estado.papel !== 'todos' || estado.demo;
+        botaoDemo.setAttribute('aria-pressed', String(estado.demo));
         limpar.hidden = !filtrado;
         status.innerHTML = filtrado
             ? `Mostrando <strong>${resultado.length}</strong> de ${PROJETOS.length} projetos`
@@ -422,7 +482,7 @@ function iniciarPortfolio() {
     ordem.addEventListener('change', () => { estado.ordem = ordem.value; renderizar(); });
 
     function limparTudo() {
-        estado.q = ''; estado.categoria = 'todas'; estado.papel = 'todos';
+        estado.q = ''; estado.categoria = 'todas'; estado.papel = 'todos'; estado.demo = false;
         busca.value = '';
         renderizar();
         busca.focus();

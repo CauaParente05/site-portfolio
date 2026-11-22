@@ -1,0 +1,8 @@
+# Arquivos binários: o Git nunca deve converter quebras de linha neles
+*.wasm binary
+*.data binary
+*.mp4 binary
+*.webp binary
+*.jpg binary
+*.jpeg binary
+*.png binary

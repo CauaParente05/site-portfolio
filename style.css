@@ -698,6 +698,96 @@ html[data-tema="claro"] .cartao-vivo::after { background: radial-gradient(420px 
     to { opacity: 1; transform: none; }
 }
 
+/* ---------- Capa de demonstração no topo do card ---------- */
+.projeto.com-capa { padding-top: 0; }
+.projeto-capa {
+    position: relative; display: block; width: calc(100% + 3.2rem); margin: 0 -1.6rem 0.4rem;
+    aspect-ratio: 16 / 9; overflow: hidden; cursor: pointer; padding: 0;
+    border: 0; border-bottom: 1px solid var(--borda); border-radius: var(--raio) var(--raio) 0 0;
+    background: #0e0a1c; color: #fff; font: inherit; text-align: left;
+}
+.projeto-capa img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(.2, .7, .2, 1), filter 0.4s ease; }
+.projeto-capa::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14, 10, 28, 0) 45%, rgba(14, 10, 28, 0.85)); pointer-events: none; }
+.projeto-capa:hover img, .projeto-capa:focus-visible img { transform: scale(1.06); filter: saturate(1.15); }
+.projeto-capa:focus-visible { outline-offset: -3px; }
+.capa-selo {
+    position: absolute; top: 12px; left: 12px; z-index: 2;
+    font-family: var(--fonte-mono); font-size: 0.72rem; font-weight: 600;
+    padding: 4px 10px; border-radius: 999px; background: rgba(14, 10, 28, 0.82); color: #e8e3ff;
+    border: 1px solid rgba(157, 120, 255, 0.5); backdrop-filter: blur(6px);
+}
+.capa-acao {
+    position: absolute; left: 14px; bottom: 14px; z-index: 2;
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 9px 16px; border-radius: 10px; font-weight: 700; font-size: 0.92rem;
+    background: var(--roxo-medio); color: #fff; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
+    transition: transform 0.25s ease, background-color 0.25s ease;
+}
+.capa-acao .icone { width: 16px; height: 16px; }
+.projeto-capa:hover .capa-acao { transform: translateY(-3px); background: var(--roxo-claro); color: var(--preto); }
+
+/* prévia de terminal, para projetos que rodam no console */
+.capa-terminal { display: flex; flex-direction: column; background: radial-gradient(circle at 80% 0%, rgba(74, 47, 140, 0.55), #0e0a1c 60%); }
+.capa-terminal .mini-barra { display: flex; gap: 6px; padding: 12px 14px; }
+.capa-terminal .mini-barra i { width: 9px; height: 9px; border-radius: 50%; background: #ff5f57; }
+.capa-terminal .mini-barra i:nth-child(2) { background: #febc2e; }
+.capa-terminal .mini-barra i:nth-child(3) { background: #28c840; }
+.capa-terminal code {
+    display: block; padding: 4px 16px; white-space: pre; overflow: hidden;
+    font-family: var(--fonte-mono); font-size: 0.8rem; line-height: 1.6; color: #b9b1da;
+    -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
+    mask-image: linear-gradient(90deg, #000 85%, transparent);
+}
+.capa-terminal code .p { color: var(--roxo-claro); font-weight: 600; }
+.capa-terminal code .c { color: #fff; font-weight: 600; }
+.capa-terminal .capa-selo { left: auto; right: 12px; }
+.capa-terminal .cursor { height: 1em; }
+
+.chip-demo[aria-pressed="false"] { border-color: var(--acento); color: var(--acento-texto); }
+
+/* ---------- Janela de demonstração ---------- */
+.dialogo-demo { width: min(1120px, calc(100vw - 32px)); max-height: calc(100vh - 32px); overflow: auto; }
+.dialogo-demo .dialogo-cabeca { gap: 1rem; }
+.demo-tipo { margin: 0 0 2px; font-family: var(--fonte-mono); font-size: 0.78rem; font-weight: 600; color: var(--acento-texto); text-transform: uppercase; letter-spacing: 0.06em; }
+.demo-acoes-topo { display: flex; gap: 0.25rem; flex-shrink: 0; }
+.demo-acoes-topo [hidden] { display: none !important; }
+.demo-abas { display: flex; gap: 0.5rem; flex-wrap: wrap; padding: 0.9rem 1.25rem 0; }
+.demo-abas [aria-selected="true"] { background: var(--botao-fundo); border-color: var(--botao-fundo); color: var(--branco); }
+.demo-palco { padding: 1rem 1.25rem 0; }
+.demo-legenda { margin: 0; padding: 0.9rem 1.25rem 1.25rem; color: var(--texto-suave); font-size: 0.92rem; }
+.demo-moldura { width: 100%; max-height: calc(100vh - 240px); margin: 0 auto; border-radius: 12px; overflow: hidden; background: #000; border: 1px solid var(--borda); }
+.demo-moldura iframe { display: block; width: 100%; height: 100%; border: 0; }
+.demo-video, .demo-imagem { display: block; width: 100%; max-height: calc(100vh - 240px); object-fit: contain; border-radius: 12px; background: #000; border: 1px solid var(--borda); }
+.demo-carregando { padding: 3rem 1rem; text-align: center; color: var(--texto-suave); }
+
+/* ---------- Reprodutor de terminal ---------- */
+.term { border-radius: 12px; overflow: hidden; border: 1px solid rgba(157, 120, 255, 0.35); background: #0e0a1c; color: #e8e3ff; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35); }
+.term-barra { display: flex; align-items: center; gap: 12px; padding: 8px 10px 8px 14px; background: rgba(157, 120, 255, 0.12); }
+.term-luzes { display: flex; gap: 6px; }
+.term-luzes i { width: 11px; height: 11px; border-radius: 50%; background: #ff5f57; }
+.term-luzes i:nth-child(2) { background: #febc2e; }
+.term-luzes i:nth-child(3) { background: #28c840; }
+.term-nome { font-family: var(--fonte-mono); font-size: 0.8rem; color: #a99fd0; }
+.term-controles { margin-left: auto; display: flex; gap: 4px; }
+.term-botao {
+    display: grid; place-items: center; min-width: 34px; height: 34px; padding: 0 8px; border-radius: 8px; cursor: pointer;
+    background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(157, 120, 255, 0.3); color: #e8e3ff;
+    font-family: var(--fonte-mono); font-size: 0.78rem; font-weight: 600;
+}
+.term-botao:hover { background: var(--roxo-claro); color: var(--preto); }
+.term-botao .icone { width: 15px; height: 15px; }
+.term-tela {
+    margin: 0; padding: 14px 16px 18px; height: min(62vh, 520px); overflow: auto;
+    font-family: var(--fonte-mono); font-size: 0.84rem; line-height: 1.55; white-space: pre-wrap; word-break: break-word;
+}
+/* Programas com arte ASCII larga: as linhas não quebram, e a rolagem lateral fica só dentro do terminal */
+.term-tela.largo { white-space: pre; word-break: normal; overflow-x: auto; font-size: 0.74rem; }
+.term-tela:focus-visible { outline: 2px solid var(--roxo-claro); outline-offset: -2px; border-radius: 0; }
+.t-prompt { color: var(--roxo-claro); font-weight: 600; }
+.t-cmd { color: #ffffff; font-weight: 600; }
+.t-entrada { color: #7ee0a3; font-weight: 600; }
+.t-cursor { display: inline-block; width: 0.6em; background: var(--roxo-claro); animation: piscar 1s steps(1) infinite; }
+
 /* Repositório privado */
 .botao-projeto.privado {
     background: transparent; color: var(--texto-fraco); border: 1px dashed var(--borda); cursor: default;
@@ -938,6 +1028,10 @@ html[data-movimento="reduzido"]::view-transition-new(root) { animation: none; }
     .stack { grid-template-columns: 1fr; }
     .filtros { position: static; }
     .terminal { position: relative; left: auto; bottom: auto; width: 100%; margin-top: -40px; }
+    .dialogo-demo { width: 100vw; max-width: 100vw; max-height: 100vh; height: 100vh; margin: 0; border-radius: 0; }
+    .demo-palco, .demo-abas { padding-inline: 12px; }
+    .demo-legenda { padding-inline: 12px; }
+    .term-tela { height: 58vh; font-size: 0.76rem; }
     .selo-flutuante { font-size: 0.7rem; padding: 5px 10px; }
     .selo-flutuante:nth-of-type(1) { right: -8px; }
     .selo-flutuante:nth-of-type(2) { right: -10px; }

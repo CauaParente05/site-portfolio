@@ -23,6 +23,14 @@ Aqui você encontrará curiosidades sobre mim, como comecei a gostar de tecnolog
 
 Reúne todos os meus repositórios e os projetos em que colaborei, com busca, filtros por área e por participação (autor ou colaborador) e ordenação. Como os filtros ficam salvos no endereço da página, é possível compartilhar uma lista já filtrada.
 
+## 🎮 Demonstrações dos projetos
+
+Dezessete projetos podem ser vistos funcionando sem sair do site (filtro "Com demonstração" na página de projetos):
+
+- **Jogos jogáveis no navegador:** Metroid Leveling e Revitaliza Recife foram escritos em C com raylib e compilados para WebAssembly com o Emscripten, sem alterar o código original (pasta `jogos/`). O Jogo do Número Secreto é carregado direto da Vercel.
+- **Terminal com execução real:** o shell, o escalonador, o algoritmo do banqueiro, a sincronização com threads, o produto tensorial, o Pet Care, o Click Delivery e a API FastAPI foram executados de verdade no Ubuntu (WSL), e as sessões foram gravadas para o site reproduzir, com controles de pausa, velocidade e "mostrar tudo" (`midia/terminais.js`).
+- **Vídeos:** HEALTH-SEC (com MySQL) e SENSE (com Docker) rodaram localmente, com os dados de teste dos próprios projetos; JC REC.O e SushiEmCasa também foram executados localmente, com conteúdo de exemplo; o vídeo do Brasilino mostra as alterações do pull request aceito; o do Caça as Estrelas mostra o site do projeto (pasta `midia/`). Nenhum vídeo mostra CPF, telefone ou e-mail, mesmo fictícios.
+
 ## 🎓 Certificados
 
 Cursos, eventos e exames de idioma, com filtro por tipo e um botão "Verificar" que leva à página oficial do emissor. Os PDFs originais **não** são publicados: a pasta `Certificados/` está no `.gitignore` e fica apenas no meu computador. Códigos de autenticidade também não entram no site, porque permitiriam baixar o certificado completo.
