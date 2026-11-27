@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cauã Parente · Certificados</title>
     <meta name="description" content="Certificados de cursos, eventos e idiomas de Cauã Parente, com links de verificação oficial.">
-    <meta name="theme-color" content="#1a103c">
+    <meta name="theme-color" content="#09080c">
     <meta property="og:title" content="Cauã Parente · Portfólio">
     <meta property="og:description" content="Estudante de Ciência da Computação na CESAR School. Back-end, sistemas, web e jogos.">
     <meta property="og:image" content="assets/foto.jpg">
@@ -14,7 +14,7 @@
     <script>(function(d){var t='escuro',m=matchMedia('(prefers-reduced-motion: reduce)').matches?'reduzido':'completo';try{if(localStorage.getItem('theme')==='claro')t='claro';var s=localStorage.getItem('movimento');if(s==='completo'||s==='reduzido')m=s}catch(e){}d.dataset.tema=t;d.dataset.movimento=m;d.classList.add('js')})(document.documentElement)</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -24,8 +24,8 @@
     <header class="cabecalho">
         <div class="container">
             <a class="marca" href="index.html" aria-label="Cauã Parente, página inicial">
-                <span class="marca-logo" aria-hidden="true">C</span>
-                <span class="marca-texto">caua<span>.</span>parente</span>
+                <span class="marca-logo" aria-hidden="true">c</span>
+                <span class="marca-texto">Cauã Parente</span>
             </a>
             <nav class="navegacao" aria-label="Principal">
                 <ul class="menu" id="menu">
@@ -59,32 +59,32 @@
     <main id="conteudo" tabindex="-1">
         <section class="pagina-topo">
             <div class="container">
-                <nav class="migalhas" aria-label="Você está em">
-                    <ol><li><a href="index.html">Início</a></li><li aria-current="page">Certificados</li></ol>
-                </nav>
-                <p class="rotulo">certificados</p>
-                <h1>Cursos, eventos e <span class="deixar-colorido">idiomas</span></h1>
-                <p>Esta página reúne os cursos que fiz fora da sala de aula, os eventos de tecnologia de que participei e meu exame de proficiência em inglês. Quando o emissor oferece uma página de verificação, o botão “Verificar” leva até ela, o que permite confirmar a autenticidade do certificado.</p>
+                <div class="migalhas">
+                    <nav aria-label="Você está em">
+                        <ol><li><a href="index.html">Início</a></li><li aria-current="page">Certificados</li></ol>
+                    </nav>
+                    <p>Registro de aprendizado</p>
+                </div>
+                <h1>Cursos, eventos e <em>idiomas</em></h1>
+                <p class="intro">Esta página reúne os cursos que fiz fora da sala de aula, os eventos de tecnologia de que participei e meu exame de proficiência em inglês. Quando o emissor oferece uma página de verificação, o botão “Verificar” leva até ela, o que permite confirmar a autenticidade do certificado.</p>
             </div>
         </section>
 
         <section class="numeros tres" aria-label="Resumo dos certificados">
             <div class="container">
-                <ul class="revelar">
+                <ul>
                     <li><strong data-numero="certificados" data-contar>18</strong><span>certificados</span></li>
-                    <li><strong><span data-numero="horas" data-contar>132</span>&#8239;h</strong><span>de cursos e eventos</span></li>
+                    <li><strong><span data-numero="horas" data-contar>132</span><small>h</small></strong><span>de cursos e eventos</span></li>
                     <li><strong data-numero="emissores" data-contar>8</strong><span>instituições</span></li>
                 </ul>
             </div>
         </section>
 
         <section class="container secao-lista" aria-label="Lista de certificados">
-            <div class="status-filtros">
-                <div class="chips" id="filtro-tipo" role="group" aria-label="Filtrar por tipo"></div>
-            </div>
+            <div class="chips" id="filtro-tipo" role="group" aria-label="Filtrar por tipo"></div>
             <p id="status-certificados" class="status-certificados" role="status" aria-live="polite">Carregando certificados…</p>
 
-            <ul class="grade-projetos" id="lista-certificados">
+            <ul class="lista-certificados" id="lista-certificados">
                 <noscript><li>Ative o JavaScript para ver a lista de certificados.</li></noscript>
             </ul>
 
@@ -97,13 +97,27 @@
 
     <footer class="rodape">
         <div class="container">
-            <ul class="redes">
-                <li><a href="https://github.com/CauaParente05" target="_blank" rel="noopener noreferrer" aria-label="GitHub (abre em nova aba)" data-dica="GitHub"><svg class="icone icone-cheio" aria-hidden="true"><use href="#i-github"></use></svg></a></li>
-                <li><a href="https://www.linkedin.com/in/cauaparente/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (abre em nova aba)" data-dica="LinkedIn"><svg class="icone icone-cheio" aria-hidden="true"><use href="#i-linkedin"></use></svg></a></li>
-                <li><a href="mailto:cauahenriqueccpar@gmail.com" aria-label="Enviar e-mail" data-dica="E-mail"><svg class="icone" aria-hidden="true"><use href="#i-email"></use></svg></a></li>
-            </ul>
-            <p class="rodape-dica"><button type="button" class="botao-texto" data-abrir-atalhos>Atalhos de teclado</button> · pressione <kbd>?</kbd></p>
-            <p>&copy; <span data-ano>2026</span> Cauã Henrique Cardozo Carneiro Parente</p>
+            <div class="rodape-topo">
+                <a class="rodape-marca" href="index.html">Cauã <em>Parente</em></a>
+                <nav aria-label="Rodapé">
+                    <ul class="rodape-links">
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="portfolio.html">Projetos</a></li>
+                        <li><a href="certificados.html">Certificados</a></li>
+                        <li><a href="biografia.html">Sobre mim</a></li>
+                    </ul>
+                </nav>
+                <ul class="redes">
+                    <li><a href="https://github.com/CauaParente05" target="_blank" rel="noopener noreferrer" aria-label="GitHub (abre em nova aba)" data-dica="GitHub"><svg class="icone icone-cheio" aria-hidden="true"><use href="#i-github"></use></svg></a></li>
+                    <li><a href="https://www.linkedin.com/in/cauaparente/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (abre em nova aba)" data-dica="LinkedIn"><svg class="icone icone-cheio" aria-hidden="true"><use href="#i-linkedin"></use></svg></a></li>
+                    <li><a href="mailto:cauahenriqueccpar@gmail.com" aria-label="Enviar e-mail" data-dica="E-mail"><svg class="icone" aria-hidden="true"><use href="#i-email"></use></svg></a></li>
+                </ul>
+            </div>
+            <div class="rodape-base">
+                <p>&copy; <span data-ano>2026</span> Cauã Henrique Cardozo Carneiro Parente</p>
+                <p class="rodape-dica"><button type="button" class="botao-texto" data-abrir-atalhos>Atalhos de teclado</button> · <kbd>?</kbd></p>
+                <p>Feito à mão com HTML, CSS e JavaScript</p>
+            </div>
         </div>
     </footer>
 

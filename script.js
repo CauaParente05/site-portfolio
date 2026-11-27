@@ -45,6 +45,14 @@ const SPRITE = `
 </svg>`;
 document.body.insertAdjacentHTML('afterbegin', SPRITE);
 
+/* A entrada do topo só começa com as fontes prontas, para o texto não trocar de fonte no meio
+   do movimento. O tempo limite garante que nada fica escondido se as fontes demorarem. */
+(() => {
+    const pronto = () => document.documentElement.classList.add('pronto');
+    document.fonts?.ready.then(pronto);
+    setTimeout(pronto, 1200);
+})();
+
 document.addEventListener('DOMContentLoaded', () => {
     const raiz = document.documentElement;
 
@@ -142,28 +150,34 @@ document.addEventListener('DOMContentLoaded', () => {
     /* ---------- Menu mobile ---------- */
     const botaoMenu = document.getElementById('botao-menu');
     const menu = document.getElementById('menu');
-    function fecharMenu() {
-        if (!menu?.classList.contains('aberto')) return;
-        menu.classList.remove('aberto');
-        botaoMenu.setAttribute('aria-expanded', 'false');
-        botaoMenu.querySelector('use').setAttribute('href', '#i-menu');
-    }
-    botaoMenu?.addEventListener('click', () => {
-        const aberto = menu.classList.toggle('aberto');
+    function definirMenu(aberto) {
+        menu.classList.toggle('aberto', aberto);
+        raiz.classList.toggle('menu-aberto', aberto);
         botaoMenu.setAttribute('aria-expanded', String(aberto));
+        botaoMenu.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
         botaoMenu.querySelector('use').setAttribute('href', aberto ? '#i-fechar' : '#i-menu');
-    });
+    }
+    function fecharMenu() {
+        if (menu?.classList.contains('aberto')) definirMenu(false);
+    }
+    botaoMenu?.addEventListener('click', () => definirMenu(!menu.classList.contains('aberto')));
+    // links para a mesma página (como "Contato") também fecham o menu
+    menu?.addEventListener('click', e => { if (e.target.closest('a')) fecharMenu(); });
     document.addEventListener('click', e => {
         if (menu && !menu.contains(e.target) && !botaoMenu.contains(e.target)) fecharMenu();
     });
+    // ao voltar para a largura de computador, o menu aberto não pode travar a rolagem
+    matchMedia('(min-width: 821px)').addEventListener('change', e => { if (e.matches) fecharMenu(); });
 
-    /* ---------- Barra de progresso e botão "voltar ao topo" ---------- */
+    /* ---------- Cabeçalho, barra de progresso e botão "voltar ao topo" ---------- */
+    const cabecalho = document.querySelector('.cabecalho');
     const progresso = document.querySelector('.progresso');
     const voltarTopo = document.querySelector('.voltar-topo');
     function aoRolar() {
         const max = document.documentElement.scrollHeight - innerHeight;
         const fracao = max > 0 ? scrollY / max : 0;
         if (progresso) progresso.style.transform = `scaleX(${fracao})`;
+        cabecalho?.classList.toggle('rolado', scrollY > 8);
         voltarTopo?.classList.toggle('visivel', scrollY > 600);
     }
     addEventListener('scroll', aoRolar, { passive: true });
@@ -174,48 +188,35 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     /* ---------- Copiar e-mail ---------- */
+    // O próprio botão confirma a cópia ("Copiado", com um leve desfoque na troca do texto)
+    function confirmarCopia(botao) {
+        const rotulo = botao.querySelector('.rotulo-copiar');
+        const uso = botao.querySelector('use');
+        if (!rotulo || !uso) return;
+        const trocar = (texto, icone) => {
+            botao.classList.add('trocando');
+            setTimeout(() => {
+                rotulo.textContent = texto;
+                uso.setAttribute('href', icone);
+                botao.classList.remove('trocando');
+            }, 100);
+        };
+        clearTimeout(botao.tempoCopia);
+        trocar('Copiado', '#i-check');
+        botao.tempoCopia = setTimeout(() => trocar('Copiar', '#i-copiar'), 2000);
+    }
     document.querySelectorAll('[data-copiar]').forEach(botao => {
         botao.addEventListener('click', async () => {
             const valor = botao.dataset.copiar;
             try {
                 await navigator.clipboard.writeText(valor);
+                confirmarCopia(botao);
                 avisar('E-mail copiado para a área de transferência');
             } catch (e) {
                 avisar(`Copie manualmente: ${valor}`, 'i-email');
             }
         });
     });
-
-    /* ---------- Texto digitado no hero ---------- */
-    // A digitação troca só o texto, sem deslocar nada, então roda nos dois modos de movimento.
-    const digitado = document.getElementById('digitado');
-    if (digitado) {
-        const frases = JSON.parse(digitado.dataset.frases);
-        let i = 0, letra = 0, apagando = false;
-        (function passo() {
-            const frase = frases[i];
-            letra += apagando ? -1 : 1;
-            digitado.textContent = frase.slice(0, letra);
-            let espera = apagando ? 35 : 70;
-            if (!apagando && letra === frase.length) { apagando = true; espera = 1800; }
-            else if (apagando && letra === 0) { apagando = false; i = (i + 1) % frases.length; espera = 300; }
-            setTimeout(passo, espera);
-        })();
-    }
-
-    /* ---------- Animação de entrada das seções ---------- */
-    // No modo reduzido o CSS troca o deslize por um simples aparecer gradual.
-    const revelaveis = document.querySelectorAll('.revelar');
-    if ('IntersectionObserver' in window) {
-        const obs = new IntersectionObserver(entradas => {
-            entradas.forEach(en => {
-                if (en.isIntersecting) { en.target.classList.add('visivel'); obs.unobserve(en.target); }
-            });
-        }, { threshold: 0.12 });
-        revelaveis.forEach(el => obs.observe(el));
-    } else {
-        revelaveis.forEach(el => el.classList.add('visivel'));
-    }
 
     /* ---------- Diálogo de atalhos (ajuda e documentação) ---------- */
     const dialogo = document.getElementById('atalhos');

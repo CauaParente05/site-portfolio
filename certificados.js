@@ -185,18 +185,12 @@ function iconeCert(id, classe = 'icone') {
     return `<svg class="${classe}" aria-hidden="true"><use href="#${id}"></use></svg>`;
 }
 
-function siglaEmissor(emissor) {
-    const nome = emissor.split('·')[0].trim();
-    const palavras = nome.split(/\s+/).filter(p => /^[A-Za-zÀ-ú]/.test(p));
-    return (palavras.length > 1 ? palavras[0][0] + palavras[1][0] : nome.slice(0, 2)).toUpperCase();
-}
-
 const totalCertificados = () => CERTIFICADOS.reduce((soma, c) => soma + 1 + (c.cursos ? c.cursos.length : 0), 0);
 const totalHoras = () => CERTIFICADOS.reduce((soma, c) => soma + (c.horas || 0), 0);
 const totalEmissores = () => new Set(CERTIFICADOS.map(c => c.emissor.split('·')[0].trim())).size;
 const porDataCert = (a, b) => b.data.localeCompare(a.data);
 
-function criarCertificado(c, nivelTitulo = 'h3', indice = 0) {
+function criarCertificado(c, nivelTitulo = 'h3') {
     const externo = `${iconeCert('i-externo', 'icone externo')}<span class="sr-only"> (abre em nova aba)</span>`;
 
     let verificacao;
@@ -218,24 +212,16 @@ function criarCertificado(c, nivelTitulo = 'h3', indice = 0) {
         </details>` : '';
 
     return `
-        <li class="entrada" style="--i:${indice}">
-            <article class="projeto certificado cartao-vivo" data-tipo="${c.tipo}">
-                <div class="cert-topo">
-                    <span class="cert-sigla" aria-hidden="true">${siglaEmissor(c.emissor)}</span>
-                    <div>
-                        <span class="projeto-categoria">${TIPOS_CERTIFICADO[c.tipo]}</span>
-                        <p class="cert-emissor">${textoSeguro(c.emissor)}</p>
-                    </div>
-                </div>
+        <li class="cert entrada" data-tipo="${c.tipo}">
+            <time class="cert-data" datetime="${textoSeguro(c.data)}">${dataCertificado(c.data)}</time>
+            <div class="cert-corpo">
                 <${nivelTitulo}>${textoSeguro(c.titulo)}</${nivelTitulo}>
-                <p class="projeto-descricao">${textoSeguro(c.detalhe)}</p>
+                <p class="cert-emissor">${textoSeguro(c.emissor)} <span>· ${TIPOS_CERTIFICADO[c.tipo]}</span></p>
+                <p class="cert-detalhe">${textoSeguro(c.detalhe)}</p>
                 ${trilha}
-                <div class="cert-meta">
-                    <span>${iconeCert('i-calendario')}${dataCertificado(c.data)}</span>
-                    ${c.horas ? `<span>${iconeCert('i-relogio')}${formatarHoras(c.horas)}</span>` : ''}
-                </div>
-                <div class="projeto-rodape">${verificacao}</div>
-            </article>
+            </div>
+            <span class="cert-horas">${c.horas ? `<span class="sr-only">Carga horária: </span>${formatarHoras(c.horas)}` : '—'}</span>
+            <div class="cert-acao">${verificacao}</div>
         </li>`;
 }
 
@@ -254,7 +240,7 @@ function preencherNumerosCertificados() {
 function iniciarCertificadosInicio() {
     const alvo = document.getElementById('certificados-destaque');
     if (!alvo) return;
-    alvo.innerHTML = CERTIFICADOS.filter(c => c.destaque).map((c, i) => criarCertificado(c, 'h3', i)).join('');
+    alvo.innerHTML = CERTIFICADOS.filter(c => c.destaque).map(c => criarCertificado(c, 'h3')).join('');
 }
 
 /* ---------- Página de certificados: filtro por tipo ---------- */
@@ -275,7 +261,7 @@ function iniciarPaginaCertificados() {
 
     function renderizar() {
         const resultado = CERTIFICADOS.filter(c => tipoAtual === 'todos' || c.tipo === tipoAtual).sort(porDataCert);
-        lista.innerHTML = resultado.map((c, i) => criarCertificado(c, 'h2', i)).join('');
+        lista.innerHTML = resultado.map(c => criarCertificado(c, 'h2')).join('');
         grupo.querySelectorAll('.chip').forEach(ch => ch.setAttribute('aria-pressed', String(ch.dataset.valor === tipoAtual)));
         status.innerHTML = tipoAtual === 'todos'
             ? `Mostrando todos os <strong>${resultado.length}</strong> registros, do mais recente ao mais antigo`

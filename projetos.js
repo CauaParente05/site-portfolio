@@ -288,13 +288,13 @@ const ICONE_DEMO = { jogo: 'i-controle', site: 'i-controle', video: 'i-play', te
 const SELO_DEMO = { jogo: 'Jogável no navegador', site: 'Jogável no navegador', video: 'Vídeo', terminal: 'Execução real', imagem: 'Imagem' };
 
 // Capa clicável no topo do card: imagem da demonstração ou uma prévia de terminal
-function criarCapa(p, demo) {
+function criarCapa(p, demo, carregamento = 'lazy') {
     const rotulo = `${demo.rotulo}: ${p.titulo}`;
     const acao = `<span class="capa-acao">${icone(ICONE_DEMO[demo.tipo])}${demo.rotulo}</span>`;
     const selo = `<span class="capa-selo">${SELO_DEMO[demo.tipo]}</span>`;
     if (demo.capa) {
         return `<button type="button" class="projeto-capa" data-demo="${slug(p.titulo)}" aria-label="${escapar(rotulo)}">
-            <img src="${demo.capa}" alt="" loading="lazy" decoding="async">${selo}${acao}</button>`;
+            <img src="${demo.capa}" alt="" loading="${carregamento}" decoding="async">${selo}${acao}</button>`;
     }
     const linhas = demo.previa.map(l => l.startsWith('$ ')
         ? `<span class="p">$</span> <span class="c">${escapar(l.slice(2))}</span>`
@@ -304,13 +304,22 @@ function criarCapa(p, demo) {
         <code aria-hidden="true">${linhas}<b class="cursor"></b></code>${selo}${acao}</button>`;
 }
 
-function criarCard(p, nivelTitulo = 'h3', indice = 0) {
-    const selo = p.opensource
-        ? `<span class="selo selo-opensource">${icone('i-merge')}Open source</span>`
-        : p.papel === 'colaborador'
-            ? `<span class="selo selo-colaborador">${icone('i-pessoas')}Colaborador</span>`
-            : `<span class="selo">${icone('i-usuario')}Autor</span>`;
+// Projetos sem demonstração ganham uma capa só com tipografia, para a grade não ficar irregular
+function criarCapaTipografica(p) {
+    const rodape = p.privado ? 'Código privado' : CATEGORIAS[p.categoria];
+    return `<div class="capa-tipografica" aria-hidden="true">
+        <span>${p.tags.slice(0, 3).map(escapar).join(' · ')}</span>
+        <strong>${escapar(p.titulo)}</strong>
+        <span>${escapar(rodape)}</span></div>`;
+}
 
+function criarPapel(p) {
+    if (p.opensource) return `<span class="projeto-papel opensource">${icone('i-merge')}Open source</span>`;
+    if (p.papel === 'colaborador') return `<span class="projeto-papel colaborador">${icone('i-pessoas')}Colaborador</span>`;
+    return `<span class="projeto-papel">${icone('i-usuario')}Autor</span>`;
+}
+
+function criarLinks(p) {
     const externo = `${icone('i-externo', 'icone externo')}<span class="sr-only"> (abre em nova aba)</span>`;
     const links = [p.privado
         ? `<span class="botao-projeto privado" title="Repositório privado da organização">${icone('i-cadeado')}Código privado</span>`
@@ -324,23 +333,51 @@ function criarCard(p, nivelTitulo = 'h3', indice = 0) {
     if (demo) {
         links.unshift(`<button type="button" class="botao-projeto" data-demo="${slug(p.titulo)}">${icone(ICONE_DEMO[demo.tipo])}${escapar(demo.rotulo)}</button>`);
     }
+    return links.join('');
+}
 
+const criarTags = p => `<ul class="tags" aria-label="Tecnologias">${p.tags.map(t => `<li>${escapar(t)}</li>`).join('')}</ul>`;
+
+function criarCard(p, nivelTitulo = 'h3') {
+    const demo = p.demos?.[0];
     return `
-        <li class="entrada" style="--i:${indice}">
-            <article class="projeto cartao-vivo${demo ? ' com-capa' : ''}" aria-labelledby="proj-${slug(p.titulo)}">
-                ${demo ? criarCapa(p, demo) : ''}
-                <div class="projeto-topo">
-                    <span class="projeto-categoria">${CATEGORIAS[p.categoria]}</span>
-                    ${selo}
+        <li class="entrada">
+            <article class="projeto" aria-labelledby="proj-${slug(p.titulo)}">
+                ${demo ? criarCapa(p, demo) : criarCapaTipografica(p)}
+                <div class="projeto-meta">
+                    <span>${CATEGORIAS[p.categoria]}</span>
+                    ${criarPapel(p)}
                 </div>
                 <${nivelTitulo} id="proj-${slug(p.titulo)}">${escapar(p.titulo)}</${nivelTitulo}>
                 <p class="projeto-contexto">${escapar(p.contexto)}</p>
                 <p class="projeto-descricao">${escapar(p.descricao)}</p>
-                <ul class="tags" aria-label="Tecnologias">${p.tags.map(t => `<li>${escapar(t)}</li>`).join('')}</ul>
+                ${criarTags(p)}
                 <div class="projeto-rodape">
-                    <div class="projeto-links">${links.join('')}</div>
+                    <div class="projeto-links">${criarLinks(p)}</div>
                     <span class="projeto-data" title="Última atividade">${formatarData(p.data)}</span>
                 </div>
+            </article>
+        </li>`;
+}
+
+// Destaques da página inicial: capa grande e texto ao lado, alternando os lados
+function criarDestaque(p, indice, total) {
+    const demo = p.demos?.[0];
+    const numero = n => String(n).padStart(2, '0');
+    return `
+        <li class="destaque">
+            <div class="destaque-midia revelar-midia">${demo ? criarCapa(p, demo, 'eager') : criarCapaTipografica(p)}</div>
+            <article class="destaque-info" aria-labelledby="dest-${slug(p.titulo)}">
+                <span class="destaque-indice" aria-hidden="true"><b>${numero(indice + 1)}</b> / ${numero(total)}</span>
+                <div class="projeto-meta">
+                    <span>${CATEGORIAS[p.categoria]}</span>
+                    <span>${formatarData(p.data)}</span>
+                </div>
+                <h3 id="dest-${slug(p.titulo)}">${escapar(p.titulo)}</h3>
+                <p class="projeto-contexto">${escapar(p.contexto)}</p>
+                <p class="projeto-descricao">${escapar(p.descricao)}</p>
+                ${criarTags(p)}
+                <div class="projeto-links">${criarLinks(p)}</div>
             </article>
         </li>`;
 }
@@ -359,7 +396,8 @@ const porData = (a, b) => b.data.localeCompare(a.data) || a.titulo.localeCompare
 function iniciarInicio() {
     const destaques = document.getElementById('destaques');
     if (destaques) {
-        destaques.innerHTML = PROJETOS.filter(p => p.destaque).sort(porData).map((p, i) => criarCard(p, 'h3', i)).join('');
+        const lista = PROJETOS.filter(p => p.destaque).sort(porData);
+        destaques.innerHTML = lista.map((p, i) => criarDestaque(p, i, lista.length)).join('');
     }
 
     const linguagens = new Set(['Python', 'Java', 'C', 'C++', 'JavaScript', 'TypeScript', 'SQL']);
@@ -441,7 +479,7 @@ function iniciarPortfolio() {
         });
         resultado = resultado.sort(estado.ordem === 'az' ? (a, b) => a.titulo.localeCompare(b.titulo, 'pt-BR') : porData);
 
-        lista.innerHTML = resultado.map((p, i) => criarCard(p, 'h2', i)).join('');
+        lista.innerHTML = resultado.map(p => criarCard(p, 'h2')).join('');
         vazio.hidden = resultado.length > 0;
 
         const filtrado = estado.q || estado.categoria !== 'todas' || estado.papel !== 'todos' || estado.demo;

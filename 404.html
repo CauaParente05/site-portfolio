@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Página não encontrada · Cauã Parente</title>
     <meta name="description" content="Página não encontrada.">
-    <meta name="theme-color" content="#1a103c">
+    <meta name="theme-color" content="#09080c">
     <meta property="og:title" content="Cauã Parente · Portfólio">
     <meta property="og:description" content="Estudante de Ciência da Computação na CESAR School. Back-end, sistemas, web e jogos.">
     <meta property="og:image" content="assets/foto.jpg">
@@ -14,7 +14,7 @@
     <script>(function(d){var t='escuro',m=matchMedia('(prefers-reduced-motion: reduce)').matches?'reduzido':'completo';try{if(localStorage.getItem('theme')==='claro')t='claro';var s=localStorage.getItem('movimento');if(s==='completo'||s==='reduzido')m=s}catch(e){}d.dataset.tema=t;d.dataset.movimento=m;d.classList.add('js')})(document.documentElement)</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -24,8 +24,8 @@
     <header class="cabecalho">
         <div class="container">
             <a class="marca" href="index.html" aria-label="Cauã Parente, página inicial">
-                <span class="marca-logo" aria-hidden="true">C</span>
-                <span class="marca-texto">caua<span>.</span>parente</span>
+                <span class="marca-logo" aria-hidden="true">c</span>
+                <span class="marca-texto">Cauã Parente</span>
             </a>
             <nav class="navegacao" aria-label="Principal">
                 <ul class="menu" id="menu">
@@ -59,11 +59,12 @@
     <main id="conteudo" tabindex="-1">
         <section class="erro">
             <div class="container">
+                <div class="migalhas"><p>Erro</p><p>Página não encontrada</p></div>
                 <p class="erro-codigo" aria-hidden="true">404</p>
-                <h1>Game over: página não encontrada</h1>
+                <h1>Game over: página <em>não encontrada</em></h1>
                 <p>O endereço que você tentou acessar não existe ou mudou de lugar. Sem problema: escolha uma fase para continuar.</p>
                 <div class="acoes">
-                    <a class="botao botao-primario" href="index.html">Voltar ao início</a>
+                    <a class="botao botao-primario" href="index.html">Voltar ao início <svg class="icone icone-seta" aria-hidden="true"><use href="#i-seta"></use></svg></a>
                     <a class="botao botao-secundario" href="portfolio.html">Ver projetos</a>
                 </div>
             </div>
@@ -72,13 +73,27 @@
 
     <footer class="rodape">
         <div class="container">
-            <ul class="redes">
-                <li><a href="https://github.com/CauaParente05" target="_blank" rel="noopener noreferrer" aria-label="GitHub (abre em nova aba)" data-dica="GitHub"><svg class="icone icone-cheio" aria-hidden="true"><use href="#i-github"></use></svg></a></li>
-                <li><a href="https://www.linkedin.com/in/cauaparente/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (abre em nova aba)" data-dica="LinkedIn"><svg class="icone icone-cheio" aria-hidden="true"><use href="#i-linkedin"></use></svg></a></li>
-                <li><a href="mailto:cauahenriqueccpar@gmail.com" aria-label="Enviar e-mail" data-dica="E-mail"><svg class="icone" aria-hidden="true"><use href="#i-email"></use></svg></a></li>
-            </ul>
-            <p class="rodape-dica"><button type="button" class="botao-texto" data-abrir-atalhos>Atalhos de teclado</button> · pressione <kbd>?</kbd></p>
-            <p>&copy; <span data-ano>2026</span> Cauã Henrique Cardozo Carneiro Parente</p>
+            <div class="rodape-topo">
+                <a class="rodape-marca" href="index.html">Cauã <em>Parente</em></a>
+                <nav aria-label="Rodapé">
+                    <ul class="rodape-links">
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="portfolio.html">Projetos</a></li>
+                        <li><a href="certificados.html">Certificados</a></li>
+                        <li><a href="biografia.html">Sobre mim</a></li>
+                    </ul>
+                </nav>
+                <ul class="redes">
+                    <li><a href="https://github.com/CauaParente05" target="_blank" rel="noopener noreferrer" aria-label="GitHub (abre em nova aba)" data-dica="GitHub"><svg class="icone icone-cheio" aria-hidden="true"><use href="#i-github"></use></svg></a></li>
+                    <li><a href="https://www.linkedin.com/in/cauaparente/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (abre em nova aba)" data-dica="LinkedIn"><svg class="icone icone-cheio" aria-hidden="true"><use href="#i-linkedin"></use></svg></a></li>
+                    <li><a href="mailto:cauahenriqueccpar@gmail.com" aria-label="Enviar e-mail" data-dica="E-mail"><svg class="icone" aria-hidden="true"><use href="#i-email"></use></svg></a></li>
+                </ul>
+            </div>
+            <div class="rodape-base">
+                <p>&copy; <span data-ano>2026</span> Cauã Henrique Cardozo Carneiro Parente</p>
+                <p class="rodape-dica"><button type="button" class="botao-texto" data-abrir-atalhos>Atalhos de teclado</button> · <kbd>?</kbd></p>
+                <p>Feito à mão com HTML, CSS e JavaScript</p>
+            </div>
         </div>
     </footer>
 

@@ -42,8 +42,7 @@ Cursos, eventos e exames de idioma, com filtro por tipo e um botão "Verificar" 
 - Atalhos de teclado: `T` troca o tema, `A` ativa ou reduz as animações, `/` abre a busca de projetos e `?` mostra a ajuda
 - Navegação acessível: link "pular para o conteúdo", foco visível e menu adaptado para celular
 - Página 404 personalizada
-- Animações: constelação interativa no topo, títulos surgindo palavra por palavra, aurora de luz ao fundo, duas faixas de tecnologias em sentidos opostos, terminal digitando, selos flutuando ao redor da foto, contadores, cards e foto com inclinação 3D e holofote, botões magnéticos com reflexo e onda ao clicar, linha do tempo desenhada ao rolar e transição suave entre páginas
 
 ### Movimento reduzido
 
-Quando o sistema operacional pede menos animação (no Windows, a opção "Efeitos de animação" desligada), o site entra no modo reduzido: os efeitos suaves continuam, mas saem os deslocamentos grandes e os movimentos contínuos. O botão de brilho no topo permite trocar de modo a qualquer momento, e a escolha fica salva no navegador.
+Quando o sistema operacional pede menos animação (no Windows, a opção "Efeitos de animação" desligada), o site entra no modo reduzido: a entrada do topo vira um simples aparecer, a constelação fica parada, e saem as faixas em movimento, o parallax, as inclinações, os ímãs e os brilhos contínuos. O botão de brilho no topo permite trocar de modo a qualquer momento, sem recarregar, e a escolha fica salva no navegador.
