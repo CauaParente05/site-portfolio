@@ -11,3 +11,18 @@ Imagens/
 desktop.ini
 Thumbs.db
 .DS_Store
+
+# Documentação interna de planejamento e instruções da IA (uso local)
+GEMINI.md
+docs/
+
+# Dependências, logs e relatórios de teste local/CI
+node_modules/
+playwright-report/
+test-results/
+.playwright/
+debug.log
+*.log
+.env
+.env.*
+
