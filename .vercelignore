@@ -1,0 +1,19 @@
+# Arquivos de desenvolvimento, testes e docs que não precisam subir para a Vercel.
+# Mantém src/, scripts/, dados/, js/, css/, jogos/, midia/ e package.json ("type": "module").
+.github/
+tests/
+docs/
+Certificados/
+Imagens/
+node_modules/
+playwright-report/
+test-results/
+.playwright/
+GEMINI.md
+README.md
+eslint.config.mjs
+playwright.config.mjs
+package-lock.json
+*.log
+.env
+.env.*
