@@ -105,7 +105,7 @@ export function iniciarPaginaCertificados() {
     .join('');
 
   const pedido = new URLSearchParams(window.location.search).get('tipo');
-  let tipoAtual = TIPOS_CERTIFICADO[pedido] ? pedido : 'todos';
+  let tipoAtual = pedido && Object.hasOwn(TIPOS_CERTIFICADO, pedido) ? pedido : 'todos';
 
   function renderizar() {
     const resultado = CERTIFICADOS.filter(
@@ -119,7 +119,7 @@ export function iniciarPaginaCertificados() {
     status.innerHTML =
       tipoAtual === 'todos'
         ? `Mostrando todos os <strong>${resultado.length}</strong> registros, do mais recente ao mais antigo`
-        : `Mostrando <strong>${resultado.length}</strong> de ${CERTIFICADOS.length} registros em ${escapar(TIPOS_CERTIFICADO[tipoAtual].toLowerCase())}`;
+        : `Mostrando <strong>${resultado.length}</strong> de ${CERTIFICADOS.length} registros em ${escapar((Object.hasOwn(TIPOS_CERTIFICADO, tipoAtual) ? TIPOS_CERTIFICADO[tipoAtual] : '').toLowerCase())}`;
     window.history.replaceState(
       null,
       '',

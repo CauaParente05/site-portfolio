@@ -17,8 +17,9 @@ concurrency:
 
 jobs:
   qualidade:
-    name: Lint, Testes Unitários, CSP e E2E
+    name: Lint, Testes Unitários, CSP, Audit e E2E
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     steps:
       - name: Checkout do repositório
@@ -33,9 +34,6 @@ jobs:
       - name: Instalar dependências
         run: npm ci
 
-      - name: Instalar navegador Chromium do Playwright
-        run: npx playwright install --with-deps chromium
-
       - name: Executar lint (ESLint + JSDoc)
         run: npm run lint
 
@@ -44,6 +42,12 @@ jobs:
 
       - name: Validar CSP, privacidade e sincronia HTML
         run: npm run check
+
+      - name: Auditar vulnerabilidades em dependências (high/critical)
+        run: npm audit --audit-level=high
+
+      - name: Instalar navegador Chromium do Playwright
+        run: npx playwright install --with-deps chromium
 
       - name: Executar testes E2E (Playwright)
         run: npm run test:e2e

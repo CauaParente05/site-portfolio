@@ -22,6 +22,7 @@ const REGEX_ANSI = new RegExp(`${ESC}\\[[0-9;?]*[A-Za-z]`, 'g');
 const REGEX_LIMPAR_TELA = new RegExp(
   `${ESC}\\[2J${ESC}\\[H|${ESC}\\[H${ESC}\\[2J|${ESC}\\[2J`,
 );
+const REGEX_PROPORCAO = /^\d+(?:\.\d+)?\s*\/\s*\d+(?:\.\d+)?$/;
 
 let dialogo = null;
 let palco = null;
@@ -246,7 +247,8 @@ function mostrar(indice) {
   if (demo.tipo === 'jogo' || demo.tipo === 'site') {
     // Sites externos rodam isolados em sandbox sem acesso à página principal.
     const isolamento = demo.tipo === 'site' ? ' sandbox="allow-scripts allow-same-origin allow-forms"' : '';
-    const proporcao = demo.proporcao || '16 / 9';
+    const proporcaoBruta = typeof demo.proporcao === 'string' ? demo.proporcao.trim() : '';
+    const proporcao = REGEX_PROPORCAO.test(proporcaoBruta) ? proporcaoBruta : '16 / 9';
     palco.innerHTML = `<div class="demo-moldura" style="aspect-ratio: ${escapar(proporcao)}">
             <iframe src="${srcSeguro}" title="${escapar(projetoAtual.titulo)}" allow="fullscreen; autoplay; gamepad" allowfullscreen${isolamento}></iframe></div>`;
   } else if (demo.tipo === 'video') {

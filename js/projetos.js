@@ -32,13 +32,14 @@ const porData = (a, b) => b.data.localeCompare(a.data) || a.titulo.localeCompare
 
 // Capa clicável no topo do card: imagem da demonstração ou prévia de terminal.
 function criarCapa(projeto, demo, carregamento = 'lazy') {
+  const idDemo = slug(projeto.titulo);
   const rotulo = `${demo.rotulo}: ${projeto.titulo}`;
-  const acao = `<span class="capa-acao">${icone(ICONE_DEMO[demo.tipo])}${escapar(demo.rotulo)}</span>`;
+  const acao = `<button type="button" class="capa-acao" data-demo="${idDemo}" aria-label="${escapar(rotulo)}">${icone(ICONE_DEMO[demo.tipo])}${escapar(demo.rotulo)}</button>`;
   const selo = `<span class="capa-selo">${escapar(SELO_DEMO[demo.tipo])}</span>`;
 
   if (demo.capa) {
-    return `<button type="button" class="projeto-capa" data-demo="${slug(projeto.titulo)}" aria-label="${escapar(rotulo)}">
-            <img src="${linkSeguro(demo.capa)}" alt="" loading="${carregamento}" decoding="async">${selo}${acao}</button>`;
+    return `<div class="projeto-capa" data-demo="${idDemo}">
+            <img src="${linkSeguro(demo.capa)}" alt="" loading="${carregamento}" decoding="async">${selo}${acao}</div>`;
   }
 
   const linhas = (demo.previa ?? [])
@@ -49,9 +50,9 @@ function criarCapa(projeto, demo, carregamento = 'lazy') {
     )
     .join('\n');
 
-  return `<button type="button" class="projeto-capa capa-terminal" data-demo="${slug(projeto.titulo)}" aria-label="${escapar(rotulo)}">
+  return `<div class="projeto-capa capa-terminal" data-demo="${idDemo}">
         <span class="mini-barra" aria-hidden="true"><i></i><i></i><i></i></span>
-        <code aria-hidden="true">${linhas}<b class="cursor"></b></code>${selo}${acao}</button>`;
+        <code aria-hidden="true">${linhas}<b class="cursor"></b></code>${selo}${acao}</div>`;
 }
 
 // Projetos sem demonstração recebem capa tipográfica para manter o ritmo visual da grade.
@@ -155,7 +156,7 @@ function criarDestaque(projeto, indice, total) {
   const formatarNumero = (valor) => String(valor).padStart(2, '0');
   return `
         <li class="destaque">
-            <div class="destaque-midia revelar-midia">${demo ? criarCapa(projeto, demo, 'eager') : criarCapaTipografica(projeto)}</div>
+            <div class="destaque-midia revelar-midia">${demo ? criarCapa(projeto, demo) : criarCapaTipografica(projeto)}</div>
             <article class="destaque-info" aria-labelledby="dest-${idDestaque}">
                 <span class="destaque-indice" aria-hidden="true"><b>${formatarNumero(indice + 1)}</b> / ${formatarNumero(total)}</span>
                 <div class="projeto-meta">
@@ -235,9 +236,10 @@ export function iniciarPortfolio() {
   );
 
   const parametros = new URLSearchParams(window.location.search);
+  const categoriaParam = parametros.get('categoria');
   const estado = {
     q: parametros.get('q') || '',
-    categoria: CATEGORIAS[parametros.get('categoria')] ? parametros.get('categoria') : 'todas',
+    categoria: categoriaParam && Object.hasOwn(CATEGORIAS, categoriaParam) ? categoriaParam : 'todas',
     papel: ['autor', 'colaborador'].includes(parametros.get('papel')) ? parametros.get('papel') : 'todos',
     ordem: parametros.get('ordem') === 'az' ? 'az' : 'recentes',
     demo: parametros.get('demo') === '1',

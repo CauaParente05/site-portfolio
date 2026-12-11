@@ -230,7 +230,7 @@ html[data-movimento="reduzido"] .stack-lista a.stack-tag { transition: none; }
 @media (hover: hover) and (pointer: fine) {
     .cert { position: relative; isolation: isolate; }
     .cert::before {
-        content: ''; position: absolute; inset: 0 -1.25rem; z-index: -1; border-radius: 14px; pointer-events: none;
+        content: ''; position: absolute; inset: 0 calc(-1 * min(1.25rem, var(--margem))); z-index: -1; border-radius: 14px; pointer-events: none;
         background: radial-gradient(480px circle at var(--mx, 50%) var(--my, 50%), var(--acento-suave), transparent 60%);
         opacity: 0; transition: opacity 250ms ease;
     }

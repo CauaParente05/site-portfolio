@@ -1,53 +1,82 @@
-# 👥 Site Portfólio
+# Site Portfólio — Cauã Parente (v2.0)
 
-Seja bem-vindo ao meu site!
+Portfólio pessoal e plataforma de apresentação profissional construída em **HTML5, CSS3 modular e JavaScript ES Modules puros** (sem framework de UI em runtime), hospedada estaticamente na Vercel com política de segurança (`CSP`) estrita e suíte automatizada de testes unitários, acessibilidade e E2E.
 
-Nele você encontrará um pouco da minha história, os projetos que criei e aqueles dos quais participei, meus certificados e formas de contato.
+## Sobre o projeto
 
-## 📋 Sobre o Projeto
+O site nasceu na disciplina de Introdução à Computação da **CESAR School** e evoluiu na **v2.0** para uma vitrine técnica voltada a recrutadores, lideranças técnicas e parceiros: reúne trajetória, **Estudos de Caso técnicos** com deep-link compartilhável, **Currículo imprimível (A4)**, **Paleta de Comandos (`Ctrl+K`)**, **tags de tecnologia clicáveis**, **17 demonstrações interativas** (WebAssembly, terminal gravado e vídeos), **certificados verificáveis** e **SEO técnico completo**.
 
-O site portfólio é um projeto desenvolvido para a disciplina de Introdução à Computação da CESAR School. A **intenção é que cada aluno desenvolva o próprio site, com biografia, projetos e outras informações, para praticar e aprender HTML, CSS e JavaScript**. Este é o meu site; sinta-se convidado(a) a conhecê-lo.
+## Tecnologias utilizadas
 
-## 🛠️ Tecnologias Utilizadas
+- **Front-end (runtime zero-dependência):** HTML5 semântico, CSS3 modular (`css/`), JavaScript ES Modules (`js/` e `dados/`).
+- **Jogos em WebAssembly:** C + raylib compilados com Emscripten (`jogos/`).
+- **Qualidade e automação (dev/CI):** Node.js ≥ 20 (`node:test`), ESLint + `eslint-plugin-jsdoc`, Playwright + `@axe-core/playwright`, GitHub Actions (`.github/workflows/ci.yml`).
+- **Hospedagem e segurança:** Vercel (`vercel.json`) com `Content-Security-Policy` por hash `SHA-256` (sem `'unsafe-inline'` em `script-src`), `HSTS`, `COOP`, `CORP`, `Permissions-Policy` e `Cache-Control` otimizado.
 
-![HTML](https://img.shields.io/badge/HTML-white?style=for-the-badge&logo=html5&logoColor=white&logoSize=auto&color=red)
-![CSS](https://img.shields.io/badge/CSS-white?style=for-the-badge&logo=css&logoColor=white&logoSize=auto&color=blue)
-![JavaScript](https://img.shields.io/badge/JavaScript-yellow?style=for-the-badge&logo=javascript&logoColor=white&logoSize=auto)
-![Markdown](https://img.shields.io/badge/Markdown-000000?style=for-the-badge&logo=markdown&logoColor=white)
+## Recursos da v2.0
 
-## 🙋 Sobre mim
+- **Estudos de Caso técnicos com deep-link (`?projeto=<slug>`):** os projetos em destaque (`HEALTH-SEC`, `SENSE · SEBRAE-PE`, `Revitaliza Recife`, `CESAR 30 anos`) apresentam Problema, Meu papel na equipe, Arquitetura/Decisões e Desafios/Aprendizados em diálogo acessível, com botão **"Copiar link"** (`portfolio.html?projeto=<slug>`) e suporte a coexistência com filtros.
+- **Selo de disponibilidade e Currículo imprimível (`curriculo.html`):** status de disponibilidade centralizado em `dados/perfil.js`, acesso ao currículo a 1 clique de qualquer página e folha `@media print` em alto contraste pronta para salvar em PDF (1–2 páginas A4), sem expor dados pessoais sensíveis.
+- **Paleta de Comandos (`Ctrl+K` / `⌘K`) e tags clicáveis:** busca instantânea unificada por projetos, tecnologias, certificados e ações rápidas (trocar tema, alternar animações, copiar e-mail, abrir currículo ou navegar), além de tecnologias clicáveis na Home e nos cards filtrando diretamente `portfolio.html?q=<tecnologia>`.
+- **Demonstrações interativas (17 projetos):**
+  - **Jogos WebAssembly:** *Metroid Leveling* (`~15 MB`) e *Revitaliza Recife* (`~8 MB`) com pré-tela informando tamanho aproximado do download e controles antes de baixar os binários, além do *Jogo do Número Secreto* em iframe isolado.
+  - **Terminal gravado:** sessões reais executadas no Ubuntu (WSL) reproduzidas com controles de pausa, velocidade e "mostrar tudo" (`midia/terminais.js`).
+  - **Vídeos locais:** gravações de execução real em `midia/`, sem exposição de dados sensíveis.
+- **Certificados com privacidade (`certificados.html`):** filtro por tipo, trilhas expansíveis e links oficiais de verificação. Os PDFs originais permanecem apenas localmente (`Certificados/` e `Imagens/` fora do Git e do deploy).
+- **Acessibilidade (WCAG 2.2 AA) e preferências:** temas escuro e claro aplicados sem flash (script inline validado por hash SHA-256), modo de movimento reduzido sincronizado com `prefers-reduced-motion` e alternável a qualquer momento (`A`), leitura em voz alta, atalhos de teclado (`Ctrl+K`, `T`, `A`, `/`, `?`), foco gerenciado em diálogos e 0 violações críticas/sérias no `@axe-core/playwright`.
+- **SEO técnico e prévia social rica:** `<title>`, `<meta name="description">`, `canonical`, Open Graph (`assets/og-cover.png` `1200×630`), Twitter Card, JSON-LD (`Person` + `WebSite`), `robots.txt` e `sitemap.xml` gerados automaticamente no build.
 
-Aqui você encontrará curiosidades sobre mim, como comecei a gostar de tecnologia e programação, uma linha do tempo da minha jornada e os idiomas que falo ou estou aprendendo.
+## Estrutura modular de pastas
 
-## 📑 Projetos
+```text
+.
+├── src/
+│   ├── parciais/        # Head, cabeçalho, rodapé, sprites SVG e diálogos comuns
+│   └── paginas/         # Conteúdo específico de cada rota (index, portfolio, certificados, biografia, curriculo, 404)
+├── dados/               # Fonte única de dados imutáveis (perfil.js, projetos.js, estudos-caso.js, certificados.js)
+├── js/                  # ES Modules (lógica pura *-logica.js/utils.js/metricas.js separada da camada DOM)
+├── css/                 # Folhas modulares (tokens, base, layout, componentes, paginas, animacoes, responsivo, etc.)
+├── scripts/             # Build de parciais/SEO, validador CSP/privacidade/limites, servidor local e gerador OG
+├── tests/               # Testes unitários (node:test) e suíte E2E + acessibilidade (tests/e2e/*.spec.mjs)
+├── jogos/               # Jogos em C/raylib compilados para WebAssembly (binários preservados)
+├── midia/               # Capas WebP, vídeos MP4 e sessões gravadas de terminal
+├── assets/              # Foto de perfil, ícones e banner Open Graph (og-cover.png)
+├── vercel.json          # Headers de segurança (CSP, HSTS, COOP, CORP) e Cache-Control
+└── .github/workflows/   # Pipeline de CI (ci.yml)
+```
 
-Reúne todos os meus repositórios e os projetos em que colaborei, com busca, filtros por área e por participação (autor ou colaborador) e ordenação. Como os filtros ficam salvos no endereço da página, é possível compartilhar uma lista já filtrada.
+## Comandos
 
-## 🎮 Demonstrações dos projetos
+Requer **Node.js ≥ 20**.
 
-Dezessete projetos podem ser vistos funcionando sem sair do site (filtro "Com demonstração" na página de projetos):
+```bash
+# Instalar dependências de desenvolvimento (ESLint, Playwright, axe-core)
+npm install
 
-- **Jogos jogáveis no navegador:** Metroid Leveling e Revitaliza Recife foram escritos em C com raylib e compilados para WebAssembly com o Emscripten, sem alterar o código original (pasta `jogos/`). O Jogo do Número Secreto é carregado direto da Vercel.
-- **Terminal com execução real:** o shell, o escalonador, o algoritmo do banqueiro, a sincronização com threads, o produto tensorial, o Pet Care, o Click Delivery e a API FastAPI foram executados de verdade no Ubuntu (WSL), e as sessões foram gravadas para o site reproduzir, com controles de pausa, velocidade e "mostrar tudo" (`midia/terminais.js`).
-- **Vídeos:** HEALTH-SEC (com MySQL) e SENSE (com Docker) rodaram localmente, com os dados de teste dos próprios projetos; JC REC.O e SushiEmCasa também foram executados localmente, com conteúdo de exemplo; o vídeo do Brasilino mostra as alterações do pull request aceito; o do Caça as Estrelas mostra o site do projeto (pasta `midia/`). Nenhum vídeo mostra CPF, telefone ou e-mail, mesmo fictícios.
+# Subir servidor local com os headers reais do vercel.json (http://127.0.0.1:4173)
+npm run dev
 
-## 🎓 Certificados
+# Montar HTMLs na raiz, robots.txt e sitemap.xml a partir de src/ e dados/
+npm run build
 
-Cursos, eventos e exames de idioma, com filtro por tipo e um botão "Verificar" que leva à página oficial do emissor. Os PDFs originais **não** são publicados: a pasta `Certificados/` está no `.gitignore` e fica apenas no meu computador. Códigos de autenticidade também não entram no site, porque permitiriam baixar o certificado completo.
+# Validar CSP (hash SHA-256 em LF), privacidade, limites <= 400 linhas e sincronia HTML/SEO
+npm run check
 
-## ✨ Recursos
+# Rodar ESLint (incluindo regras de JSDoc e separação de camadas)
+npm run lint
 
-- Tema claro e escuro, lembrado entre as visitas e aplicado antes de a página aparecer, sem "piscar"
-- Leitura da página em voz alta, com botão para interromper
-- Atalhos de teclado: `T` troca o tema, `A` ativa ou reduz as animações, `/` abre a busca de projetos e `?` mostra a ajuda
-- Navegação acessível: link "pular para o conteúdo", foco visível e menu adaptado para celular
-- Página 404 personalizada
+# Executar testes unitários (node:test)
+npm test
 
-### Movimento reduzido
+# Executar suíte E2E e acessibilidade WCAG 2.2 AA (Playwright desktop + mobile)
+npm run test:e2e
 
-Quando o sistema operacional pede menos animação (no Windows, a opção "Efeitos de animação" desligada), o site entra no modo reduzido: a entrada do topo vira um simples aparecer, a constelação fica parada, e saem as faixas em movimento, o parallax, as inclinações, os ímãs e os brilhos contínuos. O botão de brilho no topo permite trocar de modo a qualquer momento, sem recarregar, e a escolha fica salva no navegador.
+# Regerar offline o banner Open Graph (assets/og-cover.png, 1200×630)
+npm run og
+```
 
-### SEO, prévia social e build estático
+## Como adicionar conteúdo
 
-- `npm run build` monta os HTMLs a partir de `src/` e gera automaticamente `robots.txt` e `sitemap.xml` com as rotas públicas indexáveis, metadados Open Graph / Twitter e JSON-LD (`Person` + `WebSite`) na página inicial.
-- `npm run og` gera de forma reproduzível e offline o banner Open Graph `assets/og-cover.png` (`1200×630`).
+- **Novo projeto (com ou sem estudo de caso):** editar `dados/projetos.js` (e opcionalmente `dados/estudos-caso.js`) e rodar `npm run build` + `npm run check`.
+- **Novo certificado:** editar `dados/certificados.js` e rodar `npm run build` + `npm run check`.
+- **Disponibilidade ou currículo:** editar `dados/perfil.js` e rodar `npm run build` + `npm run check`.

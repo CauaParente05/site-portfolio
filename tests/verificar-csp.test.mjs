@@ -507,6 +507,28 @@ describe('Privacidade — bloqueio de referências a Certificados/ e Imagens/ (R
   });
 });
 
+describe('Limites de manutenibilidade — arquivos modulares <= 400 linhas (RNF07)', () => {
+  it('falha quando um arquivo em js/, css/, dados/ ou scripts/ ultrapassa 400 linhas e aceita exatamente 400 linhas', (t) => {
+    const hashEsperado = calcularHashCsp(SCRIPT_TEMA_EXEMPLO);
+    const exatamente400 = `${Array.from({ length: 400 }, (_, i) => `const l${i} = ${i};`).join('\n')}\n`;
+    const acima401 = `${Array.from({ length: 401 }, (_, i) => `const l${i} = ${i};`).join('\n')}\n`;
+    const dir = criarRepositorioTemporario(t, {
+      'vercel.json': JSON.stringify(criarVercelValido([hashEsperado])),
+      'index.html': `<!DOCTYPE html><html><head><script>${SCRIPT_TEMA_EXEMPLO}</script></head></html>`,
+      'js/ok.js': exatamente400,
+      'js/grande.js': acima401,
+      'css/grande.css': `${Array.from({ length: 401 }, (_, i) => `.c${i} { color: #fff; }`).join('\n')}\n`,
+    });
+
+    const resultado = validarRepositorio(dir);
+
+    assert.equal(resultado.valido, false);
+    assert.ok(!resultado.erros.some((msg) => msg.includes('js/ok.js')));
+    assert.ok(resultado.erros.some((msg) => msg.includes('RNF07') && msg.includes('js/grande.js') && msg.includes('401')));
+    assert.ok(resultado.erros.some((msg) => msg.includes('RNF07') && msg.includes('css/grande.css') && msg.includes('401')));
+  });
+});
+
 describe('Validação real do repositório atual', () => {
   it('passa com 0 erros no repositório do portfólio', () => {
     const resultado = validarRepositorio(DIRETORIO_RAIZ_PROJETO);
