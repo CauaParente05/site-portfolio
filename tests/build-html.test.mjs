@@ -1,0 +1,208 @@
+import { describe, it } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+import { PERFIL } from '../dados/perfil.js';
+import { calcularTodasMetricas } from '../js/metricas.js';
+import {
+  calcularHashCsp,
+  extrairScriptsInlineExecutaveis,
+  validarConfiguracaoVercel,
+} from '../scripts/verificar-csp.mjs';
+import {
+  construirHtml,
+  montarHtmlPaginas,
+  normalizarLF,
+  verificarSincroniaHtml,
+} from '../scripts/build-html.mjs';
+
+const DIRETORIO_RAIZ_PROJETO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const ROTAS_ESPERADAS = ['index.html', 'portfolio.html', 'certificados.html', 'biografia.html', '404.html'];
+
+function criarDiretorioTemporario(t, prefixo = 'build-html-') {
+  const diretorio = fs.mkdtempSync(path.join(os.tmpdir(), prefixo));
+  t.after(() => {
+    fs.rmSync(diretorio, { recursive: true, force: true });
+  });
+  return diretorio;
+}
+
+function copiarTemplatesParaTemporario(diretorioDestino) {
+  fs.cpSync(path.join(DIRETORIO_RAIZ_PROJETO, 'src'), path.join(diretorioDestino, 'src'), {
+    recursive: true,
+  });
+}
+
+function extrairBlocoMenu(html) {
+  const match = /<ul class="menu" id="menu">([\s\S]*?)<\/ul>/i.exec(html);
+  assert.ok(match, 'Bloco <ul class="menu" id="menu"> deve existir no HTML gerado');
+  return match[1];
+}
+
+describe('Normalização LF e montagem determinística de HTML (Task 1.3)', () => {
+  it('normaliza CRLF e CR para LF', () => {
+    assert.equal(normalizarLF('a\r\nb\rc\n'), 'a\nb\nc\n');
+  });
+
+  it('gera as 5 páginas de forma determinística, apenas em LF e sem placeholders residuais', () => {
+    const primeiraExecucao = montarHtmlPaginas({ diretorioRaiz: DIRETORIO_RAIZ_PROJETO });
+    const segundaExecucao = montarHtmlPaginas({ diretorioRaiz: DIRETORIO_RAIZ_PROJETO });
+
+    assert.deepEqual([...primeiraExecucao.keys()], ROTAS_ESPERADAS);
+
+    for (const rota of ROTAS_ESPERADAS) {
+      const html1 = primeiraExecucao.get(rota);
+      const html2 = segundaExecucao.get(rota);
+
+      assert.equal(html1, html2, `Geração de ${rota} deve ser determinística`);
+      assert.ok(!html1.includes('\r'), `${rota} não pode conter CR/CRLF`);
+      assert.ok(html1.endsWith('\n'), `${rota} deve terminar com quebra de linha LF`);
+      assert.doesNotMatch(html1, /\{\{[^{}]+\}\}/, `${rota} não pode manter placeholders {{...}}`);
+      assert.match(
+        html1,
+        /^<!DOCTYPE html>\n<!-- Gerado por scripts\/build-html\.mjs a partir de src\/ — edite os templates em src\/ e rode npm run build\. -->\n<html /,
+        `${rota} deve trazer o comentário de aviso logo após <!DOCTYPE html>`
+      );
+    }
+  });
+
+  it('lança erro explícito quando resta algum placeholder não substituído no template', (t) => {
+    const dirTemp = criarDiretorioTemporario(t);
+    copiarTemplatesParaTemporario(dirTemp);
+    const pagina404 = path.join(dirTemp, 'src', 'paginas', '404.html');
+    fs.appendFileSync(pagina404, '\n<p>{{PLACEHOLDER_INEXISTENTE}}</p>\n', 'utf8');
+
+    assert.throws(
+      () => montarHtmlPaginas({ diretorioRaiz: dirTemp }),
+      /PLACEHOLDER_INEXISTENTE/,
+      'Deve acusar placeholder não resolvido'
+    );
+  });
+});
+
+describe('Injeção de métricas, ano do rodapé e navegação ativa (RN08, RN09)', () => {
+  it('injeta os contadores exatos de calcularTodasMetricas() em index.html e certificados.html', () => {
+    const { numeros } = calcularTodasMetricas();
+    const paginas = montarHtmlPaginas({ diretorioRaiz: DIRETORIO_RAIZ_PROJETO });
+    const indexHtml = paginas.get('index.html');
+    const certHtml = paginas.get('certificados.html');
+
+    assert.equal(numeros.total, 21);
+    assert.equal(numeros.equipe, 8);
+    assert.equal(numeros.certificados, 18);
+    assert.equal(numeros.horas, 132);
+    assert.equal(numeros.emissores, 9);
+
+    assert.ok(indexHtml.includes(`<span data-total-projetos>${numeros.total}</span>`));
+    assert.ok(indexHtml.includes(`<strong data-numero="total" data-contar>${numeros.total}</strong>`));
+    assert.ok(indexHtml.includes(`<strong data-numero="equipe" data-contar>${numeros.equipe}</strong>`));
+    assert.ok(indexHtml.includes(`<strong data-numero="certificados" data-contar>${numeros.certificados}</strong>`));
+    assert.ok(indexHtml.includes(`<span data-numero="horas" data-contar>${numeros.horas}</span>`));
+
+    assert.ok(certHtml.includes(`<strong data-numero="certificados" data-contar>${numeros.certificados}</strong>`));
+    assert.ok(certHtml.includes(`<span data-numero="horas" data-contar>${numeros.horas}</span>`));
+    assert.ok(certHtml.includes(`<strong data-numero="emissores" data-contar>${numeros.emissores}</strong>`));
+
+    for (const rota of ROTAS_ESPERADAS) {
+      const html = paginas.get(rota);
+      assert.ok(
+        html.includes(`<span data-ano>${PERFIL.anoRodape}</span>`),
+        `${rota} deve exibir PERFIL.anoRodape no rodapé`
+      );
+    }
+  });
+
+  it('marca aria-current="page" exclusivamente na rota ativa e em nenhuma na 404.html', () => {
+    const paginas = montarHtmlPaginas({ diretorioRaiz: DIRETORIO_RAIZ_PROJETO });
+    const linksEsperados = {
+      'index.html': 'href="index.html" aria-current="page"',
+      'portfolio.html': 'href="portfolio.html" aria-current="page"',
+      'certificados.html': 'href="certificados.html" aria-current="page"',
+      'biografia.html': 'href="biografia.html" aria-current="page"',
+      '404.html': null,
+    };
+
+    for (const [rota, trechoEsperado] of Object.entries(linksEsperados)) {
+      const menu = extrairBlocoMenu(paginas.get(rota));
+      const ocorrencias = menu.match(/aria-current="page"/g) ?? [];
+      if (trechoEsperado === null) {
+        assert.equal(ocorrencias.length, 0, '404.html não deve ter link ativo no menu');
+      } else {
+        assert.equal(ocorrencias.length, 1, `${rota} deve ter exatamente 1 link ativo no menu`);
+        assert.ok(menu.includes(trechoEsperado), `${rota} deve marcar ${trechoEsperado}`);
+      }
+    }
+  });
+});
+
+describe('Compatibilidade com hash SHA-256 da CSP (RN12)', () => {
+  it('mantém o script inline gerado com hash idêntico ao configurado em vercel.json', () => {
+    const configuracaoVercel = JSON.parse(
+      fs.readFileSync(path.join(DIRETORIO_RAIZ_PROJETO, 'vercel.json'), 'utf8')
+    );
+    const { hashesEsperados } = validarConfiguracaoVercel(configuracaoVercel);
+    assert.ok(hashesEsperados.length > 0, 'vercel.json deve declarar ao menos um hash SHA-256');
+
+    const conjuntoEsperados = new Set(hashesEsperados);
+    const paginas = montarHtmlPaginas({ diretorioRaiz: DIRETORIO_RAIZ_PROJETO });
+
+    for (const [rota, html] of paginas.entries()) {
+      const scriptsInline = extrairScriptsInlineExecutaveis(html);
+      assert.equal(scriptsInline.length, 1, `${rota} deve possuir exatamente 1 script inline executável`);
+      const hash = calcularHashCsp(scriptsInline[0]);
+      assert.ok(
+        conjuntoEsperados.has(hash),
+        `Hash de ${rota} (${hash}) deve bater com vercel.json (${hashesEsperados.join(', ')})`
+      );
+    }
+  });
+});
+
+describe('Escrita em disco e verificação de sincronia (construirHtml / verificarSincroniaHtml)', () => {
+  it('passa quando todos os HTMLs gravados estão sincronizados e tolera CRLF em disco', (t) => {
+    const dirTemp = criarDiretorioTemporario(t);
+    copiarTemplatesParaTemporario(dirTemp);
+
+    const resultadoBuild = construirHtml({ diretorioRaiz: dirTemp, diretorioSaida: dirTemp });
+    assert.deepEqual(resultadoBuild.arquivosGerados, ROTAS_ESPERADAS);
+
+    const sincroniaLF = verificarSincroniaHtml({ diretorioRaiz: dirTemp, diretorioSaida: dirTemp });
+    assert.equal(sincroniaLF.sincronizado, true);
+    assert.deepEqual(sincroniaLF.erros, []);
+    assert.equal(sincroniaLF.arquivosVerificados, ROTAS_ESPERADAS.length);
+
+    // Simula checkout Windows convertendo um arquivo em disco para CRLF
+    const caminhoIndex = path.join(dirTemp, 'index.html');
+    const conteudoLF = fs.readFileSync(caminhoIndex, 'utf8');
+    fs.writeFileSync(caminhoIndex, conteudoLF.replace(/\n/g, '\r\n'), 'utf8');
+
+    const sincroniaCRLF = verificarSincroniaHtml({ diretorioRaiz: dirTemp, diretorioSaida: dirTemp });
+    assert.equal(sincroniaCRLF.sincronizado, true, 'CRLF em disco não deve gerar falso positivo');
+    assert.deepEqual(sincroniaCRLF.erros, []);
+  });
+
+  it('falha com diagnóstico claro quando um HTML em disco diverge ou está ausente', (t) => {
+    const dirTemp = criarDiretorioTemporario(t);
+    copiarTemplatesParaTemporario(dirTemp);
+    construirHtml({ diretorioRaiz: dirTemp, diretorioSaida: dirTemp });
+
+    const caminhoPortfolio = path.join(dirTemp, 'portfolio.html');
+    fs.appendFileSync(caminhoPortfolio, '<!-- alteracao manual -->\n', 'utf8');
+    fs.unlinkSync(path.join(dirTemp, '404.html'));
+
+    const resultado = verificarSincroniaHtml({ diretorioRaiz: dirTemp, diretorioSaida: dirTemp });
+
+    assert.equal(resultado.sincronizado, false);
+    assert.ok(
+      resultado.erros.some((erro) => erro.includes('portfolio.html')),
+      `Esperava erro citando portfolio.html, recebeu: ${resultado.erros.join('; ')}`
+    );
+    assert.ok(
+      resultado.erros.some((erro) => erro.includes('404.html')),
+      `Esperava erro citando 404.html ausente, recebeu: ${resultado.erros.join('; ')}`
+    );
+  });
+});

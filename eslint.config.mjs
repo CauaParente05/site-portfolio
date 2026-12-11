@@ -13,12 +13,6 @@ export default [
       'Imagens/**',
       'jogos/**',
       'midia/**',
-      // Scripts legados da raiz — serão modularizados e cobertos pelo ESLint na Fase 1 (Task 1.4).
-      'script.js',
-      'projetos.js',
-      'certificados.js',
-      'demos.js',
-      'animacoes.js',
     ],
   },
   js.configs.recommended,
@@ -68,10 +62,20 @@ export default [
     },
   },
   {
-    files: ['js/**/*.js', 'js/**/*.mjs', 'dados/**/*.js', 'dados/**/*.mjs'],
+    files: ['js/**/*.js', 'js/**/*.mjs'],
+    ignores: ['js/utils.js', 'js/metricas.js', 'js/*-logica.js'],
     languageOptions: {
       globals: {
         ...globals.browser,
+      },
+    },
+  },
+  {
+    // Módulos puros (dados/ e lógica pura): bloqueia uso acidental de window/document/location.
+    files: ['dados/**/*.js', 'dados/**/*.mjs', 'js/utils.js', 'js/metricas.js', 'js/*-logica.js'],
+    languageOptions: {
+      globals: {
+        ...globals['shared-node-browser'],
       },
     },
   },

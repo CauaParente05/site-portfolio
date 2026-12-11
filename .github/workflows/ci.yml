@@ -42,7 +42,7 @@ jobs:
       - name: Executar testes unitários
         run: npm test
 
-      - name: Validar CSP e privacidade
+      - name: Validar CSP, privacidade e sincronia HTML
         run: npm run check
 
       - name: Executar testes E2E (Playwright)

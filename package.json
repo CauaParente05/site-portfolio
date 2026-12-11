@@ -9,10 +9,11 @@
   },
   "scripts": {
     "dev": "node scripts/servidor-local.mjs",
+    "build": "node scripts/build-html.mjs",
     "lint": "eslint .",
     "test": "node --test \"tests/*.test.mjs\"",
     "test:e2e": "playwright test",
-    "check": "node scripts/verificar-csp.mjs"
+    "check": "node scripts/verificar-csp.mjs && node scripts/build-html.mjs --verificar"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.10.2",

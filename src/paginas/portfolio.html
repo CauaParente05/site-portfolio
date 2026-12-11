@@ -1,0 +1,60 @@
+    <main id="conteudo" tabindex="-1">
+        <section class="pagina-topo">
+            <div class="container">
+                <div class="migalhas">
+                    <nav aria-label="Você está em">
+                        <ol><li><a href="index.html">Início</a></li><li aria-current="page">Projetos</li></ol>
+                    </nav>
+                    <p>Índice de trabalhos</p>
+                </div>
+                <h1>Meus <em>projetos</em></h1>
+                <p class="intro">Aqui estão todos os repositórios que criei e aqueles em que colaborei com outras pessoas. Para encontrar algo específico, use a busca ou os filtros. Como os filtros ficam salvos no endereço da página, também é possível compartilhar uma lista já filtrada.</p>
+            </div>
+        </section>
+
+        <section class="container secao-lista" aria-label="Lista de projetos">
+            <div class="filtros" role="search">
+                <div class="filtros-linha">
+                    <div class="busca">
+                        <label for="busca"><svg class="icone" aria-hidden="true"><use href="#i-busca"></use></svg><span class="sr-only">Buscar projetos</span></label>
+                        <input type="search" id="busca" placeholder="Nome ou tecnologia (ex.: Django)" autocomplete="off" aria-describedby="dica-busca">
+                        <kbd id="dica-busca" title="Atalho: tecla barra">/</kbd>
+                    </div>
+                    <label class="campo-select">Ordenar
+                        <select id="ordem">
+                            <option value="recentes">Mais recentes</option>
+                            <option value="az">Nome (A a Z)</option>
+                        </select>
+                    </label>
+                </div>
+                <div class="filtros-linha">
+                    <div class="chips" id="filtro-categoria" role="group" aria-label="Filtrar por área"></div>
+                </div>
+                <div class="filtros-linha">
+                    <div class="chips" id="filtro-papel" role="group" aria-label="Filtrar por participação">
+                        <button type="button" class="chip" data-valor="todos" aria-pressed="true">Todos</button>
+                        <button type="button" class="chip" data-valor="autor" aria-pressed="false"><svg class="icone" aria-hidden="true"><use href="#i-usuario"></use></svg>Sou autor</button>
+                        <button type="button" class="chip" data-valor="colaborador" aria-pressed="false"><svg class="icone" aria-hidden="true"><use href="#i-pessoas"></use></svg>Colaborei</button>
+                    </div>
+                    <button type="button" class="chip chip-demo" id="filtro-demo" aria-pressed="false"><svg class="icone" aria-hidden="true"><use href="#i-play"></use></svg>Com demonstração <span class="contador">{{METRICA_PROJETOS_COM_DEMO}}</span></button>
+                </div>
+            </div>
+
+            <div class="status-filtros">
+                <p id="status-resultado" role="status" aria-live="polite">Carregando projetos…</p>
+                <button type="button" class="botao-texto" id="limpar-filtros" hidden>
+                    <svg class="icone" aria-hidden="true"><use href="#i-fechar"></use></svg>Limpar filtros
+                </button>
+            </div>
+
+            <ul class="grade-projetos" id="lista-projetos">
+                <noscript><li>Ative o JavaScript para ver a lista de projetos ou acesse <a href="https://github.com/CauaParente05?tab=repositories">meu GitHub</a>.</li></noscript>
+            </ul>
+
+            <div class="vazio" id="vazio" hidden>
+                <h2>Nenhum projeto encontrado</h2>
+                <p>Tente outra palavra (por exemplo: “Python”, “C” ou “jogo”) ou remova alguns filtros.</p>
+                <button type="button" class="botao botao-primario" id="limpar-vazio">Mostrar todos os projetos</button>
+            </div>
+        </section>
+    </main>

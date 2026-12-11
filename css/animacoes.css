@@ -1,0 +1,113 @@
+/* =========================================================
+   Camada de motion: aurora, coreografia de entrada, títulos
+   divididos, revelação de capas, scroll-driven timeline,
+   modo arcade, View Transitions e movimento reduzido.
+   ========================================================= */
+
+/* ---------- Aurora: a camada de luz de fundo do site inteiro ----------
+   Três manchas vagando devagar e uma quarta, menor, que segue o cursor com atraso de mola. */
+.aurora { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.aurora i {
+    position: absolute; width: 62vmax; aspect-ratio: 1; border-radius: 50%;
+    background: radial-gradient(closest-side, var(--aurora-1), transparent);
+    animation: vagar 36s ease-in-out infinite alternate;
+}
+.aurora i:nth-child(1) { top: -30vmax; right: -20vmax; }
+.aurora i:nth-child(2) { top: 40vh; left: -32vmax; background: radial-gradient(closest-side, var(--aurora-2), transparent); animation-duration: 44s; animation-delay: -14s; }
+.aurora i:nth-child(3) { bottom: -38vmax; left: 25vw; animation-duration: 52s; animation-delay: -26s; }
+.aurora .aurora-cursor {
+    top: 0; left: 0; width: 36vmax;
+    background: radial-gradient(closest-side, var(--aurora-cursor), transparent);
+    animation: none; opacity: 0; transition: opacity 700ms ease;
+}
+.aurora .aurora-cursor.ativa { opacity: 1; }
+@keyframes vagar {
+    0% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(9vw, 7vh) scale(1.12); }
+    100% { transform: translate(-6vw, 12vh) scale(0.92); }
+}
+
+/* ---------- Entrada do topo (uma vez por visita) ----------
+   O nome sobe de uma máscara (protagonista), a foto se revela de
+   baixo para cima e o resto chega logo depois, só com um leve
+   deslize. A classe .pronto entra quando as fontes carregam, para
+   o texto não trocar de fonte no meio do movimento. */
+.js .hero-nome .linha > span { transform: translateY(110%); animation: rede-seguranca 0s linear 2.5s forwards; }
+.js [data-entrada] { opacity: 0; animation: rede-seguranca 0s linear 2.5s forwards; }
+.js .hero-foto .foto-moldura { clip-path: inset(100% 0 0 0); animation: rede-seguranca 0s linear 2.5s forwards; }
+
+.js.pronto .hero-nome .linha > span { animation: linha-sobe 1000ms var(--ease-out) var(--atraso, 0ms) both; }
+.js.pronto [data-entrada] { animation: entra 700ms var(--ease-out) var(--atraso, 0ms) both; }
+.js.pronto .hero-foto .foto-moldura { animation: revela-baixo 1100ms var(--ease-in-out) 120ms both; }
+.js.pronto .hero-foto img { animation: assenta 1500ms var(--ease-out) 120ms backwards; }
+
+@keyframes rede-seguranca { to { opacity: 1; transform: none; clip-path: inset(0); } }
+@keyframes linha-sobe { from { transform: translateY(110%); } to { transform: none; } }
+@keyframes entra { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes aparece { from { opacity: 0; } to { opacity: 1; transform: none; clip-path: inset(0); } }
+@keyframes revela-baixo { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+@keyframes assenta { from { transform: scale(1.14); } }
+
+/* ---------- Títulos subindo palavra por palavra (classe adicionada por js/animacoes-entrada.js) ---------- */
+.palavra { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 0.12em 0.14em 0; margin: 0 -0.12em -0.14em 0; }
+.palavra > span { display: inline-block; transition: transform 1000ms var(--ease-out) var(--atraso, 0ms); }
+.js .dividido:not(.em-cena) .palavra > span { transform: translateY(110%); }
+
+/* ---------- Revelação das capas ao rolar: a única revelação por rolagem do site ---------- */
+.js .revelar-midia { clip-path: inset(100% 0 0 0); }
+/* depois de revelada, sem recorte: assim a inclinação 3D da capa não tem as quinas cortadas */
+.js .revelar-midia.visivel { clip-path: none; animation: revela-baixo 1100ms var(--ease-in-out) backwards; }
+.js .revelar-midia.visivel img { animation: assenta 1400ms var(--ease-out) backwards; }
+
+/* ---------- Linha do tempo desenhada conforme a rolagem ---------- */
+@supports (animation-timeline: view()) {
+    html[data-movimento="completo"] .linha-do-tempo li { animation: tempo-entra linear both; animation-timeline: view(); animation-range: entry 5% entry 80%; }
+    html[data-movimento="completo"] .linha-do-tempo li::after { animation: tempo-linha linear both; animation-timeline: view(); animation-range: entry 40% cover 40%; }
+}
+@keyframes tempo-entra { from { opacity: 0; transform: translateX(-16px); } }
+@keyframes tempo-linha { from { transform: scaleX(0); } }
+
+/* ---------- Modo arcade (easter egg: código Konami) ---------- */
+html.arcade body::before {
+    content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 300;
+    background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.18) 0 1px, transparent 1px 3px);
+}
+html.arcade h1, html.arcade h2 { text-shadow: 0 0 14px rgba(157, 120, 255, 0.7); }
+
+/* ---------- Transição entre páginas (navegadores compatíveis) ---------- */
+@view-transition { navigation: auto; }
+.cabecalho { view-transition-name: cabecalho; }
+::view-transition-old(root) { animation: 160ms ease both vt-sai; }
+::view-transition-new(root) { animation: 300ms var(--ease-out) both vt-entra; }
+@keyframes vt-sai { to { opacity: 0; } }
+@keyframes vt-entra { from { opacity: 0; transform: translateY(8px); } }
+
+/* =========================================================
+   Movimento reduzido: vale quando o sistema pede menos
+   animação ou quando a pessoa escolhe pelo botão do topo.
+   A coreografia vira um aparecer único, sem deslocamento;
+   saem os movimentos contínuos e o campo que segue o cursor.
+   ========================================================= */
+html[data-movimento="reduzido"] { scroll-behavior: auto; }
+html[data-movimento="reduzido"].js.pronto .hero-nome .linha > span,
+html[data-movimento="reduzido"].js.pronto [data-entrada],
+html[data-movimento="reduzido"].js.pronto .hero-foto .foto-moldura { animation: aparece 400ms ease both; }
+html[data-movimento="reduzido"].js.pronto .hero-foto img,
+html[data-movimento="reduzido"].js .revelar-midia.visivel img { animation: none; }
+html[data-movimento="reduzido"].js .revelar-midia.visivel { animation: aparece 400ms ease backwards; }
+html[data-movimento="reduzido"] .entrada { animation-name: aparece; }
+html[data-movimento="reduzido"] .faixa-trilho { animation: none; transform: none !important; flex-wrap: wrap; width: auto; justify-content: center; row-gap: 0.5rem; }
+html[data-movimento="reduzido"] .faixa-trilho .copia,
+html[data-movimento="reduzido"] .faixa-trilho.reverso,
+html[data-movimento="reduzido"] .aurora-cursor,
+html[data-movimento="reduzido"] .onda,
+html[data-movimento="reduzido"] .botao-primario::after { display: none; }
+html[data-movimento="reduzido"] .aurora i,
+html[data-movimento="reduzido"] .selo-flutuante > span,
+html[data-movimento="reduzido"] h1 em,
+html[data-movimento="reduzido"] h2 em,
+html[data-movimento="reduzido"] .rodape-marca em { animation: none; }
+html[data-movimento="reduzido"] .dividido .palavra > span { transform: none; transition: none; }
+html[data-movimento="reduzido"] .projeto-capa img { transform: none !important; }
+html[data-movimento="reduzido"]::view-transition-old(root),
+html[data-movimento="reduzido"]::view-transition-new(root) { animation: none; }

@@ -1,0 +1,38 @@
+    <main id="conteudo" tabindex="-1">
+        <section class="pagina-topo">
+            <div class="container">
+                <div class="migalhas">
+                    <nav aria-label="Você está em">
+                        <ol><li><a href="index.html">Início</a></li><li aria-current="page">Certificados</li></ol>
+                    </nav>
+                    <p>Registro de aprendizado</p>
+                </div>
+                <h1>Cursos, eventos e <em>idiomas</em></h1>
+                <p class="intro">Esta página reúne os cursos que fiz fora da sala de aula, os eventos de tecnologia de que participei e meu exame de proficiência em inglês. Quando o emissor oferece uma página de verificação, o botão “Verificar” leva até ela, o que permite confirmar a autenticidade do certificado.</p>
+            </div>
+        </section>
+
+        <section class="numeros tres" aria-label="Resumo dos certificados">
+            <div class="container">
+                <ul>
+                    <li><strong data-numero="certificados" data-contar>{{METRICA_CERTIFICADOS_TOTAL}}</strong><span>certificados</span></li>
+                    <li><strong><span data-numero="horas" data-contar>{{METRICA_CERTIFICADOS_HORAS}}</span><small>h</small></strong><span>de cursos e eventos</span></li>
+                    <li><strong data-numero="emissores" data-contar>{{METRICA_CERTIFICADOS_EMISSORES}}</strong><span>instituições</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="container secao-lista" aria-label="Lista de certificados">
+            <div class="chips" id="filtro-tipo" role="group" aria-label="Filtrar por tipo"></div>
+            <p id="status-certificados" class="status-certificados" role="status" aria-live="polite">Carregando certificados…</p>
+
+            <ul class="lista-certificados" id="lista-certificados">
+                <noscript><li>Ative o JavaScript para ver a lista de certificados.</li></noscript>
+            </ul>
+
+            <div class="aviso-privacidade">
+                <svg class="icone" aria-hidden="true"><use href="#i-cadeado"></use></svg>
+                <p>Por privacidade, os arquivos dos certificados não são publicados no site. Caso precise de uma cópia de algum deles, basta <a href="index.html#contato">entrar em contato</a>.</p>
+            </div>
+        </section>
+    </main>

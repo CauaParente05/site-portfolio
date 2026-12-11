@@ -1,0 +1,80 @@
+/* =========================================================
+   Tokens de cor, tipografia, curvas de motion e temas.
+   Direção visual: editorial escuro. Preto como base, roxo como
+   única cor de destaque (usado com parcimônia), tipografia grande,
+   linhas finas no lugar de caixas e metadados em fonte mono.
+
+   Paleta original mantida: preto + roxos (#1a103c, #4a2f8c, #9d78ff)
+   Tema controlado por html[data-tema="escuro" | "claro"]
+   Movimento controlado por html[data-movimento="completo" | "reduzido"]
+   ========================================================= */
+:root {
+    --roxo-escuro: #1a103c;
+    --roxo-medio: #4a2f8c;
+    --roxo-claro: #9d78ff;
+    --preto: #09080c;
+    --branco: #ffffff;
+
+    --fonte-texto: 'Geist', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --fonte-serifa: 'Instrument Serif', 'Times New Roman', Georgia, serif;
+    --fonte-mono: 'Geist Mono', ui-monospace, Consolas, monospace;
+
+    /* Curvas fortes: ease-out para entrar/responder, ease-in-out para mover na tela */
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+    --largura: 1320px;
+    --margem: clamp(16px, 4vw, 48px);
+    --header-h: 64px;
+    --raio: 12px;
+    --raio-sm: 8px;
+
+    /* tokens do tema escuro (padrão) */
+    --fundo: var(--preto);
+    --fundo-vidro: rgba(9, 8, 12, 0.72);
+    --superficie: #111017;
+    --superficie-2: #1a1822;
+    --linha: rgba(236, 233, 245, 0.09);
+    --linha-forte: rgba(236, 233, 245, 0.17);
+    --texto: #eceaf2;
+    --texto-suave: #a4a1ae;
+    --texto-fraco: #7d7a87;
+    --acento: var(--roxo-claro);
+    --acento-texto: var(--roxo-claro);
+    --acento-hover: #b49cff;
+    --acento-suave: rgba(157, 120, 255, 0.13);
+    --sobre-acento: #0b0a10;
+    --luz: rgba(124, 82, 230, 0.22);
+    --aurora-1: rgba(124, 82, 230, 0.17);
+    --aurora-2: rgba(74, 47, 140, 0.24);
+    --aurora-cursor: rgba(157, 120, 255, 0.1);
+    --brilho-texto: #e6ddff;
+    --sombra: 0 24px 60px -24px rgba(0, 0, 0, 0.7);
+    --grao: 0.055;
+    color-scheme: dark;
+}
+
+html[data-tema="claro"] {
+    --fundo: #f4f2f7;
+    --fundo-vidro: rgba(244, 242, 247, 0.8);
+    --superficie: #ffffff;
+    --superficie-2: #ebe8f1;
+    --linha: rgba(20, 14, 36, 0.1);
+    --linha-forte: rgba(20, 14, 36, 0.2);
+    --texto: #120e1c;
+    --texto-suave: #4f4b5a;
+    --texto-fraco: #6a6675;
+    --acento: var(--roxo-medio);
+    --acento-texto: var(--roxo-medio);
+    --acento-hover: #3a2272;
+    --acento-suave: rgba(74, 47, 140, 0.09);
+    --sobre-acento: #ffffff;
+    --luz: rgba(124, 82, 230, 0.14);
+    --aurora-1: rgba(124, 82, 230, 0.1);
+    --aurora-2: rgba(124, 82, 230, 0.08);
+    --aurora-cursor: rgba(124, 82, 230, 0.07);
+    --brilho-texto: #a58cf0;
+    --sombra: 0 24px 50px -24px rgba(26, 16, 60, 0.25);
+    --grao: 0.035;
+    color-scheme: light;
+}

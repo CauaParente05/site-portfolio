@@ -1,0 +1,55 @@
+/* =========================================================
+   Janela de demonstração (jogos, sites, vídeos, imagens)
+   e reprodutor de terminal gravado.
+   ========================================================= */
+
+/* Só a janela de demonstração anima: a de atalhos abre pelo teclado e deve ser instantânea */
+.dialogo-demo[open] { animation: dialogo-entra 260ms var(--ease-out); }
+.dialogo-demo[open]::backdrop { animation: aparece 200ms ease; }
+@keyframes dialogo-entra { from { opacity: 0; transform: scale(0.97); } }
+
+body.demo-aberta { overflow: hidden; }
+
+/* ---------- Janela de demonstração ---------- */
+.dialogo-demo { width: min(1120px, calc(100vw - 32px)); max-height: calc(100vh - 32px); overflow: auto; }
+.demo-tipo { margin: 0 0 4px; font-family: var(--fonte-mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--acento-texto); }
+.demo-acoes-topo { display: flex; gap: 0.25rem; flex-shrink: 0; }
+.demo-acoes-topo [hidden] { display: none !important; }
+.demo-abas { display: flex; gap: 0.4rem; flex-wrap: wrap; padding: 1rem 1.4rem 0; }
+.demo-abas [aria-selected="true"],
+.demo-abas [aria-selected="true"]:hover { background: var(--acento); border-color: var(--acento); color: var(--sobre-acento); }
+.demo-palco { padding: 1rem 1.4rem 0; }
+.demo-legenda { margin: 0; padding: 1rem 1.4rem 1.4rem; color: var(--texto-suave); font-size: 0.9rem; }
+.demo-moldura { width: 100%; max-height: calc(100vh - 240px); margin: 0 auto; border-radius: var(--raio); overflow: hidden; background: #000; border: 1px solid var(--linha); }
+.demo-moldura iframe { display: block; width: 100%; height: 100%; border: 0; }
+.demo-video, .demo-imagem { display: block; width: 100%; max-height: calc(100vh - 240px); object-fit: contain; border-radius: var(--raio); background: #000; border: 1px solid var(--linha); }
+.demo-carregando { padding: 3rem 1rem; text-align: center; color: var(--texto-suave); font-family: var(--fonte-mono); font-size: 0.85rem; }
+
+/* ---------- Reprodutor de terminal ---------- */
+.term { border-radius: var(--raio); overflow: hidden; border: 1px solid rgba(157, 120, 255, 0.25); background: #0d0a15; color: #e8e3ff; }
+.term-barra { display: flex; align-items: center; gap: 12px; padding: 8px 10px 8px 14px; border-bottom: 1px solid rgba(157, 120, 255, 0.15); }
+.term-luzes { display: flex; gap: 6px; }
+.term-luzes i { width: 9px; height: 9px; border-radius: 50%; background: rgba(255, 255, 255, 0.18); }
+.term-nome { font-family: var(--fonte-mono); font-size: 0.78rem; color: #a99fd0; }
+.term-controles { margin-left: auto; display: flex; gap: 4px; }
+.term-botao {
+    display: grid; place-items: center; min-width: 34px; height: 34px; padding: 0 8px; border-radius: 8px; cursor: pointer;
+    background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(157, 120, 255, 0.22); color: #e8e3ff;
+    font-family: var(--fonte-mono); font-size: 0.76rem;
+    transition: background-color 150ms ease, color 150ms ease, transform 160ms var(--ease-out);
+}
+.term-botao:active { transform: scale(0.95); }
+.term-botao:hover { background: var(--roxo-claro); color: #0b0a10; }
+.term-botao .icone { width: 14px; height: 14px; }
+.term-tela {
+    margin: 0; padding: 14px 16px 18px; height: min(62vh, 520px); overflow: auto;
+    font-family: var(--fonte-mono); font-size: 0.82rem; line-height: 1.6; white-space: pre-wrap; word-break: break-word;
+}
+/* Programas com arte ASCII larga: as linhas não quebram, e a rolagem lateral fica só dentro do terminal */
+.term-tela.largo { white-space: pre; word-break: normal; overflow-x: auto; font-size: 0.74rem; }
+.term-tela:focus-visible { outline: 2px solid var(--roxo-claro); outline-offset: -2px; border-radius: 0; }
+.t-prompt { color: var(--roxo-claro); }
+.t-cmd { color: #ffffff; font-weight: 500; }
+.t-entrada { color: #7ee0a3; font-weight: 500; }
+.t-cursor { display: inline-block; width: 0.6em; background: var(--roxo-claro); animation: piscar 1s steps(1) infinite; }
+@keyframes piscar { 50% { opacity: 0; } }

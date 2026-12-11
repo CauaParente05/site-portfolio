@@ -1,0 +1,163 @@
+    <main id="conteudo" tabindex="-1">
+        <section class="hero" aria-labelledby="titulo-hero">
+            <canvas id="constelacao" aria-hidden="true"></canvas>
+            <div class="container">
+                <div class="hero-meta" data-entrada style="--atraso:240ms">
+                    <p>Portfólio <span>/</span> Ciência da Computação</p>
+                    <p class="digitando">
+                        <span class="sr-only">Desenvolvedor back-end, programador de sistemas em C, criador de jogos e estudante de finlandês</span>
+                        <span aria-hidden="true"><span class="prompt">&gt;</span> <span id="digitado" data-frases='["Desenvolvedor back-end","Programador de sistemas em C","Criador de jogos","Estudante de finlandês","Sempre construindo algo novo"]'>Desenvolvedor back-end</span><b class="cursor-texto"></b></span>
+                    </p>
+                    <p>Olinda, PE <span>/</span> Brasil</p>
+                </div>
+
+                <div class="hero-grade">
+                    <div>
+                        <h1 id="titulo-hero" class="hero-nome">
+                            <span class="sr-only">Cauã Henrique Cardozo Carneiro Parente</span>
+                            <span aria-hidden="true"><span class="linha"><span>Cauã</span></span><span class="linha"><span style="--atraso:90ms"><em>Parente</em></span></span></span>
+                        </h1>
+                        <p class="hero-texto" data-entrada style="--atraso:380ms">Sou estudante de Ciência da Computação na <strong>CESAR School</strong>, em Recife. Reuni aqui os projetos que criei e aqueles de que participei, desde um shell e um escalonador de processos em C até sistemas web desenvolvidos para clientes reais.</p>
+                        <div class="acoes" data-entrada style="--atraso:470ms">
+                            <a class="botao botao-primario" href="portfolio.html">
+                                Ver os <span data-total-projetos>{{METRICA_PROJETOS_TOTAL}}</span> projetos
+                                <svg class="icone icone-seta" aria-hidden="true"><use href="#i-seta"></use></svg>
+                            </a>
+                            <a class="botao botao-secundario" href="#contato">Fale comigo</a>
+                        </div>
+                    </div>
+
+                    <figure class="hero-foto">
+                        <div class="foto-moldura">
+                            <img src="assets/foto.jpg" alt="Foto de Cauã de perfil, sorrindo, de óculos e camisa social escura" width="405" height="456">
+                        </div>
+                        <figcaption data-entrada style="--atraso:620ms"><span>Fig. 01</span><span>Cauã Parente</span></figcaption>
+                        <span class="selo-flutuante s1" data-entrada style="--atraso:900ms" aria-hidden="true"><span>Python</span></span>
+                        <span class="selo-flutuante s2" data-entrada style="--atraso:1000ms" aria-hidden="true"><span style="--fase:-2s">Unity · C#</span></span>
+                        <span class="selo-flutuante s3" data-entrada style="--atraso:1100ms" aria-hidden="true"><span style="--fase:-4s">C</span></span>
+                    </figure>
+                </div>
+
+                <div class="hero-ficha" data-entrada style="--atraso:560ms">
+                    <p class="ficha-comando" aria-hidden="true"><span>$</span> whoami</p>
+                    <dl class="ficha" aria-label="Resumo">
+                        <div><dt>local</dt><dd>Olinda, PE</dd></div>
+                        <div><dt>curso</dt><dd>Ciência da Computação</dd></div>
+                        <div><dt>foco</dt><dd>back-end · sistemas · jogos</dd></div>
+                        <div><dt>agora</dt><dd>MySQL · redes · finlandês</dd></div>
+                    </dl>
+                </div>
+            </div>
+        </section>
+
+        <div class="faixa" aria-hidden="true">
+            <div class="faixa-trilho">
+                <span>Python</span><span>Java</span><span>C</span><span>C++</span><span>C#</span><span>JavaScript</span><span>TypeScript</span><span>SQL</span><span>Django</span><span>FastAPI</span><span>React</span><span>Unity</span><span>Raylib</span><span>Arduino</span><span>MySQL</span><span>PostgreSQL</span><span>Docker</span><span>Linux</span>
+                <span class="copia">Python</span><span class="copia">Java</span><span class="copia">C</span><span class="copia">C++</span><span class="copia">C#</span><span class="copia">JavaScript</span><span class="copia">TypeScript</span><span class="copia">SQL</span><span class="copia">Django</span><span class="copia">FastAPI</span><span class="copia">React</span><span class="copia">Unity</span><span class="copia">Raylib</span><span class="copia">Arduino</span><span class="copia">MySQL</span><span class="copia">PostgreSQL</span><span class="copia">Docker</span><span class="copia">Linux</span>
+            </div>
+            <div class="faixa-trilho reverso">
+                <span>Back-end</span><span>Sistemas operacionais</span><span>Banco de dados</span><span>Desenvolvimento de jogos</span><span>Open source</span><span>Inteligência artificial</span><span>Segurança</span><span>Acessibilidade</span>
+                <span class="copia">Back-end</span><span class="copia">Sistemas operacionais</span><span class="copia">Banco de dados</span><span class="copia">Desenvolvimento de jogos</span><span class="copia">Open source</span><span class="copia">Inteligência artificial</span><span class="copia">Segurança</span><span class="copia">Acessibilidade</span>
+            </div>
+        </div>
+
+        <section class="numeros" aria-label="Números do portfólio">
+            <div class="container">
+                <ul>
+                    <li><strong data-numero="total" data-contar>{{METRICA_PROJETOS_TOTAL}}</strong><span>projetos publicados</span></li>
+                    <li><strong data-numero="equipe" data-contar>{{METRICA_PROJETOS_EQUIPE}}</strong><span>em colaboração</span></li>
+                    <li><strong data-numero="certificados" data-contar>{{METRICA_CERTIFICADOS_TOTAL}}</strong><span>certificados</span></li>
+                    <li><strong><span data-numero="horas" data-contar>{{METRICA_CERTIFICADOS_HORAS}}</span><small>h</small></strong><span>em cursos e eventos</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="secao" aria-labelledby="titulo-destaques">
+            <div class="container">
+                <div class="cabeca-secao">
+                    <p class="rotulo"><span>01</span>Destaques</p>
+                    <div>
+                        <h2 class="titulo-secao" id="titulo-destaques">Projetos em <em>destaque</em></h2>
+                        <p class="texto-secao">Estes são os trabalhos mais completos que desenvolvi, alguns individualmente e outros em equipe, tanto para disciplinas quanto para clientes reais.</p>
+                        <a class="link-seta" href="portfolio.html">Ver todos os projetos <svg class="icone" aria-hidden="true"><use href="#i-seta"></use></svg></a>
+                    </div>
+                </div>
+                <ol class="lista-destaques" id="destaques">
+                    <noscript><li>Ative o JavaScript para ver os destaques ou acesse <a href="https://github.com/CauaParente05?tab=repositories">meu GitHub</a>.</li></noscript>
+                </ol>
+            </div>
+        </section>
+
+        <section class="secao" aria-labelledby="titulo-certificados">
+            <div class="container">
+                <div class="cabeca-secao">
+                    <p class="rotulo"><span>02</span>Certificações</p>
+                    <div>
+                        <h2 class="titulo-secao" id="titulo-certificados">Aprendizado <em>comprovado</em></h2>
+                        <p class="texto-secao">Cursos, eventos e exames de idioma. Sempre que o emissor oferece uma página de verificação, o certificado traz um link para ela.</p>
+                        <a class="link-seta" href="certificados.html">Ver todos os certificados <svg class="icone" aria-hidden="true"><use href="#i-seta"></use></svg></a>
+                    </div>
+                </div>
+                <ul class="lista-certificados" id="certificados-destaque">
+                    <noscript><li>Ative o JavaScript para ver os certificados.</li></noscript>
+                </ul>
+            </div>
+        </section>
+
+        <section class="secao" aria-labelledby="titulo-stack">
+            <div class="container">
+                <div class="cabeca-secao">
+                    <p class="rotulo"><span>03</span>Ferramentas</p>
+                    <div>
+                        <h2 class="titulo-secao" id="titulo-stack">Com o que eu <em>trabalho</em></h2>
+                        <p class="texto-secao">Estas são as tecnologias que já usei em projetos, disciplinas e estudos. Unity e C#, por exemplo, foram a base do jogo CESAR 30 anos, desenvolvido com a FORJA Game Studio.</p>
+                    </div>
+                </div>
+                <div class="stack">
+                    <div class="stack-linha">
+                        <h3>Linguagens</h3>
+                        <ul class="stack-lista">
+                            <li>Python</li><li>Java</li><li>C</li><li>C++</li><li>C#</li><li>JavaScript</li><li>TypeScript</li><li>SQL</li><li>HTML e CSS</li>
+                        </ul>
+                    </div>
+                    <div class="stack-linha">
+                        <h3>Frameworks e bibliotecas</h3>
+                        <ul class="stack-lista">
+                            <li>Django</li><li>FastAPI</li><li>React</li><li>Raylib</li><li>Unity</li><li>Arduino</li><li>pthreads</li><li>OpenMP</li>
+                        </ul>
+                    </div>
+                    <div class="stack-linha">
+                        <h3>Dados e ferramentas</h3>
+                        <ul class="stack-lista">
+                            <li>MySQL</li><li>PostgreSQL</li><li>Git</li><li>GitHub</li><li>Docker</li><li>Azure</li><li>Figma</li><li>Linux e WSL</li>
+                        </ul>
+                    </div>
+                    <div class="stack-linha">
+                        <h3>Idiomas</h3>
+                        <ul class="stack-lista">
+                            <li>Português<small>nativo</small></li><li>Inglês<small>B2 · Cambridge</small></li><li class="agora">Finlandês<small>em aprendizado</small></li>
+                        </ul>
+                    </div>
+                </div>
+                <p class="aprendendo"><span><strong>Estudando agora:</strong> bancos de dados relacionais (modelagem, SQL e normalização), infraestrutura de redes e finlandês. Em paralelo, continuo aprofundando Python e orientação a objetos.</span></p>
+            </div>
+        </section>
+
+        <section class="contato" id="contato" aria-labelledby="titulo-contato">
+            <div class="container">
+                <p class="rotulo"><span>04</span>Contato</p>
+                <h2 class="contato-titulo" id="titulo-contato">Vamos <em>conversar?</em></h2>
+                <p class="contato-texto">Se quiser conversar sobre projetos, oportunidades ou tecnologia, é só me chamar por e-mail ou pelo LinkedIn.</p>
+                <div class="contato-email">
+                    <a href="mailto:cauahenriqueccpar@gmail.com">cauahenriqueccpar@gmail.com</a>
+                    <button type="button" class="botao-copiar" data-copiar="cauahenriqueccpar@gmail.com" aria-label="Copiar endereço de e-mail">
+                        <svg class="icone" aria-hidden="true"><use href="#i-copiar"></use></svg><span class="rotulo-copiar">Copiar</span>
+                    </button>
+                </div>
+                <ul class="contato-lista">
+                    <li><a href="https://www.linkedin.com/in/cauaparente/" target="_blank" rel="noopener noreferrer"><small>LinkedIn</small><span>in/cauaparente</span><span class="sr-only"> (abre em nova aba)</span><svg class="icone" aria-hidden="true"><use href="#i-externo"></use></svg></a></li>
+                    <li><a href="https://github.com/CauaParente05" target="_blank" rel="noopener noreferrer"><small>GitHub</small><span>@CauaParente05</span><span class="sr-only"> (abre em nova aba)</span><svg class="icone" aria-hidden="true"><use href="#i-externo"></use></svg></a></li>
+                </ul>
+            </div>
+        </section>
+    </main>

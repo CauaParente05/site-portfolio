@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Gerado por scripts/build-html.mjs a partir de src/ — edite os templates em src/ e rode npm run build. -->
 <html lang="pt-BR" data-tema="escuro">
 <head>
     <meta charset="UTF-8">
@@ -15,7 +16,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/componentes.css">
+    <link rel="stylesheet" href="css/paginas.css">
+    <link rel="stylesheet" href="css/demos.css">
+    <link rel="stylesheet" href="css/animacoes.css">
+    <link rel="stylesheet" href="css/responsivo.css">
 </head>
 <body>
     <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
@@ -75,7 +83,7 @@
                 <ul>
                     <li><strong data-numero="certificados" data-contar>18</strong><span>certificados</span></li>
                     <li><strong><span data-numero="horas" data-contar>132</span><small>h</small></strong><span>de cursos e eventos</span></li>
-                    <li><strong data-numero="emissores" data-contar>8</strong><span>instituições</span></li>
+                    <li><strong data-numero="emissores" data-contar>9</strong><span>instituições</span></li>
                 </ul>
             </div>
         </section>
@@ -143,8 +151,6 @@
         </div>
     </dialog>
 
-    <script src="script.js"></script>
-    <script src="animacoes.js"></script>
-    <script src="certificados.js"></script>
+    <script type="module" src="js/pagina-certificados.js"></script>
 </body>
 </html>

@@ -1,0 +1,187 @@
+/* =========================================================
+   Estrutura de layout compartilhada: barra de progresso,
+   cabeçalho, navegação, seções, topos internos, rodapé
+   e botão "voltar ao topo".
+   ========================================================= */
+
+/* ---------- Barra de progresso de leitura ---------- */
+.progresso {
+    position: fixed; inset: 0 0 auto 0; height: 2px; z-index: 120;
+    background: var(--acento);
+    transform-origin: 0 50%; transform: scaleX(0);
+}
+
+/* ---------- Header ---------- */
+.cabecalho {
+    position: sticky; top: 0; z-index: 100;
+    border-bottom: 1px solid transparent;
+    transition: background-color 200ms ease, border-color 200ms ease;
+}
+.cabecalho.rolado, html.menu-aberto .cabecalho {
+    background: var(--fundo-vidro);
+    -webkit-backdrop-filter: blur(16px) saturate(1.4);
+    backdrop-filter: blur(16px) saturate(1.4);
+    border-bottom-color: var(--linha);
+}
+
+.cabecalho .container {
+    height: var(--header-h);
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+}
+
+.marca {
+    display: inline-flex; align-items: center; gap: 10px;
+    text-decoration: none; font-weight: 500; font-size: 0.95rem; letter-spacing: -0.01em;
+    color: var(--texto);
+}
+.marca-logo {
+    display: grid; place-items: center;
+    width: 30px; height: 30px; border-radius: 8px;
+    border: 1px solid var(--linha-forte);
+    font-family: var(--fonte-serifa); font-style: italic; font-size: 1.3rem; line-height: 1;
+    color: var(--acento-texto); padding-bottom: 3px;
+    transition: transform 500ms var(--ease-out), border-color 200ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+    .marca:hover .marca-logo { transform: rotate(-10deg) scale(1.06); border-color: var(--acento); }
+}
+
+.navegacao { display: flex; align-items: center; gap: 0.75rem; }
+
+.menu { list-style: none; margin: 0; padding: 0; display: flex; gap: 0.125rem; }
+
+.menu a {
+    display: block; position: relative;
+    padding: 8px 12px;
+    color: var(--texto-suave); text-decoration: none; font-size: 0.9rem;
+    transition: color 150ms ease;
+}
+.menu a:hover { color: var(--texto); }
+.menu a[aria-current="page"] { color: var(--texto); }
+.menu a[aria-current="page"]::before {
+    content: ''; position: absolute; left: 2px; top: 50%;
+    width: 4px; height: 4px; border-radius: 50%; background: var(--acento);
+    transform: translateY(-50%);
+}
+
+.botoes { display: flex; gap: 0.125rem; padding-left: 0.75rem; border-left: 1px solid var(--linha); }
+
+.botao-icone {
+    position: relative;
+    width: 38px; height: 38px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: transparent; border: 1px solid transparent; cursor: pointer;
+    color: var(--texto-suave); text-decoration: none;
+    transition: background-color 150ms ease, color 150ms ease, transform 160ms var(--ease-out);
+}
+.botao-icone:active { transform: scale(0.94); }
+.botao-icone[aria-pressed="true"] { color: var(--acento-texto); }
+.botao-icone .icone { width: 18px; height: 18px; }
+
+/* ícones sol/lua: troca com blur, que funde os dois estados em um só */
+.icones-tema { position: relative; width: 18px; height: 18px; }
+.icones-tema .icone {
+    position: absolute; inset: 0;
+    transition: opacity 200ms ease, transform 250ms var(--ease-out), filter 200ms ease;
+}
+.icone-lua { opacity: 0; transform: scale(0.6) rotate(-45deg); filter: blur(2px); }
+html[data-tema="claro"] .icone-sol { opacity: 0; transform: scale(0.6) rotate(45deg); filter: blur(2px); }
+html[data-tema="claro"] .icone-lua { opacity: 1; transform: none; filter: none; }
+
+/* estado "lendo" do botão de voz */
+#falar[aria-pressed="true"]::after {
+    content: ''; position: absolute; inset: 3px; border-radius: 50%;
+    border: 1px solid var(--acento);
+}
+
+.botao-menu { display: none; }
+
+/* Dicas: atraso antes da primeira, para não aparecerem por acidente */
+[data-dica] { position: relative; }
+[data-dica]::before {
+    content: attr(data-dica);
+    position: absolute; top: calc(100% + 8px); left: 50%;
+    transform: translate(-50%, -3px); opacity: 0;
+    background: var(--superficie-2); color: var(--texto); border: 1px solid var(--linha);
+    font: 400 0.72rem/1.4 var(--fonte-mono); letter-spacing: 0;
+    padding: 5px 8px; border-radius: 6px; white-space: nowrap; pointer-events: none;
+    z-index: 5;
+    transition: opacity 120ms ease, transform 150ms var(--ease-out);
+}
+[data-dica]:focus-visible::before { opacity: 1; transform: translate(-50%, 0); }
+
+@media (hover: hover) and (pointer: fine) {
+    .botao-icone:hover { background: var(--superficie-2); color: var(--texto); }
+    [data-dica]:hover::before { opacity: 1; transform: translate(-50%, 0); transition-delay: 350ms; }
+}
+
+/* ---------- Seções ---------- */
+main { flex: 1; }
+
+.secao { padding: clamp(5rem, 11vw, 9rem) 0; }
+
+.cabeca-secao {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 1.5rem 2rem;
+    padding-top: 1.25rem; border-top: 1px solid var(--linha);
+    margin-bottom: clamp(3rem, 6vw, 5rem);
+}
+.titulo-secao { font-size: clamp(2.25rem, 5.5vw, 4.5rem); max-width: 15ch; }
+.texto-secao { color: var(--texto-suave); max-width: 54ch; margin: 1.25rem 0 0; font-size: 1.05rem; }
+.cabeca-secao .link-seta { margin-top: 1.75rem; }
+
+/* ---------- Topo das páginas internas ---------- */
+.pagina-topo { padding: clamp(3rem, 8vw, 6.5rem) 0 clamp(2.5rem, 5vw, 4rem); }
+.pagina-topo h1 { font-size: clamp(3rem, 9vw, 8rem); line-height: 0.95; letter-spacing: -0.055em; margin: clamp(1.5rem, 4vw, 3rem) 0 clamp(1.5rem, 3vw, 2rem); max-width: 14ch; }
+.pagina-topo .intro { color: var(--texto-suave); max-width: 58ch; margin: 0; font-size: clamp(1.05rem, 1.4vw, 1.2rem); }
+
+.migalhas {
+    display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+    padding-bottom: 1rem; border-bottom: 1px solid var(--linha);
+    font-family: var(--fonte-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--texto-fraco);
+}
+.migalhas ol { list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; flex-wrap: wrap; }
+.migalhas li + li::before { content: '/'; margin-right: 8px; opacity: 0.6; }
+.migalhas a { color: var(--texto-suave); text-decoration: none; }
+.migalhas a:hover { color: var(--acento-texto); }
+.migalhas li[aria-current] { color: var(--texto); }
+.migalhas p { margin: 0; }
+
+/* ---------- Rodapé ---------- */
+.rodape { border-top: 1px solid var(--linha); padding: clamp(3rem, 6vw, 4.5rem) 0 2rem; }
+.rodape-topo { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; flex-wrap: wrap; padding-bottom: clamp(2.5rem, 5vw, 4rem); }
+.rodape-marca { font-size: clamp(2.25rem, 5vw, 3.75rem); font-weight: 500; letter-spacing: -0.05em; line-height: 1; text-decoration: none; }
+.rodape-links { list-style: none; margin: 0; padding: 0; display: flex; gap: 0.25rem 1.5rem; flex-wrap: wrap; }
+.rodape-links a { color: var(--texto-suave); text-decoration: none; font-size: 0.92rem; transition: color 150ms ease; }
+.rodape-links a:hover { color: var(--texto); }
+
+.redes { display: flex; gap: 0.25rem; list-style: none; margin: 0; padding: 0; }
+.redes a {
+    display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%;
+    color: var(--texto-suave); border: 1px solid var(--linha);
+    transition: color 150ms ease, border-color 150ms ease;
+}
+.redes a:hover { color: var(--acento-texto); border-color: var(--linha-forte); }
+.redes .icone { width: 17px; height: 17px; }
+.redes [data-dica]::before { top: auto; bottom: calc(100% + 8px); }
+
+.rodape-base {
+    display: flex; justify-content: space-between; align-items: center; gap: 0.75rem 2rem; flex-wrap: wrap;
+    padding-top: 1.5rem; border-top: 1px solid var(--linha);
+    font-family: var(--fonte-mono); font-size: 0.72rem; color: var(--texto-fraco);
+}
+.rodape-base p { margin: 0; }
+.rodape-base .botao-texto { color: var(--texto-suave); padding: 0; }
+
+/* ---------- Voltar ao topo ---------- */
+.voltar-topo {
+    position: fixed; right: 20px; bottom: 20px; z-index: 90;
+    width: 44px; height: 44px; border-radius: 50%; cursor: pointer;
+    display: grid; place-items: center;
+    background: var(--superficie-2); color: var(--texto); border: 1px solid var(--linha-forte);
+    opacity: 0; visibility: hidden; transform: translateY(8px);
+    transition: opacity 200ms var(--ease-out), transform 250ms var(--ease-out), visibility 0s linear 250ms;
+}
+.voltar-topo .icone { width: 17px; height: 17px; }
+.voltar-topo.visivel { opacity: 1; visibility: visible; transform: none; transition: opacity 200ms var(--ease-out), transform 250ms var(--ease-out), visibility 0s; }
+.voltar-topo:active { transform: scale(0.94); }

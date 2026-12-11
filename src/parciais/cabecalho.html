@@ -1,0 +1,37 @@
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <div class="progresso" aria-hidden="true"></div>
+
+    <header class="cabecalho">
+        <div class="container">
+            <a class="marca" href="index.html" aria-label="Cauã Parente, página inicial">
+                <span class="marca-logo" aria-hidden="true">c</span>
+                <span class="marca-texto">Cauã Parente</span>
+            </a>
+            <nav class="navegacao" aria-label="Principal">
+                <ul class="menu" id="menu">
+                    <li><a href="index.html"{{ATIVO_INICIO}}>Início</a></li>
+                    <li><a href="portfolio.html"{{ATIVO_PORTFOLIO}}>Projetos</a></li>
+                    <li><a href="certificados.html"{{ATIVO_CERTIFICADOS}}>Certificados</a></li>
+                    <li><a href="biografia.html"{{ATIVO_BIOGRAFIA}}>Sobre mim</a></li>
+                    <li><a href="index.html#contato">Contato</a></li>
+                </ul>
+                <div class="botoes">
+                    <button type="button" class="botao-icone" id="botao-de-troca" aria-label="Ativar modo claro" data-dica="Modo claro (T)">
+                        <span class="icones-tema">
+                            <svg class="icone icone-sol" aria-hidden="true"><use href="#i-sol"></use></svg>
+                            <svg class="icone icone-lua" aria-hidden="true"><use href="#i-lua"></use></svg>
+                        </span>
+                    </button>
+                    <button type="button" class="botao-icone" id="botao-movimento" aria-pressed="true" aria-label="Reduzir animações" data-dica="Reduzir animações (A)">
+                        <svg class="icone" aria-hidden="true"><use href="#i-brilho"></use></svg>
+                    </button>
+                    <button type="button" class="botao-icone" id="falar" aria-pressed="false" aria-label="Ler a página em voz alta" data-dica="Ouvir a página">
+                        <svg class="icone" aria-hidden="true"><use href="#i-som"></use></svg>
+                    </button>
+                    <button type="button" class="botao-icone botao-menu" id="botao-menu" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+                        <svg class="icone" aria-hidden="true"><use href="#i-menu"></use></svg>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>

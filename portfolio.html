@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Gerado por scripts/build-html.mjs a partir de src/ — edite os templates em src/ e rode npm run build. -->
 <html lang="pt-BR" data-tema="escuro">
 <head>
     <meta charset="UTF-8">
@@ -15,7 +16,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/componentes.css">
+    <link rel="stylesheet" href="css/paginas.css">
+    <link rel="stylesheet" href="css/demos.css">
+    <link rel="stylesheet" href="css/animacoes.css">
+    <link rel="stylesheet" href="css/responsivo.css">
 </head>
 <body>
     <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
@@ -94,7 +102,7 @@
                         <button type="button" class="chip" data-valor="autor" aria-pressed="false"><svg class="icone" aria-hidden="true"><use href="#i-usuario"></use></svg>Sou autor</button>
                         <button type="button" class="chip" data-valor="colaborador" aria-pressed="false"><svg class="icone" aria-hidden="true"><use href="#i-pessoas"></use></svg>Colaborei</button>
                     </div>
-                    <button type="button" class="chip chip-demo" id="filtro-demo" aria-pressed="false"><svg class="icone" aria-hidden="true"><use href="#i-play"></use></svg>Com demonstração <span class="contador">0</span></button>
+                    <button type="button" class="chip chip-demo" id="filtro-demo" aria-pressed="false"><svg class="icone" aria-hidden="true"><use href="#i-play"></use></svg>Com demonstração <span class="contador">17</span></button>
                 </div>
             </div>
 
@@ -165,9 +173,6 @@
         </div>
     </dialog>
 
-    <script src="script.js"></script>
-    <script src="animacoes.js"></script>
-    <script src="projetos.js"></script>
-    <script src="demos.js"></script>
+    <script type="module" src="js/pagina-portfolio.js"></script>
 </body>
 </html>
