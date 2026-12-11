@@ -185,6 +185,7 @@ async function copiarLinkEstudo() {
 }
 
 function devolverFoco(gatilhoRetorno, slugFechado) {
+  if (document.querySelector('dialog[open]')) return;
   if (gatilhoRetorno?.isConnected) {
     gatilhoRetorno.focus();
     return;
@@ -200,15 +201,27 @@ function devolverFoco(gatilhoRetorno, slugFechado) {
 
   const conteudo = document.getElementById('conteudo');
   if (conteudo) {
-    if (!conteudo.hasAttribute('tabindex')) {
-      conteudo.setAttribute('tabindex', '-1');
-    }
+    if (!conteudo.hasAttribute('tabindex')) conteudo.setAttribute('tabindex', '-1');
     conteudo.focus();
   }
 }
 
-function reabrirAposDemo(sessaoEsperada) {
+function encerrarEstudo({ restaurarFoco = true } = {}) {
+  const slugFechado = slugAtual;
+  const gatilhoRetorno = gatilhoOriginal;
+  slugAtual = '';
+  gatilhoOriginal = null;
+  const queryLimpa = atualizarParametroProjeto(window.location.search, null);
+  window.history.replaceState(null, '', `${window.location.pathname}${queryLimpa}${window.location.hash}`);
+  if (restaurarFoco) devolverFoco(gatilhoRetorno, slugFechado);
+}
+
+function reabrirAposDemo(sessaoEsperada, { interrompido = false } = {}) {
   if (sessaoEsperada !== sessaoDialogo || !dialogo || !slugAtual) return;
+  if (interrompido || document.querySelector('dialog[open]')) {
+    encerrarEstudo({ restaurarFoco: false });
+    return;
+  }
   document.body.classList.add('estudo-aberto');
   if (!dialogo.open) dialogo.showModal();
   const botaoDemo = dialogo.querySelector('[data-estudo-demo]');
@@ -226,11 +239,9 @@ function abrirDemoDoEstudo() {
   dialogo.close();
 
   const abriu = abrirDemoPorSlug(slugParaDemo, {
-    aoFechar: () => reabrirAposDemo(sessaoNoHandoff),
+    aoFechar: (estado) => reabrirAposDemo(sessaoNoHandoff, estado),
   });
-  if (!abriu) {
-    reabrirAposDemo(sessaoNoHandoff);
-  }
+  if (!abriu) reabrirAposDemo(sessaoNoHandoff);
 }
 
 function criarDialogo() {
@@ -298,19 +309,7 @@ function criarDialogo() {
       return;
     }
 
-    const slugFechado = slugAtual;
-    const gatilhoRetorno = gatilhoOriginal;
-    slugAtual = '';
-    gatilhoOriginal = null;
-
-    const queryLimpa = atualizarParametroProjeto(window.location.search, null);
-    window.history.replaceState(
-      null,
-      '',
-      `${window.location.pathname}${queryLimpa}${window.location.hash}`,
-    );
-
-    devolverFoco(gatilhoRetorno, slugFechado);
+    encerrarEstudo({ restaurarFoco: true });
   });
 }
 

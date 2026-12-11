@@ -25,6 +25,7 @@
     <link rel="stylesheet" href="css/paginas.css">
     <link rel="stylesheet" href="css/demos.css">
     <link rel="stylesheet" href="css/estudo-caso.css">
+    <link rel="stylesheet" href="css/paleta.css">
     <link rel="stylesheet" href="css/animacoes.css">
     <link rel="stylesheet" href="css/responsivo.css">
     <link rel="stylesheet" href="css/curriculo.css">
@@ -49,6 +50,10 @@
                     <li><a href="index.html#contato">Contato</a></li>
                 </ul>
                 <div class="botoes">
+                    <button type="button" class="botao-icone botao-paleta" id="botao-paleta" aria-label="Abrir paleta de comandos" aria-haspopup="dialog" aria-controls="paleta" aria-keyshortcuts="Control+K Meta+K" data-dica="Comandos (Ctrl+K)">
+                        <svg class="icone" aria-hidden="true"><use href="#i-busca"></use></svg>
+                        <kbd class="paleta-atalho" aria-hidden="true">Ctrl K</kbd>
+                    </button>
                     <button type="button" class="botao-icone" id="botao-de-troca" aria-label="Ativar modo claro" data-dica="Modo claro (T)">
                         <span class="icones-tema">
                             <svg class="icone icone-sol" aria-hidden="true"><use href="#i-sol"></use></svg>
@@ -139,6 +144,7 @@
         </div>
         <div class="dialogo-corpo">
             <dl>
+                <dt><kbd>Ctrl</kbd> + <kbd>K</kbd></dt><dd>Abrir a paleta de comandos e busca global (ou <kbd>⌘K</kbd> no macOS)</dd>
                 <dt><kbd>T</kbd></dt><dd>Alternar entre modo claro e escuro</dd>
                 <dt><kbd>A</kbd></dt><dd>Ativar ou reduzir as animações</dd>
                 <dt><kbd>/</kbd></dt><dd>Buscar projetos (na página Projetos)</dd>

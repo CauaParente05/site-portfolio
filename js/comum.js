@@ -4,6 +4,7 @@
  * menu mobile, barra de progresso, cópia de e-mail, diálogo e atalhos de teclado.
  */
 
+import { iniciarPaleta } from './paleta.js';
 import { icone } from './utils.js';
 
 const SPRITE_ID = 'sprite-icones-portfolio';
@@ -322,7 +323,13 @@ export function iniciarComum() {
   iniciarCopiaEmail();
 
   const dialogo = document.getElementById('atalhos');
-  const abrirAtalhos = () => dialogo?.showModal?.();
+  const abrirAtalhos = () => {
+    if (!dialogo) return;
+    document.querySelectorAll('dialog[open]').forEach((outro) => {
+      if (outro !== dialogo) outro.close();
+    });
+    if (!dialogo.open) dialogo.showModal?.();
+  };
   document.querySelectorAll('[data-abrir-atalhos]').forEach((botao) => {
     botao.addEventListener('click', abrirAtalhos);
   });
@@ -333,20 +340,26 @@ export function iniciarComum() {
 
   const sequencia = [];
   document.addEventListener('keydown', (evento) => {
-    sequencia.push(evento.key.length === 1 ? evento.key.toLowerCase() : evento.key);
-    if (sequencia.length > KONAMI.length) sequencia.shift();
-    if (sequencia.join() === KONAMI.join()) {
-      const ligado = raiz.classList.toggle('arcade');
-      avisar(ligado ? 'Modo arcade: INSERT COIN 🕹️' : 'Modo arcade desligado', 'i-controle');
-      sequencia.length = 0;
-      return;
+    const alvo = evento.target;
+    const emCampo = Boolean(
+      alvo?.isContentEditable ||
+        alvo?.closest?.('input, textarea, select, [contenteditable]:not([contenteditable="false"])'),
+    );
+    const dialogoAberto = Boolean(document.querySelector('dialog[open]'));
+
+    if (!emCampo && !dialogoAberto) {
+      sequencia.push(evento.key.length === 1 ? evento.key.toLowerCase() : evento.key);
+      if (sequencia.length > KONAMI.length) sequencia.shift();
+      if (sequencia.join() === KONAMI.join()) {
+        const ligado = raiz.classList.toggle('arcade');
+        avisar(ligado ? 'Modo arcade: INSERT COIN 🕹️' : 'Modo arcade desligado', 'i-controle');
+        sequencia.length = 0;
+        return;
+      }
     }
 
     if (evento.key === 'Escape') fecharMenu();
-
-    const campo = evento.target.closest('input, textarea, select, [contenteditable="true"]');
-    if (campo || evento.ctrlKey || evento.metaKey || evento.altKey) return;
-    if (document.querySelector('dialog[open]')) return;
+    if (emCampo || dialogoAberto || evento.ctrlKey || evento.metaKey || evento.altKey) return;
 
     const busca = document.getElementById('busca');
     if (evento.key === '/' && busca) {
@@ -367,4 +380,6 @@ export function iniciarComum() {
   document.querySelectorAll('[data-ano]').forEach((elemento) => {
     elemento.textContent = anoAtual;
   });
+
+  iniciarPaleta({ alternarTema, alternarMovimento, abrirAtalhos, fecharMenu, avisar });
 }

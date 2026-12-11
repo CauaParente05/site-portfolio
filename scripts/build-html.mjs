@@ -39,6 +39,7 @@ export const ESTILOS_COMUNS = [
   'css/paginas.css',
   'css/demos.css',
   'css/estudo-caso.css',
+  'css/paleta.css',
   'css/animacoes.css',
   'css/responsivo.css',
 ];

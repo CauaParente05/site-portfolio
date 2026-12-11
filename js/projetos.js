@@ -10,7 +10,7 @@ import {
   validarEstudoDeCaso,
 } from './estudo-caso-logica.js';
 import { calcularMetricasProjetos } from './metricas.js';
-import { escapar, formatarData, icone, linkSeguro, normalizar, slug } from './utils.js';
+import { escapar, formatarData, icone, linkSeguro, montarUrlTag, normalizar, slug } from './utils.js';
 
 export const ICONE_DEMO = {
   jogo: 'i-controle',
@@ -110,11 +110,22 @@ function criarLinks(projeto) {
   return links.join('');
 }
 
-function criarTags(projeto) {
-  return `<ul class="tags" aria-label="Tecnologias">${projeto.tags.map((tag) => `<li>${escapar(tag)}</li>`).join('')}</ul>`;
+function criarTags(projeto, termoAtivo = '') {
+  const termoNormalizado = normalizar(termoAtivo.trim());
+  const itens = projeto.tags
+    .map((tag) => {
+      const url = montarUrlTag(tag);
+      const tagEscapada = escapar(tag);
+      if (!url) return `<li><span>${tagEscapada}</span></li>`;
+      const ehAtiva = Boolean(termoNormalizado && termoNormalizado === normalizar(tag));
+      return `<li class="tag-item"><a class="tag-link${ehAtiva ? ' ativa' : ''}" href="${url}" data-tag="${tagEscapada}" aria-label="Filtrar projetos por ${tagEscapada}"${ehAtiva ? ' aria-current="true"' : ''}>${tagEscapada}</a></li>`;
+    })
+    .join('');
+
+  return `<ul class="tags" aria-label="Tecnologias">${itens}</ul>`;
 }
 
-function criarCard(projeto, nivelTitulo = 'h3') {
+function criarCard(projeto, nivelTitulo = 'h3', termoAtivo = '') {
   const demo = projeto.demos?.[0];
   const idProjeto = slug(projeto.titulo);
   return `
@@ -128,7 +139,7 @@ function criarCard(projeto, nivelTitulo = 'h3') {
                 <${nivelTitulo} id="proj-${idProjeto}">${escapar(projeto.titulo)}</${nivelTitulo}>
                 <p class="projeto-contexto">${escapar(projeto.contexto)}</p>
                 <p class="projeto-descricao">${escapar(projeto.descricao)}</p>
-                ${criarTags(projeto)}
+                ${criarTags(projeto, termoAtivo)}
                 <div class="projeto-rodape">
                     <div class="projeto-links">${criarLinks(projeto)}</div>
                     <span class="projeto-data" title="Última atividade">${escapar(formatarData(projeto.data))}</span>
@@ -255,7 +266,8 @@ export function iniciarPortfolio() {
   };
 
   function renderizar() {
-    const termo = normalizar(estado.q.trim());
+    const termoAtivo = estado.q.trim();
+    const termo = normalizar(termoAtivo);
     let resultado = PROJETOS.filter((projeto) => {
       if (estado.categoria !== 'todas' && projeto.categoria !== estado.categoria) return false;
       if (estado.papel !== 'todos' && projeto.papel !== estado.papel) return false;
@@ -269,7 +281,7 @@ export function iniciarPortfolio() {
       estado.ordem === 'az' ? (a, b) => a.titulo.localeCompare(b.titulo, 'pt-BR') : porData,
     );
 
-    lista.innerHTML = resultado.map((projeto) => criarCard(projeto, 'h2')).join('');
+    lista.innerHTML = resultado.map((projeto) => criarCard(projeto, 'h2', termoAtivo)).join('');
     vazio.hidden = resultado.length > 0;
 
     const filtrado = Boolean(
@@ -322,17 +334,64 @@ export function iniciarPortfolio() {
     renderizar();
   });
 
-  const limparTudo = () => {
-    estado.q = '';
+  const definirBuscaLimpa = (termo) => {
+    clearTimeout(temporizadorBusca);
+    estado.q = termo;
     estado.categoria = 'todas';
     estado.papel = 'todos';
     estado.demo = false;
-    busca.value = '';
+    busca.value = termo;
     renderizar();
+  };
+
+  const limparTudo = () => {
+    definirBuscaLimpa('');
     busca.focus();
   };
   limpar.addEventListener('click', limparTudo);
   document.getElementById('limpar-vazio')?.addEventListener('click', limparTudo);
+
+  const aplicarFiltroTag = (tag) => {
+    const tagLimpa = typeof tag === 'string' ? tag.trim() : '';
+    if (!tagLimpa) return;
+
+    const focoEstavaNaLista = lista.contains(document.activeElement);
+    definirBuscaLimpa(tagLimpa);
+
+    if (focoEstavaNaLista) {
+      status.setAttribute('tabindex', '-1');
+      status.focus({ preventScroll: true });
+    }
+    if (status.getBoundingClientRect().top < 0) {
+      const movimento = document.documentElement.dataset.movimento;
+      const reduzido =
+        movimento === 'reduzido' ||
+        (movimento !== 'completo' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
+      (lista.closest('.secao-lista') ?? status).scrollIntoView({
+        behavior: reduzido ? 'auto' : 'smooth',
+        block: 'start',
+      });
+    }
+  };
+
+  // RN07: clique simples em tag filtra in-place sem recarregar; cliques modificados preservam nova aba.
+  lista.addEventListener('click', (evento) => {
+    if (evento.defaultPrevented || evento.button !== 0 || evento.metaKey || evento.ctrlKey || evento.shiftKey || evento.altKey) {
+      return;
+    }
+    const linkTag = evento.target.closest('a[data-tag]');
+    if (!linkTag || !lista.contains(linkTag)) return;
+    evento.preventDefault();
+    aplicarFiltroTag(linkTag.dataset.tag);
+  });
+
+  // Integração com a Paleta de Comandos (F3, RN07): filtra in-place quando já está em portfolio.html.
+  document.addEventListener('portfolio:filtrar-tag', (evento) => {
+    const tag = typeof evento.detail?.tag === 'string' ? evento.detail.tag.trim() : '';
+    if (!tag) return;
+    evento.preventDefault();
+    aplicarFiltroTag(tag);
+  });
 
   renderizar();
 }

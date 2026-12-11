@@ -222,3 +222,28 @@ export function slug(texto) {
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
 }
+
+/**
+ * Monta uma URL relativa segura para filtrar projetos por tecnologia ou termo
+ * (`portfolio.html?q=<tag>`), rejeitando valores vazios, não-string ou com
+ * caracteres de controle e validando o resultado com `linkSeguro` (RN07, RN11).
+ *
+ * @param {unknown} tag Nome da tecnologia ou termo de busca.
+ * @returns {string | null} URL relativa sanitizada ou `null` quando inválida/rejeitada.
+ */
+export function montarUrlTag(tag) {
+  if (typeof tag !== 'string' || contemCaractereControle(tag)) {
+    return null;
+  }
+
+  const tagLimpa = tag.trim();
+  if (!tagLimpa) {
+    return null;
+  }
+
+  // Codifica apóstrofo como %27 para manter a URL limpa sem entidade HTML &#39; após linkSeguro.
+  const consultaCodificada = encodeURIComponent(tagLimpa).replace(/'/g, '%27');
+  const url = `portfolio.html?q=${consultaCodificada}`;
+  const urlSegura = linkSeguro(url);
+  return urlSegura === '#' ? null : urlSegura;
+}

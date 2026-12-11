@@ -25,6 +25,7 @@
     <link rel="stylesheet" href="css/paginas.css">
     <link rel="stylesheet" href="css/demos.css">
     <link rel="stylesheet" href="css/estudo-caso.css">
+    <link rel="stylesheet" href="css/paleta.css">
     <link rel="stylesheet" href="css/animacoes.css">
     <link rel="stylesheet" href="css/responsivo.css">
 </head>
@@ -48,6 +49,10 @@
                     <li><a href="index.html#contato">Contato</a></li>
                 </ul>
                 <div class="botoes">
+                    <button type="button" class="botao-icone botao-paleta" id="botao-paleta" aria-label="Abrir paleta de comandos" aria-haspopup="dialog" aria-controls="paleta" aria-keyshortcuts="Control+K Meta+K" data-dica="Comandos (Ctrl+K)">
+                        <svg class="icone" aria-hidden="true"><use href="#i-busca"></use></svg>
+                        <kbd class="paleta-atalho" aria-hidden="true">Ctrl K</kbd>
+                    </button>
                     <button type="button" class="botao-icone" id="botao-de-troca" aria-label="Ativar modo claro" data-dica="Modo claro (T)">
                         <span class="icones-tema">
                             <svg class="icone icone-sol" aria-hidden="true"><use href="#i-sol"></use></svg>
@@ -182,26 +187,49 @@
                     <p class="rotulo"><span>03</span>Ferramentas</p>
                     <div>
                         <h2 class="titulo-secao" id="titulo-stack">Com o que eu <em>trabalho</em></h2>
-                        <p class="texto-secao">Estas são as tecnologias que já usei em projetos, disciplinas e estudos. Unity e C#, por exemplo, foram a base do jogo CESAR 30 anos, desenvolvido com a FORJA Game Studio.</p>
+                        <p class="texto-secao">Estas são as tecnologias que já usei em projetos, disciplinas e estudos. Unity e C#, por exemplo, foram a base do jogo CESAR 30 anos, desenvolvido com a FORJA Game Studio. Selecione uma tecnologia com link para filtrar os projetos correspondentes.</p>
                     </div>
                 </div>
                 <div class="stack">
                     <div class="stack-linha">
                         <h3>Linguagens</h3>
                         <ul class="stack-lista">
-                            <li>Python</li><li>Java</li><li>C</li><li>C++</li><li>C#</li><li>JavaScript</li><li>TypeScript</li><li>SQL</li><li>HTML e CSS</li>
+                            <li><a class="stack-tag" href="portfolio.html?q=Python" aria-label="Filtrar projetos por Python">Python</a></li>
+                            <li><a class="stack-tag" href="portfolio.html?q=Java" aria-label="Filtrar projetos por Java">Java</a></li>
+                            <li><a class="stack-tag" href="portfolio.html?q=C" aria-label="Filtrar projetos por C">C</a></li>
+                            <li><a class="stack-tag" href="portfolio.html?q=C%2B%2B" aria-label="Filtrar projetos por C++">C++</a></li>
+                            <li><a class="stack-tag" href="portfolio.html?q=C%23" aria-label="Filtrar projetos por C#">C#</a></li>
+                            <li><a class="stack-tag" href="portfolio.html?q=JavaScript" aria-label="Filtrar projetos por JavaScript">JavaScript</a></li>
+                            <li><a class="stack-tag" href="portfolio.html?q=TypeScript" aria-label="Filtrar projetos por TypeScript">TypeScript</a></li>
+                            <li><a class="stack-tag" href="portfolio.html?q=SQL" aria-label="Filtrar projetos por SQL">SQL</a></li>
+                            <li><a class="stack-tag" href="portfolio.html?q=HTML" aria-label="Filtrar projetos por HTML">HTML</a></li>
+                            <li><a class="stack-tag" href="portfolio.html?q=CSS" aria-label="Filtrar projetos por CSS">CSS</a></li>
                         </ul>
                     </div>
                     <div class="stack-linha">
                         <h3>Frameworks e bibliotecas</h3>
                         <ul class="stack-lista">
-                            <li>Django</li><li>FastAPI</li><li>React</li><li>Raylib</li><li>Unity</li><li>Arduino</li><li>pthreads</li><li>OpenMP</li>
+                            <li><a class="stack-tag" href="portfolio.html?q=Django" aria-label="Filtrar projetos por Django">Django</a></li>
+                            <li><a class="stack-tag" href="portfolio.html?q=FastAPI" aria-label="Filtrar projetos por FastAPI">FastAPI</a></li>
+                            <li><a class="stack-tag" href="portfolio.html?q=React" aria-label="Filtrar projetos por React">React</a></li>
+                            <li><a class="stack-tag" href="portfolio.html?q=Raylib" aria-label="Filtrar projetos por Raylib">Raylib</a></li>
+                            <li><a class="stack-tag" href="portfolio.html?q=Unity" aria-label="Filtrar projetos por Unity">Unity</a></li>
+                            <li><a class="stack-tag" href="portfolio.html?q=Arduino" aria-label="Filtrar projetos por Arduino">Arduino</a></li>
+                            <li><a class="stack-tag" href="portfolio.html?q=pthreads" aria-label="Filtrar projetos por pthreads">pthreads</a></li>
+                            <li><a class="stack-tag" href="portfolio.html?q=OpenMP" aria-label="Filtrar projetos por OpenMP">OpenMP</a></li>
                         </ul>
                     </div>
                     <div class="stack-linha">
                         <h3>Dados e ferramentas</h3>
                         <ul class="stack-lista">
-                            <li>MySQL</li><li>PostgreSQL</li><li>Git</li><li>GitHub</li><li>Docker</li><li>Azure</li><li>Figma</li><li>Linux e WSL</li>
+                            <li><a class="stack-tag" href="portfolio.html?q=MySQL" aria-label="Filtrar projetos por MySQL">MySQL</a></li>
+                            <li><a class="stack-tag" href="portfolio.html?q=PostgreSQL" aria-label="Filtrar projetos por PostgreSQL">PostgreSQL</a></li>
+                            <li><a class="stack-tag" href="portfolio.html?q=Git" aria-label="Filtrar projetos por Git">Git</a></li>
+                            <li><a class="stack-tag" href="portfolio.html?q=GitHub" aria-label="Filtrar projetos por GitHub">GitHub</a></li>
+                            <li><a class="stack-tag" href="portfolio.html?q=Docker" aria-label="Filtrar projetos por Docker">Docker</a></li>
+                            <li><a class="stack-tag" href="portfolio.html?q=Azure" aria-label="Filtrar projetos por Azure">Azure</a></li>
+                            <li>Figma</li>
+                            <li>Linux e WSL</li>
                         </ul>
                     </div>
                     <div class="stack-linha">
@@ -273,6 +301,7 @@
         </div>
         <div class="dialogo-corpo">
             <dl>
+                <dt><kbd>Ctrl</kbd> + <kbd>K</kbd></dt><dd>Abrir a paleta de comandos e busca global (ou <kbd>⌘K</kbd> no macOS)</dd>
                 <dt><kbd>T</kbd></dt><dd>Alternar entre modo claro e escuro</dd>
                 <dt><kbd>A</kbd></dt><dd>Ativar ou reduzir as animações</dd>
                 <dt><kbd>/</kbd></dt><dd>Buscar projetos (na página Projetos)</dd>

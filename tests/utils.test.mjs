@@ -8,6 +8,7 @@ import {
   formatarHoras,
   icone,
   linkSeguro,
+  montarUrlTag,
   normalizar,
   slug,
 } from '../js/utils.js';
@@ -269,5 +270,52 @@ describe('normalizar', () => {
     assert.equal(normalizar(null), '');
     assert.equal(normalizar(undefined), '');
     assert.equal(normalizar(''), '');
+  });
+});
+
+describe('montarUrlTag (RN07, RN11)', () => {
+  it('monta URL relativa segura codificando tags comuns, espaços nas bordas e caracteres especiais', () => {
+    assert.equal(montarUrlTag('MySQL'), 'portfolio.html?q=MySQL');
+    assert.equal(montarUrlTag('C#'), 'portfolio.html?q=C%23');
+    assert.equal(montarUrlTag('C++'), 'portfolio.html?q=C%2B%2B');
+    assert.equal(montarUrlTag('  MySQL  '), 'portfolio.html?q=MySQL');
+    assert.equal(montarUrlTag('Estruturas de dados'), 'portfolio.html?q=Estruturas%20de%20dados');
+  });
+
+  it('codifica payloads de XSS e esquemas perigosos como query string segura', () => {
+    assert.equal(montarUrlTag('<script>'), 'portfolio.html?q=%3Cscript%3E');
+    assert.equal(
+      montarUrlTag('javascript:alert(1)'),
+      'portfolio.html?q=javascript%3Aalert(1)',
+    );
+    assert.equal(montarUrlTag("O'Reilly"), 'portfolio.html?q=O%27Reilly');
+  });
+
+  it('retorna null para vazio, somente espaços, tipos inválidos e caracteres de controle', () => {
+    const invalidas = [
+      '',
+      '   ',
+      null,
+      undefined,
+      123,
+      {},
+      [],
+      '\n',
+      'MySQL\n',
+      '\nMySQL',
+      'My\nSQL',
+      '\0',
+      'My\0SQL',
+      'My\tSQL',
+      'My\x7fSQL',
+    ];
+
+    for (const entrada of invalidas) {
+      assert.equal(
+        montarUrlTag(entrada),
+        null,
+        `esperava null para ${JSON.stringify(entrada)}`,
+      );
+    }
   });
 });

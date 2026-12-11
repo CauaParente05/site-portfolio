@@ -310,11 +310,12 @@ function criarDialogo() {
   });
   // Ao fechar, interrompe vídeo, jogo ou terminal para liberar memória e CPU.
   dialogo.addEventListener('close', () => {
+    if (dialogo.open) return;
     limparPalco();
     document.body.classList.remove('demo-aberta');
     const aoFechar = callbackAoFechar;
     callbackAoFechar = null;
-    aoFechar?.();
+    aoFechar?.({ interrompido: Boolean(document.querySelector('dialog[open]')) });
   });
 
   abas.addEventListener('click', (evento) => {
@@ -333,6 +334,9 @@ function criarDialogo() {
 
 function abrir(projeto) {
   if (!dialogo) criarDialogo();
+  document.querySelectorAll('dialog[open]').forEach((outro) => {
+    if (outro !== dialogo) outro.close();
+  });
   projetoAtual = projeto;
   tituloEl.textContent = projeto.titulo;
   abas.innerHTML =

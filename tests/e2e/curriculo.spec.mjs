@@ -1,4 +1,4 @@
-import { test as base, expect } from '@playwright/test';
+import { test, expect } from './fixtures.mjs';
 
 import { PERFIL } from '../../dados/perfil.js';
 
@@ -34,67 +34,6 @@ const PADROES_DADOS_SENSIVEIS = [
   { nome: 'CEP', regex: /\b\d{5}-\d{3}\b/ },
   { nome: 'endereço residencial completo', regex: /\b(rua|avenida|av\.|travessa|apartamento|apto\.?)\s+[a-záéíóúâêôãõç]/i },
 ];
-
-const test = base.extend({
-  monitor: [
-    async ({ page }, use) => {
-      const errosConsole = [];
-      const errosPagina = [];
-
-      await page.route('https://fonts.googleapis.com/**', (rota) =>
-        rota.fulfill({
-          status: 200,
-          contentType: 'text/css; charset=utf-8',
-          body: '',
-        }),
-      );
-
-      await page.route('https://fonts.gstatic.com/**', (rota) =>
-        rota.fulfill({
-          status: 200,
-          body: '',
-        }),
-      );
-
-      await page.addInitScript(() => {
-        globalThis.__violacoesCsp = [];
-        globalThis.addEventListener('securitypolicyviolation', (evento) => {
-          globalThis.__violacoesCsp.push({
-            diretiva: evento.violatedDirective,
-            bloqueado: evento.blockedURI,
-            origem: evento.sourceFile,
-          });
-        });
-      });
-
-      page.on('console', (mensagem) => {
-        if (mensagem.type() !== 'error') return;
-        errosConsole.push({
-          texto: mensagem.text(),
-          url: mensagem.location()?.url ?? '',
-        });
-      });
-
-      page.on('pageerror', (erro) => {
-        errosPagina.push(erro.message);
-      });
-
-      const verificarSemErros = async () => {
-        const violacoesCsp = await page.evaluate(() =>
-          Array.isArray(globalThis.__violacoesCsp) ? globalThis.__violacoesCsp : [],
-        );
-
-        expect(errosConsole, 'Não deve haver erros no console').toEqual([]);
-        expect(errosPagina, 'Não deve haver pageerrors não capturados').toEqual([]);
-        expect(violacoesCsp, 'Não deve haver violações de CSP').toEqual([]);
-      };
-
-      await use({ verificarSemErros });
-      await verificarSemErros();
-    },
-    { auto: true },
-  ],
-});
 
 async function instalarMockClipboard(page) {
   await page.addInitScript(() => {
