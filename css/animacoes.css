@@ -74,8 +74,7 @@ html.arcade body::before {
 }
 html.arcade h1, html.arcade h2 { text-shadow: 0 0 14px rgba(157, 120, 255, 0.7); }
 
-/* ---------- Transição entre páginas (navegadores compatíveis) ---------- */
-@view-transition { navigation: auto; }
+/* ---------- Transição entre páginas (opt-in @view-transition declarado em <style> no head.html) ---------- */
 .cabecalho { view-transition-name: cabecalho; }
 ::view-transition-old(root) { animation: 160ms ease both vt-sai; }
 ::view-transition-new(root) { animation: 300ms var(--ease-out) both vt-entra; }

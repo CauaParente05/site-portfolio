@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<!-- Gerado por scripts/build-html.mjs a partir de src/ — edite os templates em src/ e rode npm run build. -->
+<html lang="pt-BR" data-tema="escuro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cauã Parente · Currículo</title>
+    <meta name="description" content="Currículo profissional e acadêmico de Cauã Parente (CESAR School), pronto para impressão e salvamento em PDF.">
+    <meta name="theme-color" content="#09080c">
+    <meta property="og:title" content="Cauã Parente · Portfólio">
+    <meta property="og:description" content="Estudante de Ciência da Computação na CESAR School. Back-end, sistemas, web e jogos.">
+    <meta property="og:image" content="assets/foto.jpg">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2309080c'/><text x='16' y='23' font-family='Georgia,serif' font-style='italic' font-size='22' fill='%239d78ff' text-anchor='middle'>c</text></svg>">
+    <!-- Se este script mudar, atualize o hash sha256 dele na CSP do vercel.json -->
+    <script>(function(d){var t='escuro',m=matchMedia('(prefers-reduced-motion: reduce)').matches?'reduzido':'completo';try{if(localStorage.getItem('theme')==='claro')t='claro';var s=localStorage.getItem('movimento');if(s==='completo'||s==='reduzido')m=s}catch(e){}d.dataset.tema=t;d.dataset.movimento=m;d.classList.add('js')})(document.documentElement)</script>
+    <!-- Opt-in síncrono de View Transition MPA para evitar race condition no StyleEngine do Blink com CSS externo -->
+    <style>@view-transition{navigation:auto}</style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/componentes.css">
+    <link rel="stylesheet" href="css/paginas.css">
+    <link rel="stylesheet" href="css/demos.css">
+    <link rel="stylesheet" href="css/estudo-caso.css">
+    <link rel="stylesheet" href="css/animacoes.css">
+    <link rel="stylesheet" href="css/responsivo.css">
+    <link rel="stylesheet" href="css/curriculo.css">
+</head>
+<body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <div class="progresso" aria-hidden="true"></div>
+
+    <header class="cabecalho">
+        <div class="container">
+            <a class="marca" href="index.html" aria-label="Cauã Parente, página inicial">
+                <span class="marca-logo" aria-hidden="true">c</span>
+                <span class="marca-texto">Cauã Parente</span>
+            </a>
+            <nav class="navegacao" aria-label="Principal">
+                <ul class="menu" id="menu">
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="portfolio.html">Projetos</a></li>
+                    <li><a href="certificados.html">Certificados</a></li>
+                    <li><a href="biografia.html">Sobre mim</a></li>
+                    <li><a href="curriculo.html" aria-current="page">Currículo</a></li>
+                    <li><a href="index.html#contato">Contato</a></li>
+                </ul>
+                <div class="botoes">
+                    <button type="button" class="botao-icone" id="botao-de-troca" aria-label="Ativar modo claro" data-dica="Modo claro (T)">
+                        <span class="icones-tema">
+                            <svg class="icone icone-sol" aria-hidden="true"><use href="#i-sol"></use></svg>
+                            <svg class="icone icone-lua" aria-hidden="true"><use href="#i-lua"></use></svg>
+                        </span>
+                    </button>
+                    <button type="button" class="botao-icone" id="botao-movimento" aria-pressed="true" aria-label="Reduzir animações" data-dica="Reduzir animações (A)">
+                        <svg class="icone" aria-hidden="true"><use href="#i-brilho"></use></svg>
+                    </button>
+                    <button type="button" class="botao-icone" id="falar" aria-pressed="false" aria-label="Ler a página em voz alta" data-dica="Ouvir a página">
+                        <svg class="icone" aria-hidden="true"><use href="#i-som"></use></svg>
+                    </button>
+                    <button type="button" class="botao-icone botao-menu" id="botao-menu" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+                        <svg class="icone" aria-hidden="true"><use href="#i-menu"></use></svg>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main id="conteudo" tabindex="-1">
+        <section class="pagina-topo cv-topo" aria-label="Navegação e ações do currículo">
+            <div class="container">
+                <div class="migalhas">
+                    <nav aria-label="Você está em">
+                        <ol><li><a href="index.html">Início</a></li><li aria-current="page">Currículo</li></ol>
+                    </nav>
+                    <p>Versão imprimível A4</p>
+                </div>
+                <div class="cv-acoes" role="group" aria-label="Ações do currículo">
+                    <button type="button" class="botao botao-primario" id="cv-imprimir" data-cv-imprimir>
+                        <svg class="icone" aria-hidden="true"><use href="#i-imprimir"></use></svg>Imprimir / Salvar PDF
+                    </button>
+                    <button type="button" class="botao-copiar" data-copiar="cauahenriqueccpar@gmail.com" aria-label="Copiar endereço de e-mail">
+                        <svg class="icone" aria-hidden="true"><use href="#i-copiar"></use></svg><span class="rotulo-copiar">Copiar e-mail</span>
+                    </button>
+                    <a class="link-seta" href="index.html">Voltar ao portfólio <svg class="icone" aria-hidden="true"><use href="#i-seta"></use></svg></a>
+                </div>
+                <noscript><p class="cv-noscript-dica">JavaScript desativado: use Ctrl+P (ou ⌘P no macOS) para imprimir ou salvar este currículo em PDF.</p></noscript>
+            </div>
+        </section>
+
+        <section class="secao cv-secao-externa" aria-labelledby="cv-nome">
+            <div class="container">
+                <article class="cv-folha" id="cv-folha">
+                    <header class="cv-cabecalho" id="cv-cabecalho" data-cv-cabecalho><h1 class="cv-nome" id="cv-nome">Cauã Henrique Cardozo Carneiro Parente</h1><p class="cv-titulo">Estudante de Ciência da Computação · CESAR School</p><p class="selo-disponibilidade" data-disponibilidade><span class="selo-disponibilidade-ponto" aria-hidden="true"></span><span class="selo-disponibilidade-texto" data-disponibilidade-texto>Disponível para estágio · Back-end e Dados</span><span class="selo-disponibilidade-local" data-disponibilidade-local>Recife, PE · Remoto</span></p><ul class="cv-contatos"><li><span class="cv-contato-rotulo">E-mail</span><a href="mailto:cauahenriqueccpar@gmail.com">cauahenriqueccpar@gmail.com</a></li><li><span class="cv-contato-rotulo">LinkedIn</span><a href="https://www.linkedin.com/in/cauaparente/" target="_blank" rel="noopener noreferrer">linkedin.com/in/cauaparente</a></li><li><span class="cv-contato-rotulo">GitHub</span><a href="https://github.com/CauaParente05" target="_blank" rel="noopener noreferrer">github.com/CauaParente05</a></li><li><span class="cv-contato-rotulo">Portfólio</span><a href="https://site-portfolio-pied-iota.vercel.app" target="_blank" rel="noopener noreferrer">site-portfolio-pied-iota.vercel.app</a></li><li><span class="cv-contato-rotulo">Local</span><span>Olinda, PE · Brasil</span></li></ul></header>
+                    <div class="cv-corpo" id="cv-corpo" data-cv-corpo><section class="cv-secao" id="cv-resumo" aria-labelledby="titulo-cv-resumo"><h2 class="cv-secao-titulo" id="titulo-cv-resumo">Resumo</h2><p class="cv-resumo-texto">Estudante de Ciência da Computação na CESAR School, em Recife. Desenvolvo projetos de back-end, bancos de dados relacionais, sistemas operacionais em C, aplicações web para clientes reais e jogos.</p><p class="cv-foco"><strong>Foco:</strong> Back-end, Dados e Sistemas</p></section><div class="cv-grade-dupla"><section class="cv-secao" id="cv-formacao" aria-labelledby="titulo-cv-formacao"><h2 class="cv-secao-titulo" id="titulo-cv-formacao">Formação</h2><ul class="cv-formacao"><li><div class="cv-item-topo"><h3>Bacharelado em Ciência da Computação</h3><span class="cv-meta">Em andamento</span></div><p class="cv-sub">CESAR School · Recife, PE</p></li></ul></section><section class="cv-secao" id="cv-idiomas" aria-labelledby="titulo-cv-idiomas"><h2 class="cv-secao-titulo" id="titulo-cv-idiomas">Idiomas</h2><ul class="cv-idiomas"><li><span class="cv-idioma-nome">Português</span><span class="cv-meta">Nativo</span></li><li><span class="cv-idioma-nome">Inglês</span><span class="cv-meta">B2 · Cambridge (B2 First)</span></li><li><span class="cv-idioma-nome">Finlandês</span><span class="cv-meta">Em aprendizado</span></li></ul></section></div><section class="cv-secao" id="cv-projetos" aria-labelledby="titulo-cv-projetos"><h2 class="cv-secao-titulo" id="titulo-cv-projetos">Projetos em destaque</h2><ol class="cv-projetos"><li class="cv-projeto"><div class="cv-item-topo"><h3>HEALTH-SEC · Sala de Vacina</h3><span class="cv-meta">nov. 2026</span></div><p class="cv-sub">Projeto acadêmico em equipe · Banco de Dados · Autor · em equipe</p><p class="cv-descricao">Sistema de gestão da sala de vacina de uma UBS, integrado a um banco MySQL. Reúne CRUDs, funções, procedures, triggers, views e um dashboard estatístico com 8 indicadores e gráficos em SVG desenhados à mão.</p><p class="cv-papel"><strong>Meu papel:</strong> Atuei no banco de dados, no back-end Java e no front-end da aplicação em equipe. Implementei as 14 consultas analíticas (incluindo anti join, full outer join e subconsultas em db/consultas.sql e ConsultaDao.java), os índices (db/indices.sql), as views vw_carteira_vacinacao e vw_posicao_estoque (db/views.sql e ViewDao.java) e as funções fn_situacao_dose e fn_saldo_aplicavel (db/funcoes.sql). Também construí os CRUDs de Lote e Profissional (LoteDao.java e ProfissionalDao.java), integrei funções, procedures e triggers à aba Operações (RotinaDao.java e web/js/rotinas.js), evoluí o dashboard estatístico (DashboardDao.java, web/js/dashboard.js e web/js/charts.js) e conduzi o redesign de caderneta de vacinação no front-end.</p><p class="cv-tags">Java · MySQL · JavaScript · SQL</p><p class="cv-projeto-link"><a href="https://github.com/CauaParente05/HEALTH-SEC" target="_blank" rel="noopener noreferrer">github.com/CauaParente05/HEALTH-SEC</a></p></li><li class="cv-projeto"><div class="cv-item-topo"><h3>SENSE · SEBRAE-PE</h3><span class="cv-meta">jun. 2026</span></div><p class="cv-sub">Projeto em equipe para o SEBRAE-PE · Colaborador · em equipe</p><p class="cv-descricao">MVP de inteligência de dados que calcula o Customer Health Score de forma preditiva, identifica risco de churn e prioriza o atendimento da equipe de CX em um dashboard reativo.</p><p class="cv-papel"><strong>Meu papel:</strong> Atuei de ponta a ponta entre back-end em FastAPI e front-end em React com TypeScript. Conectei o portal simulado Mini Sebrae à API de telemetria (backend/routers/telemetry.py, backend/schemas/telemetry.py e frontend/src/hooks/useTracker.ts), integrei o cálculo de Customer Health Score (CHS) aos KPIs, à linha do tempo do cliente (CustomerProfile.tsx) e à fila priorizada completa (PriorityQueuePage.tsx e PriorityQueue.tsx). Também implementei a coleta de feedback com análise de sentimento e penalização de CHS (−15 em feedback negativo), o fluxo de comentários e resposta do atendente, o acompanhamento contínuo de processos, o agrupamento de reclamações por tópico, a detecção de anomalias de TTV, os alertas de SLA e as telas de clientes (CustomersList.tsx) e alertas (Alerts.tsx).</p><p class="cv-tags">React · TypeScript · FastAPI · PostgreSQL · Docker</p><p class="cv-projeto-link"><a href="https://github.com/begnp/SebraeSense" target="_blank" rel="noopener noreferrer">github.com/begnp/SebraeSense</a></p></li><li class="cv-projeto"><div class="cv-item-topo"><h3>Revitaliza Recife</h3><span class="cv-meta">maio 2026</span></div><p class="cv-sub">Projeto em equipe · CESAR School, Algoritmos e Estruturas de Dados · Colaborador · em equipe</p><p class="cv-descricao">Jogo de tabuleiro digital no estilo Monopoly, ambientado na revitalização do Recife Antigo e do Porto Digital. O tabuleiro é uma lista duplamente encadeada circular, as cartas ficam em uma tabela hash e o ranking final é ordenado com Insertion Sort.</p><p class="cv-papel"><strong>Meu papel:</strong> Implementei o carregamento das 24 casas a partir de assets/tabuleiro.json com cJSON integrado à lista circular em src/board.c, a mecânica completa das cartas de ação (src/cards.c, src/player.c, src/main.c e src/render.c), a seleção de avatares temáticos (Frevo, Manguebeat, Monumento e Tecnologia) e a tela de rolagem inicial de dado para definir a ordem dos jogadores. Também integrei os assets gráficos do tabuleiro e das cartas, ajustei animações de turno e qualidade de vida na interface e corrigi bugs de mecânica e compilação.</p><p class="cv-tags">C · Raylib · Estruturas de dados · cJSON</p><p class="cv-projeto-link"><a href="https://github.com/queirozarthur/Revitaliza-Recife" target="_blank" rel="noopener noreferrer">github.com/queirozarthur/Revitaliza-Recife</a></p></li><li class="cv-projeto"><div class="cv-item-topo"><h3>CESAR 30 anos</h3><span class="cv-meta">dez. 2025</span></div><p class="cv-sub">Projeto em equipe com a FORJA Game Studio · Colaborador · em equipe</p><p class="cv-descricao">Jogo desenvolvido em Unity com C# em conjunto com a FORJA Game Studio e escolhido no FORJA Select 25.2 para integrar o portfólio do estúdio. Como o repositório pertence à organização e é privado, o código não está disponível publicamente.</p><p class="cv-papel"><strong>Meu papel:</strong> Atuei como desenvolvedor no projeto em Unity com C#, concentrando minha contribuição na programação dos códigos das mecânicas de jogo, na correção de bugs durante o desenvolvimento e na implementação e animação dos assets dentro da engine.</p><p class="cv-tags">Unity · C# · Game dev</p><p class="cv-projeto-link cv-projeto-privado">Código privado</p></li></ol></section><section class="cv-secao" id="cv-stack" aria-labelledby="titulo-cv-stack"><h2 class="cv-secao-titulo" id="titulo-cv-stack">Stack técnica</h2><dl class="cv-stack"><div class="cv-stack-grupo"><dt>Linguagens</dt><dd>Python · Java · C · C++ · C# · JavaScript · TypeScript · SQL · HTML e CSS</dd></div><div class="cv-stack-grupo"><dt>Frameworks e bibliotecas</dt><dd>Django · FastAPI · React · Raylib · Unity · Arduino · pthreads · OpenMP</dd></div><div class="cv-stack-grupo"><dt>Dados e ferramentas</dt><dd>MySQL · PostgreSQL · Git · GitHub · Docker · Azure · Figma · Linux e WSL</dd></div></dl></section><section class="cv-secao" id="cv-certificados" aria-labelledby="titulo-cv-certificados"><h2 class="cv-secao-titulo" id="titulo-cv-certificados">Certificações principais</h2><ul class="cv-certs"><li class="cv-cert"><div class="cv-item-topo"><h3>B2 First (FCE)</h3><span class="cv-meta">Cambridge English · 14 jun. 2025</span></div><p class="cv-descricao">Exame de proficiência em inglês da Universidade de Cambridge, no qual fui aprovado no nível B2 do Quadro Europeu Comum de Referência para Línguas (QECR).</p></li><li class="cv-cert"><div class="cv-item-topo"><h3>Trilha Linguagem C</h3><span class="cv-meta">Alura · 20 abr. 2026 · 24 h</span></div><p class="cv-descricao">Trilha composta por 3 cursos, que vão de variáveis e controle de fluxo até ponteiros, matrizes, structs e recursividade.</p><p class="cv-cert-link"><a href="https://cursos.alura.com.br/degree/certificate/c51a882b-664c-41a1-8643-6a37f31fbf32" target="_blank" rel="noopener noreferrer">Verificar certificado</a></p></li><li class="cv-cert"><div class="cv-item-topo"><h3>FORJA Select 25.2</h3><span class="cv-meta">FORJA Game Studio · 3 dez. 2025 · 10 h</span></div><p class="cv-descricao">Processo seletivo da FORJA no qual o jogo CESAR 30 anos, desenvolvido pela minha equipe em Unity, foi escolhido para integrar o portfólio do estúdio.</p></li><li class="cv-cert"><div class="cv-item-topo"><h3>Festival REC’n’Play 2025</h3><span class="cv-meta">Porto Digital · Ampla · SEBRAE · 18 out. 2025 · 28 h</span></div><p class="cv-descricao">Maior festival de tecnologia e inovação do Nordeste, realizado de 15 a 18 de outubro no Bairro do Recife.</p></li></ul><p class="cv-certs-resumo">Total no portfólio: 18 certificados · 132 h · 9 instituições.</p></section><p class="cv-nota">Sem dados pessoais privados ou documentos (CPF, RG, telefone ou endereço residencial). Verificações oficiais disponíveis no portfólio.</p></div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <div class="container">
+            <div class="rodape-topo">
+                <a class="rodape-marca" href="index.html">Cauã <em>Parente</em></a>
+                <nav aria-label="Rodapé">
+                    <ul class="rodape-links">
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="portfolio.html">Projetos</a></li>
+                        <li><a href="certificados.html">Certificados</a></li>
+                        <li><a href="biografia.html">Sobre mim</a></li>
+                        <li><a href="curriculo.html">Currículo</a></li>
+                    </ul>
+                </nav>
+                <ul class="redes">
+                    <li><a href="https://github.com/CauaParente05" target="_blank" rel="noopener noreferrer" aria-label="GitHub (abre em nova aba)" data-dica="GitHub"><svg class="icone icone-cheio" aria-hidden="true"><use href="#i-github"></use></svg></a></li>
+                    <li><a href="https://www.linkedin.com/in/cauaparente/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (abre em nova aba)" data-dica="LinkedIn"><svg class="icone icone-cheio" aria-hidden="true"><use href="#i-linkedin"></use></svg></a></li>
+                    <li><a href="mailto:cauahenriqueccpar@gmail.com" aria-label="Enviar e-mail" data-dica="E-mail"><svg class="icone" aria-hidden="true"><use href="#i-email"></use></svg></a></li>
+                </ul>
+            </div>
+            <div class="rodape-base">
+                <p>&copy; <span data-ano>2026</span> Cauã Henrique Cardozo Carneiro Parente</p>
+                <p class="rodape-dica"><button type="button" class="botao-texto" data-abrir-atalhos>Atalhos de teclado</button> · <kbd>?</kbd></p>
+                <p>Feito à mão com HTML, CSS e JavaScript</p>
+            </div>
+        </div>
+    </footer>
+
+    <button type="button" class="voltar-topo" aria-label="Voltar ao topo" title="Voltar ao topo">
+        <svg class="icone" aria-hidden="true"><use href="#i-topo"></use></svg>
+    </button>
+
+    <dialog class="dialogo" id="atalhos" aria-labelledby="titulo-atalhos">
+        <div class="dialogo-cabeca">
+            <h2 id="titulo-atalhos">Atalhos de teclado</h2>
+            <button type="button" class="botao-icone" data-fechar aria-label="Fechar"><svg class="icone" aria-hidden="true"><use href="#i-fechar"></use></svg></button>
+        </div>
+        <div class="dialogo-corpo">
+            <dl>
+                <dt><kbd>T</kbd></dt><dd>Alternar entre modo claro e escuro</dd>
+                <dt><kbd>A</kbd></dt><dd>Ativar ou reduzir as animações</dd>
+                <dt><kbd>/</kbd></dt><dd>Buscar projetos (na página Projetos)</dd>
+                <dt><kbd>Esc</kbd></dt><dd>Fechar menus, diálogos ou limpar a busca</dd>
+                <dt><kbd>Tab</kbd></dt><dd>Navegar entre links e botões</dd>
+                <dt><kbd>?</kbd></dt><dd>Abrir esta ajuda</dd>
+            </dl>
+            <p class="dialogo-nota">Dica: o botão de alto-falante, no topo, lê a página em voz alta; para interromper, basta clicar nele de novo. Além disso, talvez exista um código secreto de fliperama escondido por aqui: ↑↑↓↓←→←→BA.</p>
+        </div>
+    </dialog>
+
+    <script type="module" src="js/pagina-curriculo.js"></script>
+</body>
+</html>

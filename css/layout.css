@@ -152,7 +152,7 @@ main { flex: 1; }
 .rodape-topo { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; flex-wrap: wrap; padding-bottom: clamp(2.5rem, 5vw, 4rem); }
 .rodape-marca { font-size: clamp(2.25rem, 5vw, 3.75rem); font-weight: 500; letter-spacing: -0.05em; line-height: 1; text-decoration: none; }
 .rodape-links { list-style: none; margin: 0; padding: 0; display: flex; gap: 0.25rem 1.5rem; flex-wrap: wrap; }
-.rodape-links a { color: var(--texto-suave); text-decoration: none; font-size: 0.92rem; transition: color 150ms ease; }
+.rodape-links a { display: inline-block; padding-block: 6px; color: var(--texto-suave); text-decoration: none; font-size: 0.92rem; transition: color 150ms ease; }
 .rodape-links a:hover { color: var(--texto); }
 
 .redes { display: flex; gap: 0.25rem; list-style: none; margin: 0; padding: 0; }

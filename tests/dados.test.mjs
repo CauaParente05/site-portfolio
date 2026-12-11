@@ -9,6 +9,7 @@ import {
   obterSlugProjeto,
   validarEstudosDeCasoObrigatorios,
 } from '../js/estudo-caso-logica.js';
+import { validarPerfil } from '../js/curriculo-logica.js';
 import {
   calcularMetricasCertificados,
   calcularMetricasProjetos,
@@ -21,7 +22,9 @@ import { dataCertificado, formatarData, linkSeguro, slug } from '../js/utils.js'
 
 const REGEX_CAMINHO_PRIVADO = /\b(certificados|imagens)(?:[/\\]|%2f|%5c)/i;
 const REGEX_CPF = /\b\d{3}\.\d{3}\.\d{3}-\d{2}\b/;
-const REGEX_TELEFONE = /\(\d{2}\)\s?\d{4,5}-\d{4}/;
+const REGEX_CPF_SEM_MASCARA = /(?<![a-f0-9-])\d{11}(?![a-f0-9-])/i;
+const REGEX_TELEFONE =
+  /(?:tel:\+?\d{8,}|\+55[\s-]?(?:\(\d{2}\)|\d{2})[\s-]?\d{4,5}-?\d{4}|\(\d{2}\)\s?\d{4,5}-?\d{4}|(?<![a-f0-9-])\d{2}\s+(?:9\d{4}|\d{4})-\d{4}(?![a-f0-9-])|(?<![a-f0-9-])\d{2}\s?9\d{4}-?\d{4}(?![a-f0-9-]))/i;
 const REGEX_CEP = /\b\d{5}-\d{3}\b/;
 const REGEX_RG_EXPLICITO = /\brg\s*[:#]?\s*\d/i;
 const REGEX_ENDERECO_COMPLETO = /\b(rua|avenida|av\.|travessa|apartamento|apto\.?)\s+[a-záéíóúâêôãõç]/i;
@@ -30,6 +33,7 @@ function validarSemDadosSensiveis(objeto, nomeModulo) {
   const texto = JSON.stringify(objeto);
   assert.doesNotMatch(texto, REGEX_CAMINHO_PRIVADO, `${nomeModulo} não pode referenciar Certificados/ ou Imagens/`);
   assert.doesNotMatch(texto, REGEX_CPF, `${nomeModulo} não pode conter CPF`);
+  assert.doesNotMatch(texto, REGEX_CPF_SEM_MASCARA, `${nomeModulo} não pode conter CPF sem máscara`);
   assert.doesNotMatch(texto, REGEX_RG_EXPLICITO, `${nomeModulo} não pode conter RG`);
   assert.doesNotMatch(texto, REGEX_TELEFONE, `${nomeModulo} não pode conter telefone`);
   assert.doesNotMatch(texto, REGEX_CEP, `${nomeModulo} não pode conter CEP`);
@@ -37,30 +41,61 @@ function validarSemDadosSensiveis(objeto, nomeModulo) {
 }
 
 describe('dados/perfil.js — PERFIL (RN04, RN05)', () => {
-  it('possui todos os campos obrigatórios e URLs de contato seguras', () => {
+  it('possui todos os campos obrigatórios, URLs seguras e passa em validarPerfil', () => {
+    const validacao = validarPerfil(PERFIL);
+    assert.equal(validacao.valido, true, validacao.erros.join('; '));
+    assert.deepEqual(validacao.erros, []);
+
     assert.equal(PERFIL.nome, 'Cauã Parente');
     assert.equal(typeof PERFIL.titulo, 'string');
     assert.ok(PERFIL.titulo.includes('CESAR School'));
     assert.equal(PERFIL.anoRodape, 2026);
 
-    assert.equal(typeof PERFIL.disponibilidade?.ativa, 'boolean');
-    assert.ok(PERFIL.disponibilidade.texto.trim().length > 0);
-    assert.ok(PERFIL.disponibilidade.foco.trim().length > 0);
-    assert.ok(PERFIL.disponibilidade.local.trim().length > 0);
+    assert.equal(PERFIL.disponibilidade.ativa, true);
+    assert.equal(PERFIL.disponibilidade.texto, 'Disponível para estágio · Back-end e Dados');
+    assert.equal(PERFIL.disponibilidade.foco, 'Back-end, Dados e Sistemas');
+    assert.equal(PERFIL.disponibilidade.local, 'Recife, PE · Remoto');
 
     assert.equal(PERFIL.contato.email, 'cauahenriqueccpar@gmail.com');
     assert.equal(PERFIL.contato.linkedin, 'https://www.linkedin.com/in/cauaparente/');
     assert.equal(PERFIL.contato.github, 'https://github.com/CauaParente05');
+    assert.equal(PERFIL.contato.portfolio, 'https://site-portfolio-pied-iota.vercel.app');
     assert.notEqual(linkSeguro(PERFIL.contato.linkedin, { apenasHttps: true }), '#');
     assert.notEqual(linkSeguro(PERFIL.contato.github, { apenasHttps: true }), '#');
+    assert.notEqual(linkSeguro(PERFIL.contato.portfolio, { apenasHttps: true }), '#');
 
     assert.ok(Array.isArray(PERFIL.formacao) && PERFIL.formacao.length > 0);
     assert.ok(PERFIL.stack && Array.isArray(PERFIL.stack.linguagens) && PERFIL.stack.linguagens.length > 0);
     assert.ok(Array.isArray(PERFIL.idiomas) && PERFIL.idiomas.length >= 3);
+    assert.ok(PERFIL.curriculo?.notaPrivacidade.includes('Sem dados pessoais privados ou documentos'));
+  });
+
+  it('mantém PERFIL profundamente imutável com Object.freeze', () => {
+    assert.equal(Object.isFrozen(PERFIL), true);
+    assert.equal(Object.isFrozen(PERFIL.disponibilidade), true);
+    assert.equal(Object.isFrozen(PERFIL.contato), true);
+    assert.equal(Object.isFrozen(PERFIL.curriculo), true);
+    assert.equal(Object.isFrozen(PERFIL.formacao), true);
+    assert.equal(Object.isFrozen(PERFIL.formacao[0]), true);
+    assert.equal(Object.isFrozen(PERFIL.stack), true);
+    assert.equal(Object.isFrozen(PERFIL.stack.linguagens), true);
+    assert.equal(Object.isFrozen(PERFIL.stack.frameworks), true);
+    assert.equal(Object.isFrozen(PERFIL.stack.dadosFerramentas), true);
+    assert.equal(Object.isFrozen(PERFIL.idiomas), true);
+    assert.equal(Object.isFrozen(PERFIL.idiomas[0]), true);
   });
 
   it('não expõe CPF, RG, telefone, endereço completo nem caminhos privados (RN05)', () => {
     validarSemDadosSensiveis(PERFIL, 'PERFIL');
+
+    assert.throws(() => validarSemDadosSensiveis({ campo: '123.456.789-01' }, 'MOCK'));
+    assert.throws(() => validarSemDadosSensiveis({ campo: '12345678901' }, 'MOCK'));
+    assert.throws(() => validarSemDadosSensiveis({ campo: '+55 81 98765-4321' }, 'MOCK'));
+    assert.throws(() => validarSemDadosSensiveis({ campo: '(81) 98765-4321' }, 'MOCK'));
+    assert.throws(() => validarSemDadosSensiveis({ campo: '81 98765-4321' }, 'MOCK'));
+    assert.throws(() => validarSemDadosSensiveis({ campo: '81 3456-7890' }, 'MOCK'));
+    assert.throws(() => validarSemDadosSensiveis({ campo: '(81) 34567890' }, 'MOCK'));
+    assert.throws(() => validarSemDadosSensiveis({ campo: 'tel:8134567890' }, 'MOCK'));
   });
 });
 

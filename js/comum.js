@@ -48,6 +48,7 @@ const SPRITE = `
   <symbol id="i-avancar" viewBox="0 0 24 24"><path d="m5 4 10 8-10 8V4zM19 5v14"/></symbol>
   <symbol id="i-tela-cheia" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></symbol>
   <symbol id="i-controle" viewBox="0 0 24 24"><path d="M6 12h4M8 10v4M15 13h.01M18 11h.01"/><rect x="2" y="6" width="20" height="12" rx="6"/></symbol>
+  <symbol id="i-imprimir" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
 </svg>`;
 
 const KONAMI = [
@@ -211,13 +212,14 @@ function iniciarRolagem() {
 }
 
 function iniciarCopiaEmail() {
-  const confirmarCopia = (botao) => {
+  const confirmarCopia = (botao, textoOriginal) => {
     const rotulo = botao.querySelector('.rotulo-copiar');
     const uso = botao.querySelector('use');
     if (!rotulo || !uso) return;
     const trocar = (texto, idIcone) => {
+      clearTimeout(botao.tempoTroca);
       botao.classList.add('trocando');
-      setTimeout(() => {
+      botao.tempoTroca = setTimeout(() => {
         rotulo.textContent = texto;
         uso.setAttribute('href', idIcone);
         botao.classList.remove('trocando');
@@ -225,15 +227,17 @@ function iniciarCopiaEmail() {
     };
     clearTimeout(botao.tempoCopia);
     trocar('Copiado', '#i-check');
-    botao.tempoCopia = setTimeout(() => trocar('Copiar', '#i-copiar'), 2000);
+    botao.tempoCopia = setTimeout(() => trocar(textoOriginal, '#i-copiar'), 2000);
   };
 
   document.querySelectorAll('[data-copiar]').forEach((botao) => {
+    const rotulo = botao.querySelector('.rotulo-copiar');
+    const textoOriginal = rotulo?.textContent.trim() || 'Copiar';
     botao.addEventListener('click', async () => {
       const valor = botao.dataset.copiar ?? '';
       try {
         await navigator.clipboard.writeText(valor);
-        confirmarCopia(botao);
+        confirmarCopia(botao, textoOriginal);
         avisar('E-mail copiado para a área de transferência');
       } catch {
         // Sem permissão de área de transferência, exibe o e-mail para cópia manual.

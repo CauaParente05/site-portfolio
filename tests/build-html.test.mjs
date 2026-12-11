@@ -6,6 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { PERFIL } from '../dados/perfil.js';
+import { PROJETOS } from '../dados/projetos.js';
 import { calcularTodasMetricas } from '../js/metricas.js';
 import {
   calcularHashCsp,
@@ -20,7 +21,14 @@ import {
 } from '../scripts/build-html.mjs';
 
 const DIRETORIO_RAIZ_PROJETO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const ROTAS_ESPERADAS = ['index.html', 'portfolio.html', 'certificados.html', 'biografia.html', '404.html'];
+const ROTAS_ESPERADAS = [
+  'index.html',
+  'portfolio.html',
+  'certificados.html',
+  'biografia.html',
+  'curriculo.html',
+  '404.html',
+];
 
 function criarDiretorioTemporario(t, prefixo = 'build-html-') {
   const diretorio = fs.mkdtempSync(path.join(os.tmpdir(), prefixo));
@@ -47,7 +55,7 @@ describe('Normalização LF e montagem determinística de HTML (Task 1.3)', () =
     assert.equal(normalizarLF('a\r\nb\rc\n'), 'a\nb\nc\n');
   });
 
-  it('gera as 5 páginas de forma determinística, apenas em LF e sem placeholders residuais', () => {
+  it('gera as 6 páginas de forma determinística, apenas em LF e sem placeholders residuais', () => {
     const primeiraExecucao = montarHtmlPaginas({ diretorioRaiz: DIRETORIO_RAIZ_PROJETO });
     const segundaExecucao = montarHtmlPaginas({ diretorioRaiz: DIRETORIO_RAIZ_PROJETO });
 
@@ -122,6 +130,7 @@ describe('Injeção de métricas, ano do rodapé e navegação ativa (RN08, RN09
       'portfolio.html': 'href="portfolio.html" aria-current="page"',
       'certificados.html': 'href="certificados.html" aria-current="page"',
       'biografia.html': 'href="biografia.html" aria-current="page"',
+      'curriculo.html': 'href="curriculo.html" aria-current="page"',
       '404.html': null,
     };
 
@@ -135,6 +144,93 @@ describe('Injeção de métricas, ano do rodapé e navegação ativa (RN08, RN09
         assert.ok(menu.includes(trechoEsperado), `${rota} deve marcar ${trechoEsperado}`);
       }
     }
+  });
+});
+
+describe('Estilos extras, selo de disponibilidade e página de currículo (F2, RN03, RN04, RN05)', () => {
+  it('inclui css/curriculo.css após css/responsivo.css apenas em curriculo.html', () => {
+    const paginas = montarHtmlPaginas({ diretorioRaiz: DIRETORIO_RAIZ_PROJETO });
+    const linkCurriculo = '<link rel="stylesheet" href="css/curriculo.css">';
+    const linkResponsivo = '<link rel="stylesheet" href="css/responsivo.css">';
+
+    for (const [rota, html] of paginas.entries()) {
+      if (rota === 'curriculo.html') {
+        const posResponsivo = html.indexOf(linkResponsivo);
+        const posCurriculo = html.indexOf(linkCurriculo);
+        assert.ok(posResponsivo !== -1, 'curriculo.html deve incluir css/responsivo.css');
+        assert.ok(posCurriculo !== -1, 'curriculo.html deve incluir css/curriculo.css');
+        assert.ok(
+          posCurriculo > posResponsivo,
+          'css/curriculo.css deve ser carregado após css/responsivo.css',
+        );
+      } else {
+        assert.ok(!html.includes(linkCurriculo), `${rota} não deve incluir css/curriculo.css`);
+      }
+    }
+  });
+
+  it('injeta selo de disponibilidade no Hero e em Contato e omite quando disponibilidade.ativa === false', () => {
+    const paginasAtivas = montarHtmlPaginas({ diretorioRaiz: DIRETORIO_RAIZ_PROJETO });
+    const indexAtivo = paginasAtivas.get('index.html');
+    const curriculoAtivo = paginasAtivas.get('curriculo.html');
+
+    const matchHero = /<section class="hero"[\s\S]*?<\/section>/i.exec(indexAtivo);
+    const matchContato = /<section class="contato" id="contato"[\s\S]*?<\/section>/i.exec(indexAtivo);
+    assert.ok(matchHero, 'index.html deve conter seção Hero');
+    assert.ok(matchContato, 'index.html deve conter seção Contato');
+
+    assert.ok(matchHero[0].includes('data-disponibilidade'), 'Hero deve renderizar selo de disponibilidade');
+    assert.ok(matchHero[0].includes(PERFIL.disponibilidade.texto), 'Hero deve exibir PERFIL.disponibilidade.texto');
+    assert.ok(matchContato[0].includes('data-disponibilidade'), 'Contato deve renderizar selo de disponibilidade');
+    assert.ok(
+      matchContato[0].includes(PERFIL.disponibilidade.texto),
+      'Contato deve exibir PERFIL.disponibilidade.texto',
+    );
+    assert.ok(curriculoAtivo.includes('data-disponibilidade'), 'curriculo.html deve exibir selo quando ativa');
+
+    const perfilInativo = {
+      ...PERFIL,
+      disponibilidade: { ...PERFIL.disponibilidade, ativa: false },
+    };
+    const paginasInativas = montarHtmlPaginas({
+      diretorioRaiz: DIRETORIO_RAIZ_PROJETO,
+      perfil: perfilInativo,
+    });
+    assert.ok(
+      !paginasInativas.get('index.html').includes('data-disponibilidade'),
+      'index.html não deve renderizar data-disponibilidade quando ativa === false',
+    );
+    assert.ok(
+      !paginasInativas.get('curriculo.html').includes('data-disponibilidade'),
+      'curriculo.html não deve renderizar data-disponibilidade quando ativa === false',
+    );
+  });
+
+  it('renderiza curriculo.html com heading principal, 4 destaques, código privado (RN03) e nota de privacidade (RN05)', () => {
+    const paginas = montarHtmlPaginas({ diretorioRaiz: DIRETORIO_RAIZ_PROJETO });
+    const curriculoHtml = paginas.get('curriculo.html');
+    const destaques = PROJETOS.filter((projeto) => projeto.destaque === true);
+
+    assert.equal(destaques.length, 4, 'Catálogo deve ter 4 projetos em destaque');
+    assert.ok(curriculoHtml.includes('<h1 class="cv-nome" id="cv-nome">'), 'Deve conter heading principal #cv-nome');
+
+    for (const projeto of destaques) {
+      assert.ok(
+        curriculoHtml.includes(projeto.titulo),
+        `curriculo.html deve incluir o projeto em destaque "${projeto.titulo}"`,
+      );
+    }
+
+    const blocosProjeto = [...curriculoHtml.matchAll(/<li class="cv-projeto">[\s\S]*?<\/li>/gi)].map((m) => m[0]);
+    const blocoCesar = blocosProjeto.find((bloco) => bloco.includes('CESAR 30 anos'));
+    assert.ok(blocoCesar, 'curriculo.html deve listar o bloco do projeto CESAR 30 anos');
+    assert.ok(blocoCesar.includes('Código privado'), 'CESAR 30 anos deve exibir "Código privado" (RN03)');
+    assert.ok(!blocoCesar.includes('<a href='), 'CESAR 30 anos não pode renderizar link de repositório (RN03)');
+
+    assert.ok(
+      curriculoHtml.includes(PERFIL.curriculo.notaPrivacidade),
+      'curriculo.html deve conter a nota de privacidade (RN05)',
+    );
   });
 });
 

@@ -13,6 +13,8 @@
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2309080c'/><text x='16' y='23' font-family='Georgia,serif' font-style='italic' font-size='22' fill='%239d78ff' text-anchor='middle'>c</text></svg>">
     <!-- Se este script mudar, atualize o hash sha256 dele na CSP do vercel.json -->
     <script>(function(d){var t='escuro',m=matchMedia('(prefers-reduced-motion: reduce)').matches?'reduzido':'completo';try{if(localStorage.getItem('theme')==='claro')t='claro';var s=localStorage.getItem('movimento');if(s==='completo'||s==='reduzido')m=s}catch(e){}d.dataset.tema=t;d.dataset.movimento=m;d.classList.add('js')})(document.documentElement)</script>
+    <!-- Opt-in síncrono de View Transition MPA para evitar race condition no StyleEngine do Blink com CSS externo -->
+    <style>@view-transition{navigation:auto}</style>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -42,6 +44,7 @@
                     <li><a href="portfolio.html">Projetos</a></li>
                     <li><a href="certificados.html">Certificados</a></li>
                     <li><a href="biografia.html">Sobre mim</a></li>
+                    <li><a href="curriculo.html">Currículo</a></li>
                     <li><a href="index.html#contato">Contato</a></li>
                 </ul>
                 <div class="botoes">
@@ -80,6 +83,7 @@
 
                 <div class="hero-grade">
                     <div>
+                        <p class="selo-disponibilidade" data-disponibilidade data-entrada style="--atraso:310ms"><span class="selo-disponibilidade-ponto" aria-hidden="true"></span><span class="selo-disponibilidade-texto" data-disponibilidade-texto>Disponível para estágio · Back-end e Dados</span><span class="selo-disponibilidade-local" data-disponibilidade-local>Recife, PE · Remoto</span></p>
                         <h1 id="titulo-hero" class="hero-nome">
                             <span class="sr-only">Cauã Henrique Cardozo Carneiro Parente</span>
                             <span aria-hidden="true"><span class="linha"><span>Cauã</span></span><span class="linha"><span style="--atraso:90ms"><em>Parente</em></span></span></span>
@@ -90,7 +94,8 @@
                                 Ver os <span data-total-projetos>21</span> projetos
                                 <svg class="icone icone-seta" aria-hidden="true"><use href="#i-seta"></use></svg>
                             </a>
-                            <a class="botao botao-secundario" href="#contato">Fale comigo</a>
+                            <a class="botao botao-secundario" href="curriculo.html">Currículo</a>
+                            <a class="link-seta" href="#contato">Fale comigo <svg class="icone" aria-hidden="true"><use href="#i-seta"></use></svg></a>
                         </div>
                     </div>
 
@@ -215,6 +220,7 @@
                 <p class="rotulo"><span>04</span>Contato</p>
                 <h2 class="contato-titulo" id="titulo-contato">Vamos <em>conversar?</em></h2>
                 <p class="contato-texto">Se quiser conversar sobre projetos, oportunidades ou tecnologia, é só me chamar por e-mail ou pelo LinkedIn.</p>
+                <p class="selo-disponibilidade" data-disponibilidade><span class="selo-disponibilidade-ponto" aria-hidden="true"></span><span class="selo-disponibilidade-texto" data-disponibilidade-texto>Disponível para estágio · Back-end e Dados</span><span class="selo-disponibilidade-local" data-disponibilidade-local>Recife, PE · Remoto</span></p>
                 <div class="contato-email">
                     <a href="mailto:cauahenriqueccpar@gmail.com">cauahenriqueccpar@gmail.com</a>
                     <button type="button" class="botao-copiar" data-copiar="cauahenriqueccpar@gmail.com" aria-label="Copiar endereço de e-mail">
@@ -239,6 +245,7 @@
                         <li><a href="portfolio.html">Projetos</a></li>
                         <li><a href="certificados.html">Certificados</a></li>
                         <li><a href="biografia.html">Sobre mim</a></li>
+                        <li><a href="curriculo.html">Currículo</a></li>
                     </ul>
                 </nav>
                 <ul class="redes">

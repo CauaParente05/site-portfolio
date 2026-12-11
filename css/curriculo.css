@@ -1,0 +1,239 @@
+/* =========================================================
+   Página de Currículo (F2, RN03, RN04, RN05, RNF02, RNF07).
+   Visualização editorial coerente com os temas escuro/claro
+   e folha A4 de alto contraste dedicada em @media print.
+   ========================================================= */
+
+/* ---------- Topo e barra de ações (somente tela) ---------- */
+.cv-topo { padding-bottom: clamp(1.5rem, 3vw, 2.5rem); }
+
+.cv-acoes {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem;
+    margin-top: clamp(1.5rem, 3vw, 2.25rem);
+}
+.cv-acoes .botao,
+.cv-acoes .botao-copiar { min-height: 48px; touch-action: manipulation; }
+
+.cv-noscript-dica {
+    margin: 1rem 0 0; padding: 0.75rem 1rem; border-radius: var(--raio-sm);
+    border: 1px dashed var(--linha-forte); background: var(--superficie);
+    font-family: var(--fonte-mono); font-size: 0.78rem; line-height: 1.5; color: var(--texto-suave);
+}
+
+/* ---------- Folha editorial do currículo ---------- */
+.cv-secao-externa { padding-top: 0; }
+
+.cv-folha {
+    max-width: 920px; margin: 0 auto;
+    padding: clamp(1.75rem, 4.5vw, 3.5rem);
+    background: var(--superficie);
+    border: 1px solid var(--linha-forte);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+}
+
+/* ---------- Cabeçalho do CV ---------- */
+.cv-cabecalho {
+    padding-bottom: 1.75rem; margin-bottom: 1.75rem;
+    border-bottom: 1px solid var(--linha);
+}
+
+.cv-nome {
+    font-size: clamp(2rem, 4.5vw, 3.1rem); font-weight: 500;
+    line-height: 1.05; letter-spacing: -0.04em; margin: 0 0 0.45rem; color: var(--texto);
+}
+
+.cv-titulo { margin: 0 0 1rem; color: var(--texto-suave); font-size: 1.05rem; line-height: 1.45; }
+
+.cv-contatos {
+    list-style: none; margin: 1.25rem 0 0; padding: 0;
+    display: flex; flex-wrap: wrap; gap: 0.65rem 1.5rem;
+    font-family: var(--fonte-mono); font-size: 0.78rem; line-height: 1.45;
+}
+.cv-contatos li { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0.45rem; min-width: 0; }
+.cv-contato-rotulo { color: var(--texto-fraco); text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.7rem; }
+.cv-contatos span:not(.cv-contato-rotulo) { color: var(--texto-suave); }
+.cv-contatos a {
+    color: var(--texto); text-decoration: underline; text-decoration-color: var(--linha-forte);
+    text-underline-offset: 3px; overflow-wrap: anywhere;
+    transition: color 150ms ease, text-decoration-color 150ms ease;
+}
+
+/* ---------- Seções internas do CV ---------- */
+.cv-secao { padding-top: 1.5rem; margin-top: 1.5rem; border-top: 1px solid var(--linha); }
+.cv-secao:first-child { padding-top: 0; margin-top: 0; border-top: 0; }
+
+.cv-secao-titulo {
+    font-family: var(--fonte-mono); font-size: 0.75rem; font-weight: 500; line-height: 1.4;
+    text-transform: uppercase; letter-spacing: 0.1em; color: var(--acento-texto);
+    margin: 0 0 1rem;
+}
+
+.cv-resumo-texto,
+.cv-foco {
+    margin: 0; max-width: 72ch; color: var(--texto-suave);
+    font-size: 0.98rem; line-height: 1.65; text-wrap: pretty;
+}
+.cv-foco { margin-top: 0.65rem; }
+.cv-foco strong,
+.cv-papel strong { color: var(--texto); font-weight: 500; }
+
+/* ---------- Grade dupla: Formação + Idiomas ---------- */
+.cv-grade-dupla {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 2.5rem;
+    margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--linha);
+}
+.cv-grade-dupla:first-child,
+.cv-grade-dupla > .cv-secao { margin-top: 0; padding-top: 0; border-top: 0; }
+
+/* ---------- Listas: Formação, Idiomas, Projetos e Certificações ---------- */
+.cv-formacao,
+.cv-idiomas,
+.cv-projetos,
+.cv-certs { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+
+.cv-projetos { gap: 1.35rem; }
+.cv-idiomas { gap: 0.55rem; }
+.cv-idiomas li { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem 1rem; flex-wrap: wrap; }
+.cv-idioma-nome { color: var(--texto); font-weight: 500; font-size: 0.96rem; }
+
+.cv-item-topo { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem 1rem; flex-wrap: wrap; }
+.cv-item-topo h3 { font-size: 1.05rem; font-weight: 500; line-height: 1.3; letter-spacing: -0.02em; color: var(--texto); }
+.cv-meta { font-family: var(--fonte-mono); font-size: 0.74rem; color: var(--texto-fraco); font-variant-numeric: tabular-nums; }
+.cv-sub { margin: 0.25rem 0 0; font-family: var(--fonte-mono); font-size: 0.76rem; color: var(--texto-suave); }
+
+.cv-descricao,
+.cv-papel {
+    margin: 0.45rem 0 0; max-width: 72ch; color: var(--texto-suave);
+    font-size: 0.94rem; line-height: 1.58; text-wrap: pretty;
+}
+.cv-tags { margin: 0.5rem 0 0; font-family: var(--fonte-mono); font-size: 0.74rem; line-height: 1.5; color: var(--texto-suave); }
+
+.cv-projeto-link,
+.cv-cert-link { margin: 0.4rem 0 0; font-family: var(--fonte-mono); font-size: 0.76rem; }
+.cv-projeto-link a,
+.cv-cert-link a {
+    color: var(--acento-texto); text-decoration: underline; text-decoration-color: var(--linha-forte);
+    text-underline-offset: 3px; overflow-wrap: anywhere;
+    transition: color 150ms ease, text-decoration-color 150ms ease;
+}
+.cv-projeto-privado { color: var(--texto-fraco); }
+.cv-certs-resumo { margin: 1rem 0 0; font-family: var(--fonte-mono); font-size: 0.76rem; color: var(--texto-suave); }
+
+@media (hover: hover) and (pointer: fine) {
+    .cv-contatos a:hover { color: var(--acento-texto); text-decoration-color: currentColor; }
+    .cv-projeto-link a:hover,
+    .cv-cert-link a:hover { color: var(--texto); text-decoration-color: currentColor; }
+}
+
+/* ---------- Stack técnica ---------- */
+.cv-stack { display: grid; gap: 0.65rem; margin: 0; }
+.cv-stack-grupo { display: grid; grid-template-columns: minmax(11rem, 14rem) minmax(0, 1fr); gap: 0.25rem 1.25rem; align-items: baseline; }
+.cv-stack-grupo dt { font-family: var(--fonte-mono); font-size: 0.76rem; font-weight: 500; color: var(--texto); }
+.cv-stack-grupo dd { margin: 0; color: var(--texto-suave); font-size: 0.94rem; line-height: 1.55; }
+
+/* ---------- Nota interna de privacidade ---------- */
+.cv-nota {
+    margin: 1.75rem 0 0; padding-top: 1rem; border-top: 1px solid var(--linha);
+    font-family: var(--fonte-mono); font-size: 0.72rem; line-height: 1.5; color: var(--texto-fraco);
+}
+
+/* ---------- Mobile (≤ 760px — restrito a screen para não afetar largura A4 em @media print) ---------- */
+@media screen and (max-width: 760px) {
+    .cv-acoes .botao,
+    .cv-acoes .botao-copiar { min-height: 44px; }
+    .cv-folha { padding: 1.35rem 1.15rem; border-radius: var(--raio-sm); }
+    .cv-contatos { flex-direction: column; gap: 0.45rem; }
+    .cv-contatos a,
+    .cv-projeto-link a,
+    .cv-cert-link a { display: inline-block; padding-block: 4px; }
+    .cv-grade-dupla { grid-template-columns: 1fr; gap: 1.5rem; }
+    .cv-grade-dupla > .cv-secao + .cv-secao { padding-top: 1.5rem; border-top: 1px solid var(--linha); }
+    .cv-stack-grupo { grid-template-columns: 1fr; gap: 0.2rem; }
+}
+
+/* ---------- Movimento reduzido ---------- */
+html[data-movimento="reduzido"] .cv-contatos a,
+html[data-movimento="reduzido"] .cv-projeto-link a,
+html[data-movimento="reduzido"] .cv-cert-link a { transition: none; }
+
+@media (prefers-reduced-motion: reduce) {
+    html:not([data-movimento="completo"]) .cv-contatos a,
+    html:not([data-movimento="completo"]) .cv-projeto-link a,
+    html:not([data-movimento="completo"]) .cv-cert-link a { transition: none; }
+}
+
+/* ---------- Impressão A4 alto contraste (1–2 páginas) ---------- */
+@page { size: A4; margin: 12mm 14mm; }
+
+@media print {
+    :root,
+    html[data-tema="escuro"],
+    html[data-tema="claro"] {
+        --fundo: #fff;
+        --superficie: #fff;
+        --superficie-2: #fff;
+        --texto: #000;
+        --texto-suave: #222;
+        --texto-fraco: #444;
+        --linha: #ccc;
+        --linha-forte: #999;
+        --acento: #1a103c;
+        --acento-texto: #1a103c;
+        color-scheme: light;
+    }
+
+    .cabecalho, .rodape, .voltar-topo, .progresso, .toast, .aurora,
+    .pular-conteudo, .cv-topo, .cv-acoes, .migalhas, dialog,
+    body::after, body::before { display: none !important; }
+
+    .js [data-entrada],
+    .js .dividido .palavra > span { opacity: 1 !important; transform: none !important; animation: none !important; }
+
+    body {
+        background: #fff !important; color: #000 !important;
+        font-size: 9.5pt; line-height: 1.38;
+        -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+
+    .cv-secao-externa,
+    .cv-secao-externa .container {
+        padding: 0 !important; margin: 0 !important; max-width: none !important; width: 100% !important;
+    }
+
+    .cv-folha {
+        max-width: none; margin: 0; padding: 0; border: 0; border-radius: 0;
+        background: #fff !important; box-shadow: none !important;
+    }
+
+    .cv-cabecalho { padding-bottom: 8pt; margin-bottom: 9pt; border-bottom-color: #999; }
+    .cv-nome { font-size: 18pt; margin-bottom: 3pt; color: #000; }
+    .cv-titulo { font-size: 10pt; margin-bottom: 5pt; color: #222; }
+    .cv-contatos { flex-direction: row; margin-top: 6pt; gap: 3pt 12pt; font-size: 8pt; }
+    .cv-secao { margin-top: 9pt; padding-top: 8pt; }
+    .cv-secao:first-child,
+    .cv-grade-dupla > .cv-secao { margin-top: 0; padding-top: 0; border-top: 0; }
+    .cv-secao-titulo { font-size: 8pt; margin-bottom: 5pt; break-after: avoid; page-break-after: avoid; }
+    .cv-grade-dupla { display: grid; grid-template-columns: 1fr 1fr; gap: 10pt 16pt; margin-top: 9pt; padding-top: 8pt; }
+    .cv-projetos { gap: 7pt; }
+    .cv-formacao, .cv-certs { gap: 6pt; }
+    .cv-idiomas { gap: 3pt; }
+    .cv-stack { gap: 4pt; }
+    .cv-stack-grupo { grid-template-columns: 10.5rem 1fr; gap: 2pt 10pt; }
+    .cv-resumo-texto, .cv-foco, .cv-descricao, .cv-papel, .cv-stack-grupo dd { font-size: 9pt; line-height: 1.36; max-width: none; }
+    .cv-item-topo h3, .cv-idioma-nome { font-size: 9.5pt; }
+    .cv-meta, .cv-sub, .cv-tags, .cv-projeto-link, .cv-cert-link, .cv-certs-resumo, .cv-stack-grupo dt { font-size: 7.8pt; }
+    .cv-nota { margin-top: 9pt; padding-top: 6pt; font-size: 7.2pt; }
+
+    .cv-cabecalho, .cv-projeto, .cv-cert, .cv-stack-grupo,
+    .cv-formacao li, .cv-idiomas li { break-inside: avoid; page-break-inside: avoid; }
+
+    .selo-disponibilidade {
+        padding: 3pt 8pt; font-size: 7.8pt; border-color: #999; background: #fff; color: #000;
+    }
+    .selo-disponibilidade-ponto { background: #1a103c; box-shadow: none; }
+    .selo-disponibilidade-texto { color: #000; }
+    .selo-disponibilidade-local { color: #222; }
+
+    .cv-folha a { color: #000; text-decoration: none; padding-block: 0; }
+}

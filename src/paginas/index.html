@@ -13,6 +13,7 @@
 
                 <div class="hero-grade">
                     <div>
+                        {{SELO_DISPONIBILIDADE_HERO}}
                         <h1 id="titulo-hero" class="hero-nome">
                             <span class="sr-only">Cauã Henrique Cardozo Carneiro Parente</span>
                             <span aria-hidden="true"><span class="linha"><span>Cauã</span></span><span class="linha"><span style="--atraso:90ms"><em>Parente</em></span></span></span>
@@ -23,7 +24,8 @@
                                 Ver os <span data-total-projetos>{{METRICA_PROJETOS_TOTAL}}</span> projetos
                                 <svg class="icone icone-seta" aria-hidden="true"><use href="#i-seta"></use></svg>
                             </a>
-                            <a class="botao botao-secundario" href="#contato">Fale comigo</a>
+                            <a class="botao botao-secundario" href="curriculo.html">Currículo</a>
+                            <a class="link-seta" href="#contato">Fale comigo <svg class="icone" aria-hidden="true"><use href="#i-seta"></use></svg></a>
                         </div>
                     </div>
 
@@ -148,9 +150,10 @@
                 <p class="rotulo"><span>04</span>Contato</p>
                 <h2 class="contato-titulo" id="titulo-contato">Vamos <em>conversar?</em></h2>
                 <p class="contato-texto">Se quiser conversar sobre projetos, oportunidades ou tecnologia, é só me chamar por e-mail ou pelo LinkedIn.</p>
+                {{SELO_DISPONIBILIDADE_CONTATO}}
                 <div class="contato-email">
-                    <a href="mailto:cauahenriqueccpar@gmail.com">cauahenriqueccpar@gmail.com</a>
-                    <button type="button" class="botao-copiar" data-copiar="cauahenriqueccpar@gmail.com" aria-label="Copiar endereço de e-mail">
+                    <a href="mailto:{{PERFIL_EMAIL}}">{{PERFIL_EMAIL}}</a>
+                    <button type="button" class="botao-copiar" data-copiar="{{PERFIL_EMAIL}}" aria-label="Copiar endereço de e-mail">
                         <svg class="icone" aria-hidden="true"><use href="#i-copiar"></use></svg><span class="rotulo-copiar">Copiar</span>
                     </button>
                 </div>

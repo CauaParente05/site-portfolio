@@ -9,6 +9,12 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import { PERFIL } from '../dados/perfil.js';
+import {
+  montarDadosCurriculo,
+  renderizarCabecalhoCurriculoHtml,
+  renderizarCorpoCurriculoHtml,
+  renderizarSeloDisponibilidadeHtml,
+} from '../js/curriculo-logica.js';
 import { calcularTodasMetricas } from '../js/metricas.js';
 import { escapar } from '../js/utils.js';
 
@@ -22,6 +28,7 @@ const PLACEHOLDERS_ROTA_ATIVA = {
   portfolio: 'ATIVO_PORTFOLIO',
   certificados: 'ATIVO_CERTIFICADOS',
   biografia: 'ATIVO_BIOGRAFIA',
+  curriculo: 'ATIVO_CURRICULO',
 };
 
 export const ESTILOS_COMUNS = [
@@ -78,6 +85,17 @@ export const PAGINAS = [
     headExtra: '',
   },
   {
+    titulo: 'Cauã Parente · Currículo',
+    descricao:
+      'Currículo profissional e acadêmico de Cauã Parente (CESAR School), pronto para impressão e salvamento em PDF.',
+    rotaAtiva: 'curriculo',
+    arquivoTemplate: 'curriculo.html',
+    arquivoSaida: 'curriculo.html',
+    estilosExtra: ['css/curriculo.css'],
+    scripts: [{ src: 'js/pagina-curriculo.js', module: true }],
+    headExtra: '',
+  },
+  {
     titulo: 'Página não encontrada · Cauã Parente',
     descricao: 'Página não encontrada.',
     rotaAtiva: null,
@@ -127,13 +145,14 @@ function aplicarPlaceholders(template, valores) {
 }
 
 function montarPaginaIndividual(pagina, contexto) {
-  const { parciais, diretorioPaginas, perfil, numeros, estilos } = contexto;
+  const { parciais, diretorioPaginas, perfil, numeros, dadosCurriculo, estilos } = contexto;
   const conteudoPagina = lerTemplate(path.join(diretorioPaginas, pagina.arquivoTemplate));
+  const estilosPagina = [...estilos, ...(pagina.estilosExtra ?? [])];
 
   const valoresHead = {
     TITULO: escapar(pagina.titulo),
     DESCRICAO: escapar(pagina.descricao),
-    ESTILOS: renderizarEstilos(estilos),
+    ESTILOS: renderizarEstilos(estilosPagina),
     HEAD_EXTRA: pagina.headExtra ? `${normalizarLF(pagina.headExtra).trimEnd()}\n` : '',
   };
 
@@ -142,18 +161,23 @@ function montarPaginaIndividual(pagina, contexto) {
     valoresCabecalho[chavePlaceholder] = pagina.rotaAtiva === rota ? ' aria-current="page"' : '';
   }
 
-  const valoresMetricas = {
+  const valoresConteudo = {
     METRICA_PROJETOS_TOTAL: numeros.total,
     METRICA_PROJETOS_EQUIPE: numeros.equipe,
     METRICA_PROJETOS_COM_DEMO: numeros.comDemo,
     METRICA_CERTIFICADOS_TOTAL: numeros.certificados,
     METRICA_CERTIFICADOS_HORAS: numeros.horas,
     METRICA_CERTIFICADOS_EMISSORES: numeros.emissores,
+    SELO_DISPONIBILIDADE_HERO: renderizarSeloDisponibilidadeHtml(perfil.disponibilidade, { atrasoMs: 310 }),
+    SELO_DISPONIBILIDADE_CONTATO: renderizarSeloDisponibilidadeHtml(perfil.disponibilidade),
+    PERFIL_EMAIL: escapar(perfil?.contato?.email ?? ''),
+    CV_CABECALHO: renderizarCabecalhoCurriculoHtml(dadosCurriculo),
+    CV_CORPO: renderizarCorpoCurriculoHtml(dadosCurriculo),
   };
 
   const head = aplicarPlaceholders(parciais.head, valoresHead);
   const cabecalho = aplicarPlaceholders(parciais.cabecalho, valoresCabecalho);
-  const main = aplicarPlaceholders(conteudoPagina, valoresMetricas);
+  const main = aplicarPlaceholders(conteudoPagina, valoresConteudo);
   const rodape = aplicarPlaceholders(parciais.rodape, { ANO_RODAPE: perfil.anoRodape });
   const scripts = renderizarScripts(pagina.scripts);
 
@@ -219,11 +243,13 @@ export function montarHtmlPaginas(opcoes = {}) {
   };
 
   const resultado = new Map();
+  const dadosCurriculo = montarDadosCurriculo({ perfil, metricas });
   const contexto = {
     parciais,
     diretorioPaginas,
     perfil,
     numeros: metricas.numeros,
+    dadosCurriculo,
     estilos,
   };
 

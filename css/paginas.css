@@ -9,7 +9,7 @@
 .hero {
     position: relative; isolation: isolate; overflow: hidden;
     margin-top: calc(-1 * var(--header-h));
-    padding: calc(var(--header-h) + clamp(1rem, 2.5vw, 2rem)) 0 clamp(3.5rem, 7vw, 5.5rem);
+    padding: calc(var(--header-h) + clamp(0.75rem, 1.8vw, 1.5rem)) 0 clamp(3.5rem, 7vw, 5.5rem);
 }
 /* Constelação: só no topo, e esmaecendo para baixo, para não disputar com o conteúdo */
 #constelacao {
@@ -20,7 +20,7 @@
 
 .hero-meta {
     display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem;
-    padding-bottom: 1rem; margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
+    padding-bottom: 1rem; margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
     border-bottom: 1px solid var(--linha);
     font-family: var(--fonte-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em;
     color: var(--texto-suave);
@@ -41,18 +41,20 @@
 }
 
 .hero-nome {
-    font-size: clamp(3.75rem, 10.5vw, 10rem);
+    font-size: clamp(3.5rem, min(9.2vw, 14svh), 9rem);
     font-weight: 500; line-height: 0.92; letter-spacing: -0.055em;
-    margin: 0 0 clamp(1.75rem, 3.5vw, 2.5rem);
+    margin: 0 0 clamp(1.25rem, 2.5vw, 2rem);
 }
 .hero-nome .linha { display: block; overflow: hidden; padding: 0 0.12em 0.08em 0; margin-bottom: -0.08em; }
 .hero-nome .linha > span { display: inline-block; }
 .hero-nome em { font-size: 1.04em; letter-spacing: -0.03em; }
 
-.hero-texto { font-size: clamp(1.1rem, 1.5vw, 1.25rem); line-height: 1.55; color: var(--texto-suave); max-width: 46ch; margin: 0 0 2rem; }
+.hero-texto { font-size: clamp(1.1rem, 1.5vw, 1.25rem); line-height: 1.55; color: var(--texto-suave); max-width: 46ch; margin: 0 0 1.5rem; }
 .hero-texto strong { color: var(--texto); font-weight: 500; }
 
-.acoes { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.hero-grade .selo-disponibilidade { margin: 0 0 1rem; }
+
+.acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; }
 
 .hero-foto { margin: 0; position: relative; }
 
@@ -253,7 +255,8 @@
 }
 .contato .rotulo { padding-top: 1.25rem; border-top: 1px solid var(--linha); }
 .contato-titulo { font-size: clamp(3.25rem, 11vw, 9.5rem); line-height: 0.92; letter-spacing: -0.055em; margin: clamp(2rem, 5vw, 3.5rem) 0 1.5rem; }
-.contato-texto { color: var(--texto-suave); max-width: 46ch; margin: 0 0 clamp(2.5rem, 5vw, 4rem); font-size: 1.1rem; }
+.contato-texto { color: var(--texto-suave); max-width: 46ch; margin: 0 0 1.5rem; font-size: 1.1rem; }
+.contato .selo-disponibilidade { margin: 0 0 clamp(1.75rem, 3.5vw, 2.5rem); }
 
 .contato-email {
     display: flex; align-items: center; justify-content: space-between; gap: 1rem 1.5rem; flex-wrap: wrap;

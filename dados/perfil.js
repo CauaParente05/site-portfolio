@@ -1,10 +1,20 @@
 /**
  * Dados públicos centralizados do perfil de Cauã Parente (RN04, RN05).
  * Fonte única usada pelo rodapé, seção de contato, disponibilidade e currículo.
- * Não armazena dados pessoais sensíveis (CPF, RG, telefone residencial ou endereço completo).
+ * Não armazena dados pessoais privados ou documentos (CPF, RG, telefone residencial ou endereço completo).
  */
 
-export const PERFIL = {
+function congelarProfundo(valor) {
+  if (!valor || typeof valor !== 'object' || Object.isFrozen(valor)) {
+    return valor;
+  }
+  for (const filho of Object.values(valor)) {
+    congelarProfundo(filho);
+  }
+  return Object.freeze(valor);
+}
+
+export const PERFIL = congelarProfundo({
   nome: 'Cauã Parente',
   nomeCompleto: 'Cauã Henrique Cardozo Carneiro Parente',
   titulo: 'Estudante de Ciência da Computação · CESAR School',
@@ -20,6 +30,7 @@ export const PERFIL = {
     email: 'cauahenriqueccpar@gmail.com',
     linkedin: 'https://www.linkedin.com/in/cauaparente/',
     github: 'https://github.com/CauaParente05',
+    portfolio: 'https://site-portfolio-pied-iota.vercel.app',
   },
   resumo:
     'Estudante de Ciência da Computação na CESAR School, em Recife. Desenvolvo projetos de back-end, bancos de dados relacionais, sistemas operacionais em C, aplicações web para clientes reais e jogos.',
@@ -43,4 +54,8 @@ export const PERFIL = {
     { nome: 'Inglês', nivel: 'B2 · Cambridge (B2 First)' },
     { nome: 'Finlandês', nivel: 'Em aprendizado' },
   ],
-};
+  curriculo: {
+    notaPrivacidade:
+      'Sem dados pessoais privados ou documentos (CPF, RG, telefone ou endereço residencial). Verificações oficiais disponíveis no portfólio.',
+  },
+});
