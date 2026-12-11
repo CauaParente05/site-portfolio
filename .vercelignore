@@ -3,6 +3,7 @@
 .github/
 tests/
 docs/
+scripts/gerar-og-cover.mjs
 Certificados/
 Imagens/
 node_modules/

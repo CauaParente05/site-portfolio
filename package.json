@@ -13,7 +13,8 @@
     "lint": "eslint .",
     "test": "node --test \"tests/*.test.mjs\"",
     "test:e2e": "playwright test",
-    "check": "node scripts/verificar-csp.mjs && node scripts/build-html.mjs --verificar"
+    "check": "node scripts/verificar-csp.mjs && node scripts/build-html.mjs --verificar",
+    "og": "node scripts/gerar-og-cover.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.10.2",

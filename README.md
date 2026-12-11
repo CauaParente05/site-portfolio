@@ -46,3 +46,8 @@ Cursos, eventos e exames de idioma, com filtro por tipo e um botão "Verificar" 
 ### Movimento reduzido
 
 Quando o sistema operacional pede menos animação (no Windows, a opção "Efeitos de animação" desligada), o site entra no modo reduzido: a entrada do topo vira um simples aparecer, a constelação fica parada, e saem as faixas em movimento, o parallax, as inclinações, os ímãs e os brilhos contínuos. O botão de brilho no topo permite trocar de modo a qualquer momento, sem recarregar, e a escolha fica salva no navegador.
+
+### SEO, prévia social e build estático
+
+- `npm run build` monta os HTMLs a partir de `src/` e gera automaticamente `robots.txt` e `sitemap.xml` com as rotas públicas indexáveis, metadados Open Graph / Twitter e JSON-LD (`Person` + `WebSite`) na página inicial.
+- `npm run og` gera de forma reproduzível e offline o banner Open Graph `assets/og-cover.png` (`1200×630`).

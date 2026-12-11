@@ -29,6 +29,7 @@ const ROTAS_ESPERADAS = [
   'curriculo.html',
   '404.html',
 ];
+const ARTEFATOS_BUILD_ESPERADOS = [...ROTAS_ESPERADAS, 'robots.txt', 'sitemap.xml'];
 
 function criarDiretorioTemporario(t, prefixo = 'build-html-') {
   const diretorio = fs.mkdtempSync(path.join(os.tmpdir(), prefixo));
@@ -258,17 +259,17 @@ describe('Compatibilidade com hash SHA-256 da CSP (RN12)', () => {
 });
 
 describe('Escrita em disco e verificação de sincronia (construirHtml / verificarSincroniaHtml)', () => {
-  it('passa quando todos os HTMLs gravados estão sincronizados e tolera CRLF em disco', (t) => {
+  it('passa quando todos os HTMLs, robots.txt e sitemap.xml estão sincronizados e tolera CRLF em disco', (t) => {
     const dirTemp = criarDiretorioTemporario(t);
     copiarTemplatesParaTemporario(dirTemp);
 
     const resultadoBuild = construirHtml({ diretorioRaiz: dirTemp, diretorioSaida: dirTemp });
-    assert.deepEqual(resultadoBuild.arquivosGerados, ROTAS_ESPERADAS);
+    assert.deepEqual(resultadoBuild.arquivosGerados, ARTEFATOS_BUILD_ESPERADOS);
 
     const sincroniaLF = verificarSincroniaHtml({ diretorioRaiz: dirTemp, diretorioSaida: dirTemp });
     assert.equal(sincroniaLF.sincronizado, true);
     assert.deepEqual(sincroniaLF.erros, []);
-    assert.equal(sincroniaLF.arquivosVerificados, ROTAS_ESPERADAS.length);
+    assert.equal(sincroniaLF.arquivosVerificados, ARTEFATOS_BUILD_ESPERADOS.length);
 
     // Simula checkout Windows convertendo um arquivo em disco para CRLF
     const caminhoIndex = path.join(dirTemp, 'index.html');
@@ -280,7 +281,7 @@ describe('Escrita em disco e verificação de sincronia (construirHtml / verific
     assert.deepEqual(sincroniaCRLF.erros, []);
   });
 
-  it('falha com diagnóstico claro quando um HTML em disco diverge ou está ausente', (t) => {
+  it('falha com diagnóstico claro quando um HTML ou arquivo SEO em disco diverge ou está ausente', (t) => {
     const dirTemp = criarDiretorioTemporario(t);
     copiarTemplatesParaTemporario(dirTemp);
     construirHtml({ diretorioRaiz: dirTemp, diretorioSaida: dirTemp });
@@ -288,6 +289,7 @@ describe('Escrita em disco e verificação de sincronia (construirHtml / verific
     const caminhoPortfolio = path.join(dirTemp, 'portfolio.html');
     fs.appendFileSync(caminhoPortfolio, '<!-- alteracao manual -->\n', 'utf8');
     fs.unlinkSync(path.join(dirTemp, '404.html'));
+    fs.unlinkSync(path.join(dirTemp, 'sitemap.xml'));
 
     const resultado = verificarSincroniaHtml({ diretorioRaiz: dirTemp, diretorioSaida: dirTemp });
 
@@ -299,6 +301,10 @@ describe('Escrita em disco e verificação de sincronia (construirHtml / verific
     assert.ok(
       resultado.erros.some((erro) => erro.includes('404.html')),
       `Esperava erro citando 404.html ausente, recebeu: ${resultado.erros.join('; ')}`
+    );
+    assert.ok(
+      resultado.erros.some((erro) => erro.includes('sitemap.xml')),
+      `Esperava erro citando sitemap.xml ausente, recebeu: ${resultado.erros.join('; ')}`
     );
   });
 });

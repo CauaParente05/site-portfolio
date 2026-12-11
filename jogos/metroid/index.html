@@ -17,21 +17,25 @@
             image-rendering: pixelated;
         }
         .camada {
-            position: fixed; inset: 0; display: grid; place-items: center; text-align: center; padding: 24px;
+            position: fixed; inset: 0; display: grid; place-items: center; text-align: center; padding: 24px; overflow: auto;
             background: radial-gradient(circle at 50% 30%, rgba(74, 47, 140, 0.55), rgba(11, 7, 22, 0.96) 60%);
         }
         .camada[hidden] { display: none; }
-        .caixa { max-width: 520px; }
+        .caixa { max-width: 520px; margin: auto; }
         h1 { margin: 0 0 6px; font-size: clamp(1.6rem, 4vw, 2.4rem); }
         .sub { margin: 0 0 20px; color: #c9c3e0; }
-        .controles { display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; text-align: left; margin: 0 auto 24px; width: fit-content; font-size: 0.95rem; }
+        .titulo-controles { margin: 0 0 10px; font-family: ui-monospace, Consolas, monospace; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #a99fd0; }
+        .controles { display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; text-align: left; margin: 0 auto 20px; width: fit-content; font-size: 0.95rem; }
         kbd { font-family: ui-monospace, Consolas, monospace; font-size: 0.8rem; padding: 3px 8px; border-radius: 6px; background: #1c1530; border: 1px solid #3a2d63; border-bottom-width: 3px; color: #e8e3ff; white-space: nowrap; }
+        .peso { display: block; width: fit-content; margin: 0 auto 18px; padding: 8px 14px; border-radius: 999px; background: #1c1530; border: 1px solid #3a2d63; color: #e8e3ff; font-size: 0.85rem; line-height: 1.4; }
+        .peso strong { color: #ffffff; }
         button {
             font: inherit; font-weight: 700; cursor: pointer; border: 0; border-radius: 12px;
             padding: 14px 28px; background: var(--roxo-medio); color: #fff;
             box-shadow: 0 8px 24px rgba(74, 47, 140, 0.5); transition: background-color 0.2s, transform 0.2s;
         }
-        button:hover { background: var(--roxo-claro); color: #121212; transform: translateY(-2px); }
+        button:hover:not(:disabled) { background: var(--roxo-claro); color: #121212; transform: translateY(-2px); }
+        button:disabled { opacity: 0.7; cursor: wait; }
         button:focus-visible { outline: 3px solid var(--roxo-claro); outline-offset: 3px; }
         .aviso { margin-top: 16px; font-size: 0.82rem; color: #a99fd0; }
         .barra { width: min(360px, 80vw); height: 8px; border-radius: 8px; background: #1c1530; overflow: hidden; margin: 18px auto 10px; }
@@ -47,9 +51,11 @@
         <div class="caixa">
             <h1>Metroid Leveling</h1>
             <p class="sub">Demo em C com raylib. Ajude Helena a sobreviver ao portal.</p>
+            <h2 class="titulo-controles">Controles</h2>
             <div class="controles"><span><kbd>A</kbd> <kbd>D</kbd></span><span>andar</span><span><kbd>W</kbd></span><span>pular</span><span><kbd>Espaço</kbd></span><span>atacar</span><span><kbd>Enter</kbd></span><span>pular a introdução</span></div>
-            <button type="button" id="jogar">Clique para jogar</button>
-            <p class="aviso">Download de cerca de 15 MB. Funciona melhor no computador, com teclado e mouse.</p>
+            <p class="peso" id="aviso-peso" data-peso-mb="15"><strong>Download de ~15 MB</strong> · só começa quando você clicar em jogar</p>
+            <button type="button" id="jogar" aria-describedby="aviso-peso">Clique para jogar</button>
+            <p class="aviso">Funciona melhor no computador, com teclado e mouse.</p>
         </div>
     </div>
 

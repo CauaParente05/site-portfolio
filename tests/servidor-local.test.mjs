@@ -153,6 +153,15 @@ describe('criarServidorLocal — comportamento HTTP ponta a ponta', () => {
     const resFora = await requisitarBruto('/index.html', { Range: 'bytes=99999999-' });
     assert.equal(resFora.status, 416);
   });
+
+  it('entrega /assets/foto.jpg com Cache-Control (max-age=86400) preservando headers de segurança', async () => {
+    const res = await requisitarBruto('/assets/foto.jpg');
+    assert.equal(res.status, 200);
+    assert.match(res.headers['cache-control'] ?? '', /\bpublic\b.*\bmax-age=86400\b/);
+    assert.ok(res.headers['strict-transport-security']);
+    assert.equal(res.headers['x-content-type-options'], 'nosniff');
+    assert.equal(res.headers['cross-origin-resource-policy'], 'same-origin');
+  });
 });
 
 describe('interpretarRange — entregas parciais de mídia', () => {

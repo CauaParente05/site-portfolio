@@ -17,6 +17,15 @@ import {
 } from '../js/curriculo-logica.js';
 import { calcularTodasMetricas } from '../js/metricas.js';
 import { escapar } from '../js/utils.js';
+import { ESTILOS_COMUNS, PAGINAS } from './paginas-config.mjs';
+import {
+  DATA_ULTIMA_ATUALIZACAO,
+  montarArquivosSeo,
+  renderizarMetaSeoHtml,
+  validarMetadadosPagina,
+} from './seo.mjs';
+
+export { ESTILOS_COMUNS, PAGINAS };
 
 const DIRETORIO_RAIZ_PADRAO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const COMENTARIO_GERADO =
@@ -30,82 +39,6 @@ const PLACEHOLDERS_ROTA_ATIVA = {
   biografia: 'ATIVO_BIOGRAFIA',
   curriculo: 'ATIVO_CURRICULO',
 };
-
-export const ESTILOS_COMUNS = [
-  'css/tokens.css',
-  'css/base.css',
-  'css/layout.css',
-  'css/componentes.css',
-  'css/paginas.css',
-  'css/demos.css',
-  'css/estudo-caso.css',
-  'css/paleta.css',
-  'css/animacoes.css',
-  'css/responsivo.css',
-];
-
-export const PAGINAS = [
-  {
-    titulo: 'Cauã Parente · Início',
-    descricao:
-      'Portfólio de Cauã Henrique Cardozo Carneiro Parente, estudante de Ciência da Computação na CESAR School. Projetos de back-end, sistemas em C, web e jogos.',
-    rotaAtiva: 'inicio',
-    arquivoTemplate: 'index.html',
-    arquivoSaida: 'index.html',
-    scripts: [{ src: 'js/pagina-inicio.js', module: true }],
-    headExtra: '',
-  },
-  {
-    titulo: 'Cauã Parente · Projetos',
-    descricao:
-      'Todos os projetos de Cauã Parente: sistemas em C, back-end em Python e Java, web com Django e React, jogos em Unity, Raylib e Arduino.',
-    rotaAtiva: 'portfolio',
-    arquivoTemplate: 'portfolio.html',
-    arquivoSaida: 'portfolio.html',
-    scripts: [{ src: 'js/pagina-portfolio.js', module: true }],
-    headExtra: '',
-  },
-  {
-    titulo: 'Cauã Parente · Certificados',
-    descricao:
-      'Certificados de cursos, eventos e idiomas de Cauã Parente, com links de verificação oficial.',
-    rotaAtiva: 'certificados',
-    arquivoTemplate: 'certificados.html',
-    arquivoSaida: 'certificados.html',
-    scripts: [{ src: 'js/pagina-certificados.js', module: true }],
-    headExtra: '',
-  },
-  {
-    titulo: 'Cauã Parente · Sobre mim',
-    descricao:
-      'A história de Cauã Parente: dos fliperamas à Ciência da Computação na CESAR School.',
-    rotaAtiva: 'biografia',
-    arquivoTemplate: 'biografia.html',
-    arquivoSaida: 'biografia.html',
-    scripts: [{ src: 'js/pagina-basica.js', module: true }],
-    headExtra: '',
-  },
-  {
-    titulo: 'Cauã Parente · Currículo',
-    descricao:
-      'Currículo profissional e acadêmico de Cauã Parente (CESAR School), pronto para impressão e salvamento em PDF.',
-    rotaAtiva: 'curriculo',
-    arquivoTemplate: 'curriculo.html',
-    arquivoSaida: 'curriculo.html',
-    estilosExtra: ['css/curriculo.css'],
-    scripts: [{ src: 'js/pagina-curriculo.js', module: true }],
-    headExtra: '',
-  },
-  {
-    titulo: 'Página não encontrada · Cauã Parente',
-    descricao: 'Página não encontrada.',
-    rotaAtiva: null,
-    arquivoTemplate: '404.html',
-    arquivoSaida: '404.html',
-    scripts: [{ src: 'js/pagina-basica.js', module: true }],
-    headExtra: '',
-  },
-];
 
 /**
  * Normaliza quebras de linha CRLF (`\r\n`) e CR (`\r`) para LF (`\n`) (RN12).
@@ -146,13 +79,15 @@ function aplicarPlaceholders(template, valores) {
 }
 
 function montarPaginaIndividual(pagina, contexto) {
-  const { parciais, diretorioPaginas, perfil, numeros, dadosCurriculo, estilos } = contexto;
+  const { parciais, diretorioPaginas, perfil, numeros, dadosCurriculo, estilos, urlBase } = contexto;
+  validarMetadadosPagina(pagina);
   const conteudoPagina = lerTemplate(path.join(diretorioPaginas, pagina.arquivoTemplate));
   const estilosPagina = [...estilos, ...(pagina.estilosExtra ?? [])];
 
   const valoresHead = {
     TITULO: escapar(pagina.titulo),
     DESCRICAO: escapar(pagina.descricao),
+    SEO_META: renderizarMetaSeoHtml(pagina, { urlBase, perfil }),
     ESTILOS: renderizarEstilos(estilosPagina),
     HEAD_EXTRA: pagina.headExtra ? `${normalizarLF(pagina.headExtra).trimEnd()}\n` : '',
   };
@@ -215,13 +150,36 @@ function montarPaginaIndividual(pagina, contexto) {
   return html;
 }
 
+function validarUnicidadeMetadados(paginas) {
+  const titulos = new Set();
+  const descricoes = new Set();
+
+  for (const pagina of paginas) {
+    validarMetadadosPagina(pagina);
+    if (pagina.indexavel === false) {
+      continue;
+    }
+
+    const titulo = pagina.titulo.trim();
+    const descricao = pagina.descricao.trim();
+    if (titulos.has(titulo)) {
+      throw new Error(`SEO inválido: título duplicado "${titulo}" em "${pagina.arquivoSaida}".`);
+    }
+    if (descricoes.has(descricao)) {
+      throw new Error(`SEO inválido: descrição duplicada em "${pagina.arquivoSaida}".`);
+    }
+    titulos.add(titulo);
+    descricoes.add(descricao);
+  }
+}
+
 /**
  * Monta em memória o HTML final em LF de todas as rotas configuradas a partir dos
- * templates em `src/parciais/` e `src/paginas/`, injetando `PERFIL` e métricas (RN08, RN09, RN12).
+ * templates em `src/parciais/` e `src/paginas/`, injetando `PERFIL`, métricas e SEO (RN08, RN09, RN12, RNF05).
  *
- * @param {{ diretorioRaiz?: string, perfil?: typeof PERFIL, metricas?: ReturnType<typeof calcularTodasMetricas>, paginas?: typeof PAGINAS, estilos?: string[] }} [opcoes={}] Opções de montagem.
+ * @param {{ diretorioRaiz?: string, perfil?: typeof PERFIL, metricas?: ReturnType<typeof calcularTodasMetricas>, paginas?: typeof PAGINAS, estilos?: string[], urlBase?: string }} [opcoes={}] Opções de montagem.
  * @returns {Map<string, string>} Mapa `arquivoSaida -> html` normalizado em LF.
- * @throws {Error} Quando algum template está ausente ou mantém placeholders `{{...}}` sem substituição.
+ * @throws {Error} Quando algum template está ausente, mantém placeholders `{{...}}` ou viola regras SEO.
  */
 export function montarHtmlPaginas(opcoes = {}) {
   const {
@@ -230,7 +188,10 @@ export function montarHtmlPaginas(opcoes = {}) {
     metricas = calcularTodasMetricas(),
     paginas = PAGINAS,
     estilos = ESTILOS_COMUNS,
+    urlBase = perfil?.contato?.portfolio,
   } = opcoes;
+
+  validarUnicidadeMetadados(paginas);
 
   const raiz = path.resolve(diretorioRaiz);
   const diretorioParciais = path.join(raiz, 'src', 'parciais');
@@ -252,6 +213,7 @@ export function montarHtmlPaginas(opcoes = {}) {
     numeros: metricas.numeros,
     dadosCurriculo,
     estilos,
+    urlBase,
   };
 
   for (const pagina of paginas) {
@@ -261,22 +223,43 @@ export function montarHtmlPaginas(opcoes = {}) {
   return resultado;
 }
 
+function montarArtefatosBuild(opcoes = {}) {
+  const {
+    diretorioRaiz = DIRETORIO_RAIZ_PADRAO,
+    perfil = PERFIL,
+    paginas = PAGINAS,
+    urlBase = perfil?.contato?.portfolio,
+    dataAtualizacao = DATA_ULTIMA_ATUALIZACAO,
+  } = opcoes;
+
+  const paginasGeradas = montarHtmlPaginas({ ...opcoes, diretorioRaiz, perfil, paginas, urlBase });
+  const arquivosSeo = montarArquivosSeo({ paginas, urlBase, dataAtualizacao });
+  const artefatos = new Map(paginasGeradas);
+
+  for (const [arquivoSeo, conteudo] of arquivosSeo.entries()) {
+    artefatos.set(arquivoSeo, normalizarLF(conteudo));
+  }
+
+  return artefatos;
+}
+
 /**
- * Gera e grava em disco (UTF-8 com LF) todas as páginas HTML configuradas na raiz de saída (RN12).
+ * Gera e grava em disco (UTF-8 com LF) todas as páginas HTML, `robots.txt` e `sitemap.xml`
+ * na raiz de saída (RN12, RNF05).
  *
- * @param {{ diretorioRaiz?: string, diretorioSaida?: string, perfil?: typeof PERFIL, metricas?: ReturnType<typeof calcularTodasMetricas>, paginas?: typeof PAGINAS, estilos?: string[] }} [opcoes={}] Opções de build.
+ * @param {{ diretorioRaiz?: string, diretorioSaida?: string, perfil?: typeof PERFIL, metricas?: ReturnType<typeof calcularTodasMetricas>, paginas?: typeof PAGINAS, estilos?: string[], urlBase?: string, dataAtualizacao?: string }} [opcoes={}] Opções de build.
  * @returns {{ arquivosGerados: string[] }} Lista ordenada dos arquivos gravados.
  */
 export function construirHtml(opcoes = {}) {
   const diretorioRaiz = path.resolve(opcoes.diretorioRaiz ?? DIRETORIO_RAIZ_PADRAO);
   const diretorioSaida = path.resolve(opcoes.diretorioSaida ?? diretorioRaiz);
-  const paginasGeradas = montarHtmlPaginas({ ...opcoes, diretorioRaiz });
+  const artefatos = montarArtefatosBuild({ ...opcoes, diretorioRaiz });
   const arquivosGerados = [];
 
-  for (const [arquivoSaida, html] of paginasGeradas.entries()) {
+  for (const [arquivoSaida, conteudo] of artefatos.entries()) {
     const destino = path.join(diretorioSaida, arquivoSaida);
     fs.mkdirSync(path.dirname(destino), { recursive: true });
-    fs.writeFileSync(destino, normalizarLF(html), 'utf8');
+    fs.writeFileSync(destino, normalizarLF(conteudo), 'utf8');
     arquivosGerados.push(arquivoSaida);
   }
 
@@ -284,27 +267,27 @@ export function construirHtml(opcoes = {}) {
 }
 
 /**
- * Compara os HTMLs gerados em memória com os arquivos em disco (normalizados em LF)
- * para detectar drift entre `src/` e a raiz sem falsos positivos por CRLF (RN08, RN09, RN12).
+ * Compara os arquivos gerados em memória (6 HTMLs, `robots.txt` e `sitemap.xml`) com os arquivos em
+ * disco (normalizados em LF) para detectar drift sem falsos positivos por CRLF (RN08, RN09, RN12, RNF05).
  *
- * @param {{ diretorioRaiz?: string, diretorioSaida?: string, perfil?: typeof PERFIL, metricas?: ReturnType<typeof calcularTodasMetricas>, paginas?: typeof PAGINAS, estilos?: string[] }} [opcoes={}] Opções de verificação.
+ * @param {{ diretorioRaiz?: string, diretorioSaida?: string, perfil?: typeof PERFIL, metricas?: ReturnType<typeof calcularTodasMetricas>, paginas?: typeof PAGINAS, estilos?: string[], urlBase?: string, dataAtualizacao?: string }} [opcoes={}] Opções de verificação.
  * @returns {{ sincronizado: boolean, erros: string[], arquivosVerificados: number }} Resultado da auditoria de sincronia.
  */
 export function verificarSincroniaHtml(opcoes = {}) {
   const diretorioRaiz = path.resolve(opcoes.diretorioRaiz ?? DIRETORIO_RAIZ_PADRAO);
   const diretorioSaida = path.resolve(opcoes.diretorioSaida ?? diretorioRaiz);
-  const paginasEsperadas = montarHtmlPaginas({ ...opcoes, diretorioRaiz });
+  const artefatosEsperados = montarArtefatosBuild({ ...opcoes, diretorioRaiz });
   const erros = [];
 
-  for (const [arquivoSaida, htmlEsperado] of paginasEsperadas.entries()) {
+  for (const [arquivoSaida, conteudoEsperado] of artefatosEsperados.entries()) {
     const caminhoDisco = path.join(diretorioSaida, arquivoSaida);
     if (!fs.existsSync(caminhoDisco)) {
       erros.push(`${arquivoSaida}: arquivo ausente em disco — rode "npm run build".`);
       continue;
     }
 
-    const htmlDisco = normalizarLF(fs.readFileSync(caminhoDisco, 'utf8'));
-    if (htmlDisco !== htmlEsperado) {
+    const conteudoDisco = normalizarLF(fs.readFileSync(caminhoDisco, 'utf8'));
+    if (conteudoDisco !== conteudoEsperado) {
       erros.push(`${arquivoSaida}: divergente de src/ — edite os templates em src/ e rode "npm run build".`);
     }
   }
@@ -312,7 +295,7 @@ export function verificarSincroniaHtml(opcoes = {}) {
   return {
     sincronizado: erros.length === 0,
     erros,
-    arquivosVerificados: paginasEsperadas.size,
+    arquivosVerificados: artefatosEsperados.size,
   };
 }
 
@@ -326,7 +309,7 @@ if (ehExecucaoDireta) {
     const resultado = verificarSincroniaHtml();
     if (resultado.sincronizado) {
       console.log(
-        `Sincronia HTML validada: ${resultado.arquivosVerificados} página(s) alinhada(s) com src/.`
+        `Sincronia HTML e SEO validada: ${resultado.arquivosVerificados} arquivo(s) alinhado(s) com src/.`
       );
     } else {
       console.error(`HTML dessincronizado com src/ (${resultado.erros.length} divergência(s)):`);
@@ -337,6 +320,6 @@ if (ehExecucaoDireta) {
     }
   } else {
     const { arquivosGerados } = construirHtml();
-    console.log(`Build HTML concluído: ${arquivosGerados.length} página(s) gerada(s) (${arquivosGerados.join(', ')}).`);
+    console.log(`Build HTML e SEO concluído: ${arquivosGerados.length} arquivo(s) gerado(s) (${arquivosGerados.join(', ')}).`);
   }
 }

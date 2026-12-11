@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://site-portfolio-pied-iota.vercel.app/sitemap.xml

@@ -49,6 +49,28 @@ function criarVercelValido(hashes = []) {
             key: 'Content-Security-Policy',
             value: "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; object-src 'none'",
           },
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=86400, must-revalidate',
+          },
+        ],
+      },
+      {
+        source: '/assets/(.*)',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=86400, stale-while-revalidate=604800',
+          },
+        ],
+      },
+      {
+        source: '/midia/(.*)',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=86400, stale-while-revalidate=604800',
+          },
         ],
       },
     ],
@@ -279,6 +301,108 @@ describe('Integridade das diretivas CSP e headers de segurança (RNF03)', () => 
 
     assert.equal(resJogos.valido, false);
     assert.ok(resJogos.erros.some((msg) => msg.includes('/jogos/') && msg.includes('script-src-elem') && msg.includes('unsafe-inline')));
+  });
+});
+
+describe('Cache-Control de mídia, assets e jogos (RNF01/RNF03)', () => {
+  it('aceita fixture válida com Cache-Control em /jogos/(.*), /assets/(.*) e /midia/(.*)', () => {
+    const resultado = validarConfiguracaoVercel(criarVercelValido());
+
+    assert.equal(resultado.valido, true, `Erros inesperados: ${resultado.erros.join('; ')}`);
+    assert.deepEqual(resultado.erros, []);
+  });
+
+  it('falha quando falta regra ou header Cache-Control em /assets/(.*), /midia/(.*) ou /jogos/(.*)', () => {
+    const semRegraMidia = criarVercelValido();
+    semRegraMidia.headers = semRegraMidia.headers.filter((regra) => regra.source !== '/midia/(.*)');
+    const resSemMidia = validarConfiguracaoVercel(semRegraMidia);
+    assert.equal(resSemMidia.valido, false);
+    assert.ok(resSemMidia.erros.some((msg) => msg.includes('/midia/(.*)') && msg.includes('RNF01')));
+
+    const semHeaderAssets = criarVercelValido();
+    semHeaderAssets.headers[3].headers = [];
+    const resSemAssets = validarConfiguracaoVercel(semHeaderAssets);
+    assert.equal(resSemAssets.valido, false);
+    assert.ok(resSemAssets.erros.some((msg) => msg.includes('/assets/(.*)') && msg.includes('Cache-Control')));
+
+    const semHeaderJogos = criarVercelValido();
+    semHeaderJogos.headers[2].headers = [semHeaderJogos.headers[2].headers[0]];
+    const resSemJogos = validarConfiguracaoVercel(semHeaderJogos);
+    assert.equal(resSemJogos.valido, false);
+    assert.ok(resSemJogos.erros.some((msg) => msg.includes('/jogos/(.*)') && msg.includes('Cache-Control')));
+  });
+
+  it('falha quando Cache-Control tem max-age < 86400, omite public ou inclui no-store', () => {
+    const maxAgeBaixo = criarVercelValido();
+    maxAgeBaixo.headers[3].headers[0].value = 'public, max-age=3600';
+    const resMaxAge = validarConfiguracaoVercel(maxAgeBaixo);
+    assert.equal(resMaxAge.valido, false);
+    assert.ok(resMaxAge.erros.some((msg) => msg.includes('max-age') && msg.includes('RNF01')));
+
+    const semPublic = criarVercelValido();
+    semPublic.headers[4].headers[0].value = 'max-age=86400, stale-while-revalidate=604800';
+    const resSemPublic = validarConfiguracaoVercel(semPublic);
+    assert.equal(resSemPublic.valido, false);
+    assert.ok(resSemPublic.erros.some((msg) => msg.includes('public') && msg.includes('RNF01')));
+
+    const comNoStore = criarVercelValido();
+    comNoStore.headers[2].headers[1].value = 'public, max-age=86400, no-store';
+    const resNoStore = validarConfiguracaoVercel(comNoStore);
+    assert.equal(resNoStore.valido, false);
+    assert.ok(resNoStore.erros.some((msg) => msg.includes('no-store') && msg.includes('RNF01')));
+  });
+
+  it('falha quando /(.*) ou /((?!jogos/).*) define Cache-Control', () => {
+    const cacheGlobal = criarVercelValido();
+    cacheGlobal.headers[0].headers.push({ key: 'Cache-Control', value: 'public, max-age=86400' });
+    const resGlobal = validarConfiguracaoVercel(cacheGlobal);
+    assert.equal(resGlobal.valido, false);
+    assert.ok(resGlobal.erros.some((msg) => msg.includes('/(.*)') && msg.includes('Cache-Control')));
+
+    const cacheHtml = criarVercelValido();
+    cacheHtml.headers[1].headers.push({ key: 'Cache-Control', value: 'public, max-age=86400' });
+    const resHtml = validarConfiguracaoVercel(cacheHtml);
+    assert.equal(resHtml.valido, false);
+    assert.ok(resHtml.erros.some((msg) => msg.includes('/((?!jogos/).*)') && msg.includes('Cache-Control')));
+  });
+
+  it('falha quando regra não global redefine qualquer header de segurança obrigatório', () => {
+    const headersSeguranca = [
+      'Strict-Transport-Security',
+      'X-Content-Type-Options',
+      'X-Frame-Options',
+      'Referrer-Policy',
+      'Cross-Origin-Opener-Policy',
+      'Cross-Origin-Resource-Policy',
+      'Permissions-Policy',
+    ];
+
+    for (const nomeHeader of headersSeguranca) {
+      const vercel = criarVercelValido();
+      vercel.headers[3].headers.push({ key: nomeHeader, value: 'valor-sobrescrito' });
+
+      const resultado = validarConfiguracaoVercel(vercel);
+
+      assert.equal(resultado.valido, false, `Deveria rejeitar redefinição de ${nomeHeader}`);
+      assert.ok(
+        resultado.erros.some((msg) => msg.includes(nomeHeader) && msg.includes('RNF03')),
+        `Esperava erro citando ${nomeHeader} e RNF03, recebeu: ${resultado.erros.join('; ')}`,
+      );
+    }
+  });
+
+  it('falha quando regra fora de /((?!jogos/).*) e /jogos/(.*) declara Content-Security-Policy', () => {
+    const cspEmAssets = criarVercelValido();
+    cspEmAssets.headers[3].headers.push({ key: 'Content-Security-Policy', value: "default-src 'self'" });
+    const resAssets = validarConfiguracaoVercel(cspEmAssets);
+    assert.equal(resAssets.valido, false);
+    assert.ok(resAssets.erros.some((msg) => msg.includes('/assets/(.*)') && msg.includes('Content-Security-Policy')));
+
+    const cspGlobal = criarVercelValido();
+    cspGlobal.headers[0].headers.push({ key: 'Content-Security-Policy', value: "default-src 'self'" });
+    const resGlobal = validarConfiguracaoVercel(cspGlobal);
+    assert.equal(resGlobal.valido, false);
+    assert.ok(resGlobal.erros.some((msg) => msg.includes('/(.*)') && msg.includes('Content-Security-Policy')));
   });
 });
 
