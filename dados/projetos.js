@@ -10,6 +10,8 @@
  * - `privado`: quando `true`, omite `repo` e exibe selo de código privado (RN03)
  */
 
+import { ESTUDOS_CASO } from './estudos-caso.js';
+
 export const CATEGORIAS = {
   web: 'Web e full-stack',
   sistemas: 'Sistemas em C',
@@ -19,6 +21,7 @@ export const CATEGORIAS = {
 
 export const PROJETOS = [
   {
+    slug: 'health-sec',
     titulo: 'HEALTH-SEC · Sala de Vacina',
     demos: [
       { tipo: 'video', rotulo: 'Assistir', src: 'midia/health-sec.mp4', capa: 'midia/health-sec.webp', legenda: 'Execução local com o banco MySQL e os dados de teste do próprio projeto: dashboard estatístico, estoque por lote e as funções da Etapa 05 rodando no banco.' },
@@ -32,6 +35,7 @@ export const PROJETOS = [
     repo: 'https://github.com/CauaParente05/HEALTH-SEC',
     data: '2026-11',
     destaque: true,
+    estudoDeCaso: ESTUDOS_CASO['health-sec'],
   },
   {
     titulo: 'SENSE · SEBRAE-PE',
@@ -47,6 +51,7 @@ export const PROJETOS = [
     repo: 'https://github.com/begnp/SebraeSense',
     data: '2026-06',
     destaque: true,
+    estudoDeCaso: ESTUDOS_CASO['sense-sebrae-pe'],
   },
   {
     titulo: 'JC REC.O · Jornal do Commercio',
@@ -92,6 +97,7 @@ export const PROJETOS = [
     repo: 'https://github.com/queirozarthur/Revitaliza-Recife',
     data: '2026-05',
     destaque: true,
+    estudoDeCaso: ESTUDOS_CASO['revitaliza-recife'],
   },
   {
     titulo: 'CESAR 30 anos',
@@ -104,6 +110,7 @@ export const PROJETOS = [
     tags: ['Unity', 'C#', 'Game dev'],
     data: '2025-12',
     destaque: true,
+    estudoDeCaso: ESTUDOS_CASO['cesar-30-anos'],
   },
   {
     titulo: 'Metroid Leveling',

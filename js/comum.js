@@ -342,6 +342,7 @@ export function iniciarComum() {
 
     const campo = evento.target.closest('input, textarea, select, [contenteditable="true"]');
     if (campo || evento.ctrlKey || evento.metaKey || evento.altKey) return;
+    if (document.querySelector('dialog[open]')) return;
 
     const busca = document.getElementById('busca');
     if (evento.key === '/' && busca) {

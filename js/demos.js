@@ -5,8 +5,9 @@
  */
 
 import { PROJETOS } from '../dados/projetos.js';
+import { buscarProjetoPorSlug } from './estudo-caso-logica.js';
 import { ICONE_DEMO } from './projetos.js';
-import { escapar, icone, linkSeguro, slug } from './utils.js';
+import { escapar, icone, linkSeguro } from './utils.js';
 
 const ROTULO_TIPO = {
   jogo: 'Jogo no navegador',
@@ -32,6 +33,7 @@ let novaAba = null;
 let projetoAtual = null;
 let terminalAtivo = null;
 let promessaTerminais = null;
+let callbackAoFechar = null;
 let iniciado = false;
 
 function ehDispositivoToque() {
@@ -310,6 +312,9 @@ function criarDialogo() {
   dialogo.addEventListener('close', () => {
     limparPalco();
     document.body.classList.remove('demo-aberta');
+    const aoFechar = callbackAoFechar;
+    callbackAoFechar = null;
+    aoFechar?.();
   });
 
   abas.addEventListener('click', (evento) => {
@@ -341,8 +346,24 @@ function abrir(projeto) {
       : '';
   abas.hidden = projeto.demos.length < 2;
   document.body.classList.add('demo-aberta');
-  dialogo.showModal();
+  if (!dialogo.open) dialogo.showModal();
   mostrar(0);
+}
+
+/**
+ * Abre o diálogo de demonstração para o projeto identificado pelo slug,
+ * permitindo registrar um retorno opcional ao fechar (handoff com Estudo de Caso).
+ *
+ * @param {string} slugProjeto Slug ou título normalizável do projeto.
+ * @param {{ aoFechar?: () => void }} [opcoes={}] Opções de abertura e retorno ao fechar.
+ * @returns {boolean} `true` quando o projeto possui demonstrações e foi aberto; `false` caso contrário.
+ */
+export function abrirDemoPorSlug(slugProjeto, opcoes = {}) {
+  const projeto = buscarProjetoPorSlug(PROJETOS, slugProjeto);
+  if (!projeto?.demos?.length) return false;
+  callbackAoFechar = typeof opcoes?.aoFechar === 'function' ? opcoes.aoFechar : null;
+  abrir(projeto);
+  return true;
 }
 
 /**
@@ -358,7 +379,10 @@ export function iniciarDemos() {
   document.addEventListener('click', (evento) => {
     const gatilho = evento.target.closest('[data-demo]');
     if (!gatilho) return;
-    const projeto = PROJETOS.find((item) => slug(item.titulo) === gatilho.dataset.demo);
-    if (projeto?.demos) abrir(projeto);
+    const projeto = buscarProjetoPorSlug(PROJETOS, gatilho.dataset.demo);
+    if (projeto?.demos?.length) {
+      callbackAoFechar = null;
+      abrir(projeto);
+    }
   });
 }

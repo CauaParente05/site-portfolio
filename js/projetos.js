@@ -4,6 +4,11 @@
  */
 
 import { CATEGORIAS, PROJETOS } from '../dados/projetos.js';
+import {
+  mesclarFiltrosPreservandoProjeto,
+  obterSlugProjeto,
+  validarEstudoDeCaso,
+} from './estudo-caso-logica.js';
 import { calcularMetricasProjetos } from './metricas.js';
 import { escapar, formatarData, icone, linkSeguro, normalizar, slug } from './utils.js';
 
@@ -58,7 +63,14 @@ function criarCapaTipografica(projeto) {
         <span>${escapar(rodape)}</span></div>`;
 }
 
-function criarPapel(projeto) {
+/**
+ * Gera o selo HTML do papel de participação do autor em um projeto
+ * (`Autor`, `Colaborador` ou `Open source`).
+ *
+ * @param {{ opensource?: boolean, papel?: string }} projeto Objeto do projeto.
+ * @returns {string} Marcação HTML segura do selo de papel.
+ */
+export function criarPapel(projeto) {
   if (projeto.opensource) {
     return `<span class="projeto-papel opensource">${icone('i-merge')}Open source</span>`;
   }
@@ -70,24 +82,31 @@ function criarPapel(projeto) {
 
 function criarLinks(projeto) {
   const externo = `${icone('i-externo', 'icone externo')}<span class="sr-only"> (abre em nova aba)</span>`;
-  const links = [
-    projeto.privado
-      ? `<span class="botao-projeto privado" title="Repositório privado da organização">${icone('i-cadeado')}Código privado</span>`
-      : `<a class="botao-projeto secundario" href="${linkSeguro(projeto.repo)}" target="_blank" rel="noopener noreferrer">${icone('i-github', 'icone icone-cheio')}${escapar(projeto.repoTexto || 'Código')}${externo}</a>`,
-  ];
-
   const demo = projeto.demos?.[0];
-  if (projeto.demo) {
-    // Com demonstração embutida, o link externo assume estilo secundário.
-    links.unshift(
-      `<a class="botao-projeto${demo ? ' secundario' : ''}" href="${linkSeguro(projeto.demo)}" target="_blank" rel="noopener noreferrer">${icone('i-play')}${escapar(projeto.demoTexto || 'Ver online')}${externo}</a>`,
-    );
-  }
+  const links = [];
+
   if (demo) {
-    links.unshift(
+    links.push(
       `<button type="button" class="botao-projeto" data-demo="${slug(projeto.titulo)}">${icone(ICONE_DEMO[demo.tipo])}${escapar(demo.rotulo)}</button>`,
     );
   }
+  if (projeto.demo) {
+    // Com demonstração embutida, o link externo assume estilo secundário.
+    links.push(
+      `<a class="botao-projeto${demo ? ' secundario' : ''}" href="${linkSeguro(projeto.demo)}" target="_blank" rel="noopener noreferrer">${icone('i-play')}${escapar(projeto.demoTexto || 'Ver online')}${externo}</a>`,
+    );
+  }
+  if (validarEstudoDeCaso(projeto.estudoDeCaso).valido) {
+    links.push(
+      `<button type="button" class="botao-projeto${demo || projeto.demo ? ' secundario' : ''}" data-estudo="${obterSlugProjeto(projeto)}" aria-haspopup="dialog" aria-label="Ler estudo de caso: ${escapar(projeto.titulo)}">${icone('i-camadas')}Estudo de caso</button>`,
+    );
+  }
+  links.push(
+    projeto.privado
+      ? `<span class="botao-projeto privado" title="Repositório privado da organização">${icone('i-cadeado')}Código privado</span>`
+      : `<a class="botao-projeto secundario" href="${linkSeguro(projeto.repo)}" target="_blank" rel="noopener noreferrer">${icone('i-github', 'icone icone-cheio')}${escapar(projeto.repoTexto || 'Código')}${externo}</a>`,
+  );
+
   return links.join('');
 }
 
@@ -231,14 +250,8 @@ export function iniciarPortfolio() {
   };
 
   const atualizarURL = () => {
-    const qs = new URLSearchParams();
-    if (estado.q) qs.set('q', estado.q);
-    if (estado.categoria !== 'todas') qs.set('categoria', estado.categoria);
-    if (estado.papel !== 'todos') qs.set('papel', estado.papel);
-    if (estado.ordem !== 'recentes') qs.set('ordem', estado.ordem);
-    if (estado.demo) qs.set('demo', '1');
-    const textoQs = qs.toString();
-    window.history.replaceState(null, '', textoQs ? `?${textoQs}` : window.location.pathname);
+    const queryMesclada = mesclarFiltrosPreservandoProjeto(estado, window.location.search);
+    window.history.replaceState(null, '', `${window.location.pathname}${queryMesclada}`);
   };
 
   function renderizar() {

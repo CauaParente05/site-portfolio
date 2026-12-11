@@ -2,8 +2,13 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 
 import { PERFIL } from '../dados/perfil.js';
+import { ESTUDOS_CASO } from '../dados/estudos-caso.js';
 import { CATEGORIAS, PROJETOS } from '../dados/projetos.js';
 import { CERTIFICADOS, TIPOS_CERTIFICADO } from '../dados/certificados.js';
+import {
+  obterSlugProjeto,
+  validarEstudosDeCasoObrigatorios,
+} from '../js/estudo-caso-logica.js';
 import {
   calcularMetricasCertificados,
   calcularMetricasProjetos,
@@ -83,12 +88,30 @@ describe('dados/projetos.js — CATEGORIAS e PROJETOS (RN03, RN05, RN08, F4)', (
     }
   });
 
-  it('garante unicidade de slug(titulo) para todos os projetos (RN02)', () => {
-    const slugs = PROJETOS.map((projeto) => slug(projeto.titulo));
-    for (const identificador of slugs) {
+  it('garante unicidade de slug canônico e de título e fixa slugs dos 4 destaques (RN02)', () => {
+    const slugsTitulo = PROJETOS.map((projeto) => slug(projeto.titulo));
+    const slugsCanonicos = PROJETOS.map((projeto) => obterSlugProjeto(projeto));
+    for (const identificador of [...slugsTitulo, ...slugsCanonicos]) {
       assert.ok(identificador.length > 0);
     }
-    assert.equal(new Set(slugs).size, PROJETOS.length);
+    assert.equal(new Set(slugsTitulo).size, PROJETOS.length);
+    assert.equal(new Set(slugsCanonicos).size, PROJETOS.length);
+
+    const slugsDestaques = PROJETOS.filter((p) => p.destaque).map((p) => obterSlugProjeto(p));
+    assert.deepEqual(slugsDestaques, ['health-sec', 'sense-sebrae-pe', 'revitaliza-recife', 'cesar-30-anos']);
+  });
+
+  it('valida estudos de caso obrigatórios (RN01) e privacidade em ESTUDOS_CASO (RN05)', () => {
+    assert.deepEqual(Object.keys(ESTUDOS_CASO).sort(), [
+      'cesar-30-anos',
+      'health-sec',
+      'revitaliza-recife',
+      'sense-sebrae-pe',
+    ]);
+    const validacao = validarEstudosDeCasoObrigatorios(PROJETOS);
+    assert.equal(validacao.valido, true, validacao.erros.join('; '));
+    assert.equal(validacao.erros.length, 0);
+    validarSemDadosSensiveis(ESTUDOS_CASO, 'ESTUDOS_CASO');
   });
 
   it('marca emEquipe corretamente incluindo HEALTH-SEC e todos os colaboradores (RN08)', () => {
@@ -111,19 +134,11 @@ describe('dados/projetos.js — CATEGORIAS e PROJETOS (RN03, RN05, RN08, F4)', (
       if (projeto.privado) {
         assert.equal(projeto.repo, undefined, `projeto privado "${projeto.titulo}" não pode ter repo`);
       } else {
-        assert.notEqual(
-          linkSeguro(projeto.repo, { apenasHttps: true }),
-          '#',
-          `repo inválido em "${projeto.titulo}"`,
-        );
+        assert.notEqual(linkSeguro(projeto.repo, { apenasHttps: true }), '#', `repo inválido em "${projeto.titulo}"`);
       }
 
       if (projeto.demo) {
-        assert.notEqual(
-          linkSeguro(projeto.demo, { apenasHttps: true }),
-          '#',
-          `demo externa inválida em "${projeto.titulo}"`,
-        );
+        assert.notEqual(linkSeguro(projeto.demo, { apenasHttps: true }), '#', `demo externa inválida em "${projeto.titulo}"`);
         assert.doesNotMatch(projeto.demo, /[?&]authuser=/i, `demo com ?authuser= em "${projeto.titulo}"`);
       }
 
@@ -194,11 +209,7 @@ describe('dados/certificados.js — TIPOS_CERTIFICADO e CERTIFICADOS (RN05, RN09
       }
 
       if (certificado.verificar !== undefined) {
-        assert.notEqual(
-          linkSeguro(certificado.verificar, { apenasHttps: true }),
-          '#',
-          `URL de verificação inválida em "${certificado.titulo}"`,
-        );
+        assert.notEqual(linkSeguro(certificado.verificar, { apenasHttps: true }), '#', `URL de verificação inválida em "${certificado.titulo}"`);
       }
 
       if (certificado.cursos) {
@@ -249,15 +260,8 @@ describe('js/metricas.js — funções puras de métricas (RN08, RN09)', () => {
     const unicosReais = obterEmissoresUnicos();
     assert.equal(unicosReais.length, 9);
     assert.deepEqual(unicosReais, [
-      'Cambridge English',
-      'Alura',
-      'FORJA Game Studio',
-      'Porto Digital',
-      'Ampla',
-      'SEBRAE',
-      'CESAR School',
-      'Visagio',
-      'Tempest',
+      'Cambridge English', 'Alura', 'FORJA Game Studio', 'Porto Digital', 'Ampla',
+      'SEBRAE', 'CESAR School', 'Visagio', 'Tempest',
     ]);
 
     const customizados = [
@@ -272,84 +276,28 @@ describe('js/metricas.js — funções puras de métricas (RN08, RN09)', () => {
 
   it('calcularMetricasProjetos retorna os totais exatos do catálogo e trata bordas sem mutar entrada', () => {
     const reais = calcularMetricasProjetos();
-    assert.deepEqual(reais, {
-      total: 21,
-      equipe: 8,
-      linguagens: 7,
-      sistemas: 5,
-      comDemo: 17,
-    });
+    assert.deepEqual(reais, { total: 21, equipe: 8, linguagens: 7, sistemas: 5, comDemo: 17 });
 
     const entrada = Object.freeze([
-      Object.freeze({
-        categoria: 'sistemas',
-        papel: 'autor',
-        emEquipe: true,
-        tags: ['C', 'POSIX'],
-        demos: [{ tipo: 'terminal' }],
-      }),
-      Object.freeze({
-        categoria: 'web',
-        papel: 'autor',
-        emEquipe: false,
-        tags: ['Python', 'Docker'],
-      }),
+      Object.freeze({ categoria: 'sistemas', papel: 'autor', emEquipe: true, tags: ['C', 'POSIX'], demos: [{ tipo: 'terminal' }] }),
+      Object.freeze({ categoria: 'web', papel: 'autor', emEquipe: false, tags: ['Python', 'Docker'] }),
     ]);
-    assert.deepEqual(calcularMetricasProjetos(entrada), {
-      total: 2,
-      equipe: 1,
-      linguagens: 2,
-      sistemas: 1,
-      comDemo: 1,
-    });
-
-    assert.deepEqual(calcularMetricasProjetos([]), {
-      total: 0,
-      equipe: 0,
-      linguagens: 0,
-      sistemas: 0,
-      comDemo: 0,
-    });
+    assert.deepEqual(calcularMetricasProjetos(entrada), { total: 2, equipe: 1, linguagens: 2, sistemas: 1, comDemo: 1 });
+    assert.deepEqual(calcularMetricasProjetos([]), { total: 0, equipe: 0, linguagens: 0, sistemas: 0, comDemo: 0 });
   });
 
   it('calcularMetricasCertificados soma trilhas sem duplicar horas e trata bordas', () => {
     const reais = calcularMetricasCertificados();
-    assert.deepEqual(reais, {
-      registros: 15,
-      certificados: 18,
-      horas: 132.75,
-      horasInteiras: 132,
-      emissores: 9,
-    });
+    assert.deepEqual(reais, { registros: 15, certificados: 18, horas: 132.75, horasInteiras: 132, emissores: 9 });
 
     const customizados = [
-      {
-        emissor: 'Alura',
-        horas: 10,
-        cursos: [
-          { titulo: 'Curso 1', horas: 5 },
-          { titulo: 'Curso 2', horas: 5 },
-        ],
-      },
+      { emissor: 'Alura', horas: 10, cursos: [{ titulo: 'Curso 1', horas: 5 }, { titulo: 'Curso 2', horas: 5 }] },
       { emissor: 'CESAR School · Visagio', horas: 1.5 },
       { emissor: 'Cambridge', horas: -3 },
       { emissor: 'Extra', horas: Number.NaN },
     ];
-    assert.deepEqual(calcularMetricasCertificados(customizados), {
-      registros: 4,
-      certificados: 6,
-      horas: 11.5,
-      horasInteiras: 11,
-      emissores: 5,
-    });
-
-    assert.deepEqual(calcularMetricasCertificados([]), {
-      registros: 0,
-      certificados: 0,
-      horas: 0,
-      horasInteiras: 0,
-      emissores: 0,
-    });
+    assert.deepEqual(calcularMetricasCertificados(customizados), { registros: 4, certificados: 6, horas: 11.5, horasInteiras: 11, emissores: 5 });
+    assert.deepEqual(calcularMetricasCertificados([]), { registros: 0, certificados: 0, horas: 0, horasInteiras: 0, emissores: 0 });
   });
 
   it('calcularTodasMetricas retorna visão unificada para runtime e build', () => {

@@ -1,0 +1,319 @@
+/* =========================================================
+   Diálogo global de Estudo de Caso (F1, RNF02).
+   Direção editorial alinhada aos tokens: leitura confortável
+   (≤ 65ch), índices mono 01–05 em --acento-texto, rodapé fixo
+   com ações e tela cheia no mobile com alvos ≥ 44×44 px.
+   ========================================================= */
+
+body.estudo-aberto {
+    overflow: hidden;
+}
+
+.dialogo-estudo {
+    width: min(760px, calc(100vw - 32px));
+    max-width: calc(100vw - 32px);
+    max-height: min(88dvh, 860px);
+    overflow: hidden;
+}
+
+.dialogo-estudo[open] {
+    display: flex;
+    flex-direction: column;
+    animation: estudo-entra 240ms var(--ease-out);
+}
+
+.dialogo-estudo[open]::backdrop {
+    animation: aparece 180ms ease;
+}
+
+@keyframes estudo-entra {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* ---------- Cabeçalho do estudo ---------- */
+.estudo-cabeca {
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.35rem 1.25rem 1.25rem 1.5rem;
+    flex-shrink: 0;
+}
+
+.estudo-cabeca-texto {
+    min-width: 0;
+}
+
+.estudo-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.6rem;
+    font-family: var(--fonte-mono);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--texto-suave);
+}
+
+.estudo-sep {
+    opacity: 0.55;
+}
+
+.estudo-cabeca h2 {
+    margin-top: 0.45rem;
+    font-size: clamp(1.45rem, 2.6vw, 1.95rem);
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    color: var(--texto);
+}
+
+.estudo-contexto {
+    margin: 0.45rem 0 0;
+    font-family: var(--fonte-mono);
+    font-size: 0.8rem;
+    line-height: 1.45;
+    color: var(--texto-suave);
+}
+
+.estudo-fechar {
+    min-width: 44px;
+    min-height: 44px;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    touch-action: manipulation;
+}
+
+.estudo-fechar[data-dica]::before {
+    left: auto;
+    right: 0;
+    transform: translateY(-3px);
+}
+
+.estudo-fechar[data-dica]:focus-visible::before {
+    transform: translateY(0);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .estudo-fechar[data-dica]:hover::before {
+        transform: translateY(0);
+    }
+}
+
+/* ---------- Corpo rolável de leitura ---------- */
+.estudo-corpo {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+}
+
+.estudo-corpo:focus-visible {
+    outline: 2px solid var(--acento);
+    outline-offset: -3px;
+    border-radius: 4px;
+}
+
+.estudo-secao + .estudo-secao {
+    padding-top: 1.35rem;
+    border-top: 1px solid var(--linha);
+}
+
+.estudo-secao-titulo {
+    display: flex;
+    align-items: baseline;
+    gap: 0.7rem;
+    margin: 0 0 0.55rem;
+    font-size: 1.05rem;
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: var(--texto);
+}
+
+.estudo-indice {
+    font-family: var(--fonte-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--acento-texto);
+    flex-shrink: 0;
+}
+
+.estudo-texto {
+    margin: 0;
+    max-width: 65ch;
+    color: var(--texto-suave);
+    font-size: 0.98rem;
+    line-height: 1.68;
+    text-wrap: pretty;
+}
+
+.estudo-texto + .estudo-texto {
+    margin-top: 0.75rem;
+}
+
+.estudo-stack {
+    padding-top: 1.35rem;
+    border-top: 1px solid var(--linha);
+}
+
+.estudo-stack h3 {
+    margin: 0 0 0.75rem;
+    font-family: var(--fonte-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--texto-suave);
+}
+
+.estudo-stack .tags {
+    margin: 0;
+}
+
+.estudo-stack .tags li {
+    font-size: 0.76rem;
+    color: var(--texto);
+    background: var(--superficie-2);
+    border-color: var(--linha-forte);
+}
+
+/* ---------- Rodapé fixo com ações e cópia de link ---------- */
+.estudo-rodape {
+    flex-shrink: 0;
+    padding: 1rem 1.5rem;
+    border-top: 1px solid var(--linha);
+    background: var(--superficie);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.estudo-rodape-linha {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.estudo-acoes {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.dialogo-estudo .botao-projeto {
+    min-height: 44px;
+    padding: 0 16px;
+    touch-action: manipulation;
+}
+
+.dialogo-estudo .botao-projeto.privado {
+    color: var(--texto-suave);
+}
+
+.estudo-copiar.copiado {
+    border-color: var(--acento);
+    color: var(--acento-texto);
+}
+
+.estudo-fallback-link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--linha);
+}
+
+.estudo-fallback-link label {
+    font-family: var(--fonte-mono);
+    font-size: 0.75rem;
+    color: var(--texto-suave);
+}
+
+.estudo-fallback-link input {
+    width: 100%;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: var(--raio-sm);
+    border: 1px solid var(--linha-forte);
+    background: var(--superficie-2);
+    color: var(--texto);
+    font-family: var(--fonte-mono);
+    font-size: 0.85rem;
+}
+
+.estudo-fallback-link input:focus {
+    outline: none;
+    border-color: var(--acento);
+    box-shadow: 0 0 0 3px var(--acento-suave);
+}
+
+/* ---------- Mobile: tela cheia e alvos ≥ 44×44 px ---------- */
+@media (max-width: 760px) {
+    .dialogo-estudo {
+        width: 100vw;
+        max-width: 100vw;
+        height: 100dvh;
+        max-height: 100dvh;
+        margin: 0;
+        border-radius: 0;
+        border: 0;
+    }
+
+    .estudo-cabeca {
+        padding: calc(1rem + env(safe-area-inset-top, 0px)) 1rem 1rem 1.125rem;
+    }
+
+    .estudo-corpo {
+        padding: 1.25rem 1.125rem;
+    }
+
+    .estudo-rodape {
+        padding: 0.875rem 1.125rem calc(0.875rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    .estudo-rodape-linha {
+        align-items: stretch;
+    }
+
+    .estudo-acoes {
+        flex: 1 1 auto;
+    }
+
+    .estudo-fallback-link input {
+        font-size: 1rem;
+    }
+}
+
+/* ---------- Movimento reduzido ---------- */
+html[data-movimento="reduzido"] .dialogo-estudo[open],
+html[data-movimento="reduzido"] .dialogo-estudo[open]::backdrop {
+    animation: none;
+    transition: none;
+}
+
+html[data-movimento="reduzido"] .dialogo-estudo .botao-projeto,
+html[data-movimento="reduzido"] .dialogo-estudo .botao-icone {
+    transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html:not([data-movimento="completo"]) .dialogo-estudo[open],
+    html:not([data-movimento="completo"]) .dialogo-estudo[open]::backdrop {
+        animation: none;
+        transition: none;
+    }
+}
