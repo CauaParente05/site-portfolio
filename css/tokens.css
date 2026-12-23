@@ -16,8 +16,12 @@
     --branco: #ffffff;
 
     --fonte-texto: 'Geist', 'Segoe UI', system-ui, -apple-system, sans-serif;
-    --fonte-serifa: 'Instrument Serif', 'Times New Roman', Georgia, serif;
     --fonte-mono: 'Geist Mono', ui-monospace, Consolas, monospace;
+    --tamanho-nome: clamp(3.125rem, 2.125rem + 4vw, 5.25rem);
+    --tamanho-pagina: clamp(2.375rem, 2rem + 1.6vw, 3.25rem);
+    --tamanho-secao: clamp(1.75rem, 1.625rem + 0.5vw, 2rem);
+    --tamanho-projeto: clamp(1.4375rem, 1.25rem + 0.75vw, 1.8125rem);
+    --tamanho-intro: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
 
     /* Curvas fortes: ease-out para entrar/responder, ease-in-out para mover na tela */
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -48,7 +52,6 @@
     --aurora-1: rgba(124, 82, 230, 0.17);
     --aurora-2: rgba(74, 47, 140, 0.24);
     --aurora-cursor: rgba(157, 120, 255, 0.1);
-    --brilho-texto: #e6ddff;
     --sombra: 0 24px 60px -24px rgba(0, 0, 0, 0.7);
     --grao: 0.055;
     color-scheme: dark;
@@ -73,7 +76,6 @@ html[data-tema="claro"] {
     --aurora-1: rgba(124, 82, 230, 0.1);
     --aurora-2: rgba(124, 82, 230, 0.08);
     --aurora-cursor: rgba(124, 82, 230, 0.07);
-    --brilho-texto: #a58cf0;
     --sombra: 0 24px 50px -24px rgba(26, 16, 60, 0.25);
     --grao: 0.035;
     color-scheme: light;

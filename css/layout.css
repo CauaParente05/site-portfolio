@@ -25,24 +25,23 @@
 }
 
 .cabecalho .container {
-    height: var(--header-h);
+    min-height: var(--header-h);
     display: flex; align-items: center; justify-content: space-between; gap: 1rem;
 }
 
 .marca {
-    display: inline-flex; align-items: center; gap: 10px;
+    display: inline-flex; align-items: center; gap: 10px; min-height: 44px;
     text-decoration: none; font-weight: 500; font-size: 0.95rem; letter-spacing: -0.01em;
-    color: var(--texto);
+    color: var(--texto); line-height: 1.2;
 }
 .marca-logo {
-    display: grid; place-items: center;
-    width: 30px; height: 30px; border-radius: 8px;
+    display: grid; place-items: center; flex-shrink: 0;
+    width: 1.875rem; height: 1.875rem; border-radius: 8px;
     border: 1px solid var(--linha-forte);
-    font-family: var(--fonte-serifa); font-style: italic; font-size: 1.3rem; line-height: 1;
-    color: var(--acento-texto); padding-bottom: 3px;
+    font-size: 1.25rem; line-height: 1; color: var(--acento-texto);
     transition: transform 500ms var(--ease-out), border-color 200ms ease;
 }
-.marca-logo::before { content: 'c'; }
+.marca-logo::before { content: 'C'; }
 @media (hover: hover) and (pointer: fine) {
     .marca:hover .marca-logo { transform: rotate(-10deg) scale(1.06); border-color: var(--acento); }
 }
@@ -50,6 +49,11 @@
 .navegacao { display: flex; align-items: center; gap: 0.75rem; }
 
 .menu { list-style: none; margin: 0; padding: 0; display: flex; gap: 0.125rem; }
+
+/* Com texto ampliado, os links podem quebrar antes de invadir a marca. */
+@media (width > 820px) {
+    .menu { flex-wrap: wrap; }
+}
 
 .menu a {
     display: block; position: relative;
@@ -111,6 +115,10 @@ html[data-tema="claro"] .icone-lua { opacity: 1; transform: none; filter: none; 
 }
 [data-dica]:focus-visible::before { opacity: 1; transform: translate(-50%, 0); }
 
+/* Com texto ampliado, as dicas na extremidade direita não podem sair da janela. */
+.cabecalho [data-dica]::before { width: max-content; max-width: min(65vw, 160px); white-space: normal; }
+.cabecalho :is(#falar, #botao-movimento)::before { left: auto; right: 0; translate: 50%; }
+
 @media (hover: hover) and (pointer: fine) {
     .botao-icone:hover { background: var(--superficie-2); color: var(--texto); }
     [data-dica]:hover::before { opacity: 1; transform: translate(-50%, 0); transition-delay: 350ms; }
@@ -126,14 +134,14 @@ main { flex: 1; }
     padding-top: 1.25rem; border-top: 1px solid var(--linha);
     margin-bottom: clamp(3rem, 6vw, 5rem);
 }
-.titulo-secao { font-size: clamp(2.25rem, 5.5vw, 4.5rem); max-width: 15ch; }
+.titulo-secao { font-size: var(--tamanho-secao); max-width: 15ch; }
 .texto-secao { color: var(--texto-suave); max-width: 54ch; margin: 1.25rem 0 0; font-size: 1.05rem; }
 .cabeca-secao .link-seta { margin-top: 1.75rem; }
 
 /* ---------- Topo das páginas internas ---------- */
 .pagina-topo { padding: clamp(3rem, 8vw, 6.5rem) 0 clamp(2.5rem, 5vw, 4rem); }
-.pagina-topo h1 { font-size: clamp(3rem, 9vw, 8rem); line-height: 0.95; letter-spacing: -0.055em; margin: clamp(1.5rem, 4vw, 3rem) 0 clamp(1.5rem, 3vw, 2rem); max-width: 14ch; }
-.pagina-topo .intro { color: var(--texto-suave); max-width: 58ch; margin: 0; font-size: clamp(1.05rem, 1.4vw, 1.2rem); }
+.pagina-topo h1 { font-size: var(--tamanho-pagina); margin: clamp(1.5rem, 4vw, 3rem) 0 clamp(1.5rem, 3vw, 2rem); max-width: 14ch; }
+.pagina-topo .intro { color: var(--texto-suave); max-width: 58ch; margin: 0; font-size: var(--tamanho-intro); }
 
 .migalhas {
     display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
@@ -151,7 +159,7 @@ main { flex: 1; }
 /* ---------- Rodapé ---------- */
 .rodape { border-top: 1px solid var(--linha); padding: clamp(3rem, 6vw, 4.5rem) 0 2rem; }
 .rodape-topo { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; flex-wrap: wrap; padding-bottom: clamp(2.5rem, 5vw, 4rem); }
-.rodape-marca { font-size: clamp(2.25rem, 5vw, 3.75rem); font-weight: 500; letter-spacing: -0.05em; line-height: 1; text-decoration: none; }
+.rodape-marca { font-size: var(--tamanho-pagina); font-weight: 500; letter-spacing: -0.04em; line-height: 1.1; text-decoration: none; }
 .rodape-links { list-style: none; margin: 0; padding: 0; display: flex; gap: 0.25rem 1.5rem; flex-wrap: wrap; }
 .rodape-links a { display: inline-block; padding-block: 6px; color: var(--texto-suave); text-decoration: none; font-size: 0.92rem; transition: color 150ms ease; }
 .rodape-links a:hover { color: var(--texto); }

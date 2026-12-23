@@ -19,7 +19,7 @@ const SUBTITULO_PADRAO = 'Back-end, dados, sistemas em C, web e jogos.';
 
 /**
  * Monta o documento HTML autocontido e offline para renderização da imagem Open Graph (F4, RNF05).
- * Usa exclusivamente fontes de sistema (Georgia itálico, Consolas e Segoe UI) sem requisições externas.
+ * Usa somente fontes do sistema para manter a geração independente da rede.
  *
  * @param {object} [opcoes] Configurações textuais opcionais do banner.
  * @param {string} [opcoes.eyebrow] Linha superior em caixa alta.
@@ -102,19 +102,12 @@ export function gerarHtmlOgCover(opcoes = {}) {
       gap: 20px;
     }
     .nome {
-      font-family: Georgia, 'Times New Roman', serif;
-      font-style: italic;
-      font-weight: 400;
+      font-weight: 500;
       font-size: 112px;
-      line-height: 1.02;
-      letter-spacing: -0.02em;
-      color: #eceaf2;
-    }
-    .nome-acento {
-      color: #9d78ff;
+      line-height: 1.08;
+      letter-spacing: -0.04em;
     }
     .subtitulo {
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
       font-size: 30px;
       font-weight: 400;
       line-height: 1.35;
@@ -144,11 +137,9 @@ export function gerarHtmlOgCover(opcoes = {}) {
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: Georgia, 'Times New Roman', serif;
-      font-style: italic;
+      font-weight: 500;
       font-size: 30px;
       line-height: 1;
-      padding-bottom: 4px;
       color: #9d78ff;
     }
   </style>
@@ -161,12 +152,12 @@ export function gerarHtmlOgCover(opcoes = {}) {
       <p class="eyebrow">${eyebrow}</p>
     </header>
     <main class="centro">
-      <h1 class="nome">Cauã <span class="nome-acento">Parente</span></h1>
+      <h1 class="nome">Cauã Parente</h1>
       <p class="subtitulo">${subtitulo}</p>
     </main>
     <footer class="rodape">
       <span class="dominio">${dominio}</span>
-      <span class="monograma" aria-hidden="true">c</span>
+      <span class="monograma" aria-hidden="true">C</span>
     </footer>
   </div>
 </body>

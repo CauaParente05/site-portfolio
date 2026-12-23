@@ -41,15 +41,14 @@
 }
 
 .hero-nome {
-    font-size: clamp(3.5rem, min(9.2vw, 14svh), 9rem);
-    font-weight: 500; line-height: 0.92; letter-spacing: -0.055em;
+    font-size: var(--tamanho-nome);
+    line-height: 1.08; letter-spacing: -0.04em;
     margin: 0 0 clamp(1.25rem, 2.5vw, 2rem);
 }
 .hero-nome .linha { display: block; overflow: hidden; padding: 0 0.12em 0.08em 0; margin-bottom: -0.08em; }
 .hero-nome .linha > span { display: inline-block; }
-.hero-nome em { font-size: 1.04em; letter-spacing: -0.03em; }
 
-.hero-texto { font-size: clamp(1.1rem, 1.5vw, 1.25rem); line-height: 1.55; color: var(--texto-suave); max-width: 46ch; margin: 0 0 1.5rem; }
+.hero-texto { font-size: var(--tamanho-intro); line-height: 1.55; color: var(--texto-suave); max-width: 46ch; margin: 0 0 1.5rem; }
 .hero-texto strong { color: var(--texto); font-weight: 500; }
 
 .hero-grade .selo-disponibilidade { margin: 0 0 1rem; }
@@ -130,7 +129,7 @@
     font-size: clamp(1.75rem, 4.5vw, 3.75rem); font-weight: 400; letter-spacing: -0.04em; line-height: 1.1;
     color: var(--texto-suave); white-space: nowrap;
 }
-.faixa-trilho span:nth-child(even) { font-family: var(--fonte-serifa); font-style: italic; letter-spacing: -0.01em; color: var(--texto); }
+.faixa-trilho span:nth-child(even) { font-weight: 500; color: var(--texto); }
 .faixa-trilho span::after { content: ''; width: 0.18em; height: 0.18em; border-radius: 50%; background: var(--acento); }
 @keyframes deslizar { to { transform: translateX(-50%); } }
 
@@ -156,7 +155,7 @@
 .numeros li { padding: 0 1.5rem 1.75rem; border-left: 1px solid var(--linha); }
 .numeros li:first-child { border-left: 0; padding-left: 0; }
 .numeros strong {
-    display: block; font-size: clamp(3rem, 6.5vw, 5.5rem); font-weight: 400;
+    display: block; font-family: var(--fonte-mono); font-size: clamp(3rem, 6.5vw, 5.5rem); font-weight: 400;
     letter-spacing: -0.06em; line-height: 1; font-variant-numeric: tabular-nums;
 }
 .numeros strong small { font-size: 0.4em; letter-spacing: 0; margin-left: 0.15em; color: var(--texto-suave); }
@@ -176,7 +175,7 @@
 
 .destaque-indice { display: block; font-family: var(--fonte-mono); font-size: 0.75rem; color: var(--texto-fraco); margin-bottom: 1.5rem; }
 .destaque-indice b { color: var(--acento-texto); font-weight: 400; }
-.destaque h3 { font-size: clamp(1.75rem, 3vw, 2.5rem); }
+.destaque h3 { font-size: var(--tamanho-projeto); }
 .destaque .projeto-contexto { margin: 0.75rem 0 1.25rem; }
 .destaque .projeto-descricao { margin-bottom: 1.5rem; }
 .destaque .tags { margin-bottom: 1.75rem; }
@@ -224,7 +223,7 @@ html[data-movimento="reduzido"] .stack-lista a.stack-tag { transition: none; }
 .cert h2, .cert h3 { font-size: clamp(1.25rem, 2vw, 1.6rem); letter-spacing: -0.03em; line-height: 1.2; }
 .cert-emissor { margin: 0.4rem 0 0; font-family: var(--fonte-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--texto-suave); }
 .cert-emissor span { color: var(--acento-texto); }
-.cert-detalhe { margin: 0.75rem 0 0; color: var(--texto-suave); font-size: 0.95rem; max-width: 64ch; }
+.cert-detalhe { margin: 0.75rem 0 0; color: var(--texto-suave); max-width: 60ch; }
 .cert-acao { justify-self: end; }
 /* Holofote que segue o cursor na linha do certificado */
 @media (hover: hover) and (pointer: fine) {
@@ -243,14 +242,14 @@ html[data-movimento="reduzido"] .stack-lista a.stack-tag { transition: none; }
 .cert-trilha summary { cursor: pointer; color: var(--texto); font-weight: 500; font-size: 0.9rem; width: fit-content; }
 .cert-trilha summary::marker { color: var(--acento); }
 .cert-trilha ul { list-style: none; margin: 0.85rem 0 0.2rem; padding: 0; display: grid; gap: 0.7rem; }
-.cert-trilha li { display: grid; gap: 2px; font-size: 0.92rem; }
+.cert-trilha li { display: grid; gap: 2px; }
 .cert-trilha a { color: var(--texto); text-decoration-color: var(--linha-forte); text-underline-offset: 3px; }
 .cert-trilha a:hover { color: var(--acento-texto); text-decoration-color: currentColor; }
 .cert-trilha li span { font-family: var(--fonte-mono); font-size: 0.72rem; color: var(--texto-fraco); }
 
 .aviso-privacidade {
     display: flex; gap: 12px; align-items: flex-start;
-    margin-top: 3rem; color: var(--texto-suave); font-size: 0.92rem; max-width: 70ch;
+    margin-top: 3rem; color: var(--texto-suave); max-width: 60ch;
 }
 .aviso-privacidade .icone { color: var(--acento-texto); margin-top: 4px; width: 16px; height: 16px; }
 .aviso-privacidade p { margin: 0; }
@@ -270,7 +269,7 @@ html[data-movimento="reduzido"] .stack-lista a.stack-tag { transition: none; }
     background: radial-gradient(closest-side, var(--luz), transparent);
 }
 .contato .rotulo { padding-top: 1.25rem; border-top: 1px solid var(--linha); }
-.contato-titulo { font-size: clamp(3.25rem, 11vw, 9.5rem); line-height: 0.92; letter-spacing: -0.055em; margin: clamp(2rem, 5vw, 3.5rem) 0 1.5rem; }
+.contato-titulo { font-size: var(--tamanho-secao); margin: clamp(2rem, 5vw, 3.5rem) 0 1.5rem; }
 .contato-texto { color: var(--texto-suave); max-width: 46ch; margin: 0 0 1.5rem; font-size: 1.1rem; }
 .contato .selo-disponibilidade { margin: 0 0 clamp(1.75rem, 3.5vw, 2.5rem); }
 
@@ -319,8 +318,8 @@ html[data-movimento="reduzido"] .stack-lista a.stack-tag { transition: none; }
 .secao-bio { padding-top: clamp(1rem, 3vw, 2rem); }
 .bio-layout { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(3rem, 8vw, 8rem); align-items: start; }
 
-.bio-texto p { margin: 0 0 1.4em; font-size: 1.1rem; line-height: 1.75; color: var(--texto-suave); max-width: 62ch; }
-.bio-texto p:first-child { font-size: clamp(1.2rem, 1.8vw, 1.45rem); line-height: 1.5; letter-spacing: -0.02em; color: var(--texto); }
+.bio-texto p { margin: 0 0 1.4em; font-size: 1.0625rem; color: var(--texto-suave); max-width: 60ch; }
+.bio-texto p:first-child { font-size: var(--tamanho-intro); line-height: 1.5; letter-spacing: -0.02em; color: var(--texto); }
 .bio-texto .bio-acao { margin-top: 2.5rem; }
 
 .bio-lateral { display: grid; gap: clamp(2.5rem, 5vw, 3.5rem); }
@@ -340,7 +339,7 @@ html[data-movimento="reduzido"] .stack-lista a.stack-tag { transition: none; }
 .linha-do-tempo .quando { grid-row: 1 / span 2; font-family: var(--fonte-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--texto-fraco); padding-top: 0.2em; }
 .linha-do-tempo li:last-child .quando { color: var(--acento-texto); }
 .linha-do-tempo strong { display: block; font-weight: 500; letter-spacing: -0.015em; margin-bottom: 0.2rem; }
-.linha-do-tempo p { margin: 0; color: var(--texto-suave); font-size: 0.92rem; }
+.linha-do-tempo p { margin: 0; color: var(--texto-suave); }
 
 .bio-bloco .tags { margin: 1rem 0 0; }
 .bio-link-cert { margin: 1.5rem 0 0; }
@@ -348,9 +347,9 @@ html[data-movimento="reduzido"] .stack-lista a.stack-tag { transition: none; }
 /* ---------- 404 ---------- */
 .erro { padding: clamp(3rem, 8vw, 6rem) 0 clamp(5rem, 10vw, 8rem); }
 .erro-codigo {
-    font-family: var(--fonte-serifa); font-style: italic; font-weight: 400;
-    font-size: clamp(9rem, 32vw, 24rem); line-height: 0.8; letter-spacing: -0.03em;
+    font-family: var(--fonte-mono); font-weight: 400;
+    font-size: min(40vw, 24rem); line-height: 1; letter-spacing: -0.06em;
     color: var(--acento-texto); margin: clamp(1.5rem, 4vw, 3rem) 0 clamp(1.5rem, 4vw, 2.5rem);
 }
-.erro h1 { font-size: clamp(2rem, 5vw, 3.75rem); max-width: 18ch; margin-bottom: 1.25rem; }
+.erro h1 { font-size: var(--tamanho-pagina); max-width: 18ch; margin-bottom: 1.25rem; }
 .erro h1 + p { color: var(--texto-suave); max-width: 50ch; margin: 0 0 2.25rem; font-size: 1.1rem; }

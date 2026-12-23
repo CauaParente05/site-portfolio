@@ -1,0 +1,92 @@
+import { test, expect } from './fixtures.mjs';
+
+const PAGINAS = [
+  ['/', '.hero-texto, .projeto-descricao'],
+  ['/portfolio.html', '.intro, .projeto-descricao'],
+  ['/certificados.html', '.intro, .cert-detalhe'],
+  ['/biografia.html', '.bio-texto p, .linha-do-tempo p'],
+  ['/curriculo.html', '.cv-descricao, .cv-resumo-texto'],
+  ['/404.html', '.erro h1 + p'],
+];
+
+test('Atalho / mantém a busca visível sem fontes web e com texto a 200% (H2)', async ({ page, isMobile }) => {
+  if (!isMobile) await page.setViewportSize({ width: 900, height: 720 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/portfolio.html');
+  const busca = page.getByRole('searchbox', { name: 'Buscar projetos' });
+  await page.evaluate(() => {
+    globalThis.document.documentElement.style.fontSize = '200%';
+    globalThis.scrollTo(0, 2400);
+  });
+  await page.keyboard.press('/');
+
+  await expect(busca).toBeFocused();
+  await expect(busca).toBeInViewport({ ratio: 1 });
+  const medidas = await busca.evaluate((campo) => {
+    const documento = campo.ownerDocument;
+    const raiz = documento.documentElement;
+    const caixa = campo.getBoundingClientRect();
+    const centro = documento.elementFromPoint(caixa.x + caixa.width / 2, caixa.y + caixa.height / 2);
+    return {
+      topo: caixa.top,
+      fimCabecalho: documento.querySelector('.cabecalho').getBoundingClientRect().bottom,
+      centroLivre: centro === campo,
+      excesso: raiz.scrollWidth - raiz.clientWidth,
+    };
+  });
+  expect(medidas.topo).toBeGreaterThanOrEqual(medidas.fimCabecalho);
+  expect(medidas.centroLivre).toBe(true);
+  expect(medidas.excesso).toBe(0);
+});
+
+for (const [rota, seletorTexto] of PAGINAS) {
+  test(`Marca, títulos e leitura sem fontes web em ${rota} (RF-02, RF-06)`, async ({ page }) => {
+    await page.goto(rota);
+    const marca = page.getByRole('link', { name: 'Cauã Parente, página inicial', exact: true });
+    await expect(marca).toHaveCount(1);
+    await expect(marca).toHaveAttribute('href', 'index.html');
+    await expect(marca.getByText('Cauã Parente', { exact: true })).toBeVisible();
+    const simbolo = marca.locator('.marca-logo');
+    await expect(simbolo).toHaveAttribute('aria-hidden', 'true');
+    await expect(simbolo).toBeVisible();
+    await expect(marca).toHaveText('Cauã Parente');
+    const inicial = await simbolo.evaluate((el) => globalThis.getComputedStyle(el, '::before').content);
+    expect.soft(inicial).toBe('"C"');
+
+    const icone = await page.locator('link[rel="icon"]').getAttribute('href');
+    expect.soft(decodeURIComponent(icone).match(/<text\b[^>]*>(.*?)<\/text>/s)?.[1]).toBe('C');
+    const familias = await page.locator('link[rel="stylesheet"]').evaluateAll((links) =>
+      links.flatMap((link) => new URL(link.href).searchParams.getAll('family').map((f) => f.split(':')[0])),
+    );
+    expect.soft(familias.sort()).toEqual(['Geist', 'Geist Mono']);
+
+    const titulo = page.getByRole('heading', { level: 1 });
+    await expect(titulo).toBeVisible();
+    if (rota === '/') await expect(titulo).toHaveAccessibleName('Cauã Henrique Cardozo Carneiro Parente');
+    const destaques = await page.locator('main :is(h1, h2, h3) em').evaluateAll((palavras) =>
+      palavras.filter((palavra) => {
+        const estilo = globalThis.getComputedStyle(palavra);
+        const pai = globalThis.getComputedStyle(palavra.closest('h1, h2, h3'));
+        return estilo.fontStyle !== 'normal' || estilo.fontFamily !== pai.fontFamily ||
+          estilo.color !== pai.color || estilo.backgroundImage !== 'none' ||
+          estilo.animationName.includes('brilho');
+      }).map((palavra) => palavra.textContent),
+    );
+    expect.soft(destaques, 'Palavras com destaque automático nos títulos').toEqual([]);
+
+    const textos = page.locator(seletorTexto);
+    await expect(textos.first()).toBeVisible();
+    const tamanhos = await textos.evaluateAll((elementos) =>
+      elementos.map((elemento) => parseFloat(globalThis.getComputedStyle(elemento).fontSize)),
+    );
+    expect.soft(Math.min(...tamanhos), 'Tamanho mínimo do texto comum').toBeGreaterThanOrEqual(16);
+
+    // A fixture substitui as fontes externas. Conferir o recorte local além do overflow da página.
+    const cortes = await page.locator('html, .marca, main h1, .capa-tipografica').evaluateAll((elementos) =>
+      elementos.filter((e) => e.scrollWidth > e.clientWidth + 1 ||
+        (e.matches('.capa-tipografica') && e.scrollHeight > e.clientHeight + 1))
+        .map((e) => e.className || e.tagName),
+    );
+    expect(cortes, 'Elementos com texto cortado ou rolagem lateral').toEqual([]);
+  });
+}

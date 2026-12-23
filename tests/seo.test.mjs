@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 import { PERFIL } from '../dados/perfil.js';
 import { PAGINAS, montarHtmlPaginas } from '../scripts/build-html.mjs';
+import { gerarHtmlOgCover } from '../scripts/gerar-og-cover.mjs';
 import {
   DATA_ULTIMA_ATUALIZACAO,
   IMAGEM_OG,
@@ -372,6 +373,13 @@ describe('robots.txt e sitemap.xml determinísticos (Task 5.2, RNF05)', () => {
 });
 
 describe('Banner Open Graph assets/og-cover.png (Task 5.1, RNF05)', () => {
+  it('preserva o nome completo e assina a capa apenas com C maiúsculo (RF-06)', () => {
+    const html = gerarHtmlOgCover();
+    const nome = html.match(/<h1\b[^>]*>(.*?)<\/h1>/s)?.[1];
+    assert.equal(nome?.replace(/<[^>]+>/g, '').trim(), 'Cauã Parente');
+    assert.equal(html.match(/class="monograma"[^>]*>([^<]*)</)?.[1].trim(), 'C');
+  });
+
   it('existe e possui assinatura PNG, chunk IHDR 1200x630 big-endian e tamanho <= 300 KB', () => {
     const caminhoOg = path.join(DIRETORIO_RAIZ, 'assets', 'og-cover.png');
     assert.ok(fs.existsSync(caminhoOg), 'assets/og-cover.png deve existir');

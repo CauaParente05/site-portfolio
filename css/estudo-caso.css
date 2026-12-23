@@ -67,7 +67,7 @@ body.estudo-aberto {
 
 .estudo-cabeca h2 {
     margin-top: 0.45rem;
-    font-size: clamp(1.45rem, 2.6vw, 1.95rem);
+    font-size: var(--tamanho-projeto);
     line-height: 1.12;
     letter-spacing: -0.03em;
     color: var(--texto);
@@ -151,10 +151,8 @@ body.estudo-aberto {
 
 .estudo-texto {
     margin: 0;
-    max-width: 65ch;
+    max-width: 60ch;
     color: var(--texto-suave);
-    font-size: 0.98rem;
-    line-height: 1.68;
     text-wrap: pretty;
 }
 

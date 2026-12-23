@@ -151,6 +151,8 @@
 /* projetos sem demonstração: capa só com tipografia */
 .capa-tipografica {
     display: flex; flex-direction: column; justify-content: space-between;
+    /* A proporção da grade cede ao conteúdo quando o visitante amplia o texto. */
+    overflow: clip; gap: 0.5rem; overflow-wrap: anywhere;
     padding: clamp(1rem, 2.5vw, 1.5rem);
     background:
         radial-gradient(90% 80% at 90% 0%, rgba(124, 82, 230, 0.45), transparent 60%),
@@ -158,9 +160,9 @@
 }
 .capa-tipografica span { font-family: var(--fonte-mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: #b9aee0; }
 .capa-tipografica strong {
-    font-family: var(--fonte-serifa); font-style: italic; font-weight: 400;
-    font-size: clamp(1.9rem, 4vw, 3.25rem); line-height: 1; letter-spacing: -0.01em; color: #f1edff;
-    max-width: 12ch;
+    font-weight: 500; font-size: var(--tamanho-secao); line-height: 1.1;
+    letter-spacing: -0.035em; color: #f1edff;
+    max-width: 15ch; text-wrap: balance;
 }
 
 /* ---------- Cards de projeto (página Projetos) ---------- */
@@ -183,9 +185,9 @@
 .projeto-papel .icone { width: 12px; height: 12px; }
 .projeto-papel.colaborador, .projeto-papel.opensource { color: var(--acento-texto); }
 
-.projeto h2, .projeto h3 { font-size: 1.45rem; letter-spacing: -0.03em; line-height: 1.15; }
+.projeto h2, .projeto h3 { font-size: var(--tamanho-projeto); letter-spacing: -0.03em; line-height: 1.15; }
 .projeto-contexto { margin: 0.4rem 0 0.9rem; font-family: var(--fonte-mono); font-size: 0.76rem; color: var(--texto-fraco); }
-.projeto-descricao { margin: 0 0 1.25rem; color: var(--texto-suave); flex-grow: 1; font-size: 0.97rem; max-width: 60ch; }
+.projeto-descricao { margin: 0 0 1.25rem; color: var(--texto-suave); flex-grow: 1; max-width: 60ch; }
 
 .tags { list-style: none; margin: 0 0 1.25rem; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .tags li {
@@ -324,7 +326,7 @@ html[data-movimento="reduzido"] .tags .tag-link { transition: none; }
     display: flex; align-items: center; gap: 10px;
     padding: 11px 16px; border-radius: 999px; max-width: calc(100% - 32px);
     background: var(--superficie-2); color: var(--texto); border: 1px solid var(--linha-forte);
-    box-shadow: var(--sombra); font-size: 0.9rem;
+    box-shadow: var(--sombra);
     transition: opacity 400ms ease, transform 400ms ease;
 }
 .toast.visivel { opacity: 1; transform: translate(-50%, 0); }
@@ -342,5 +344,5 @@ html[data-movimento="reduzido"] .tags .tag-link { transition: none; }
 .dialogo-corpo { padding: 1.4rem; }
 .dialogo dl { display: grid; grid-template-columns: auto 1fr; gap: 0.75rem 1rem; margin: 0; align-items: center; }
 .dialogo dt { text-align: right; }
-.dialogo dd { margin: 0; color: var(--texto-suave); font-size: 0.95rem; }
-.dialogo-nota { margin: 1.4rem 0 0; font-size: 0.85rem; color: var(--texto-fraco); }
+.dialogo dd { margin: 0; color: var(--texto-suave); }
+.dialogo-nota { margin: 1.4rem 0 0; color: var(--texto-suave); }
