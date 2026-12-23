@@ -5,7 +5,8 @@
  */
 
 import { iniciarPaleta } from './paleta.js';
-import { icone } from './utils.js';
+import { iniciarMenuMobile } from './menu.js';
+import { acaoMovimento, icone } from './utils.js';
 
 const SPRITE_ID = 'sprite-icones-portfolio';
 
@@ -40,7 +41,6 @@ const SPRITE = `
   <symbol id="i-selo" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/></symbol>
   <symbol id="i-calendario" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
   <symbol id="i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
-  <symbol id="i-brilho" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15zM5 3l.6 1.4L7 5l-1.4.6L5 7l-.6-1.4L3 5l1.4-.6L5 3z"/></symbol>
   <symbol id="i-globo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
   <symbol id="i-terminal" viewBox="0 0 24 24"><path d="m4 17 6-6-6-6M12 19h8"/></symbol>
   <symbol id="i-imagem" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></symbol>
@@ -64,7 +64,7 @@ let iniciado = false;
 
 function lerArmazenamento(armazenamento, chave) {
   try {
-    return armazenamento.getItem(chave);
+    return window[armazenamento].getItem(chave);
   } catch {
     // Navegadores com storage restrito seguem usando apenas o estado em memória.
     return null;
@@ -73,7 +73,7 @@ function lerArmazenamento(armazenamento, chave) {
 
 function salvarArmazenamento(armazenamento, chave, valor) {
   try {
-    armazenamento.setItem(chave, valor);
+    window[armazenamento].setItem(chave, valor);
     return true;
   } catch {
     // Falha de persistência em modo privado/restrito não interrompe a UI.
@@ -150,45 +150,55 @@ function iniciarLeituraVoz() {
   window.addEventListener('beforeunload', () => speechSynthesis.cancel());
 }
 
-function iniciarMenuMobile(raiz) {
-  const botaoMenu = document.getElementById('botao-menu');
-  const menu = document.getElementById('menu');
+function iniciarMovimento(raiz) {
+  const controles = document.querySelectorAll('.acao-movimento');
+  const sistema = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const salvo = lerArmazenamento('localStorage', 'movimento');
+  let escolhaExplicita = salvo === 'reduzido' || salvo === 'completo';
+  let avisoInicial;
 
-  const definirMenu = (aberto) => {
-    if (!menu || !botaoMenu) return;
-    menu.classList.toggle('aberto', aberto);
-    raiz.classList.toggle('menu-aberto', aberto);
-    botaoMenu.setAttribute('aria-expanded', String(aberto));
-    botaoMenu.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
-    botaoMenu.querySelector('use')?.setAttribute('href', aberto ? '#i-fechar' : '#i-menu');
-  };
-
-  const fecharMenu = () => {
-    if (menu?.classList.contains('aberto')) definirMenu(false);
-  };
-
-  botaoMenu?.addEventListener('click', () => definirMenu(!menu?.classList.contains('aberto')));
-  menu?.addEventListener('click', (evento) => {
-    if (evento.target.closest('a')) fecharMenu();
-  });
-  document.addEventListener('click', (evento) => {
-    if (menu && botaoMenu && !menu.contains(evento.target) && !botaoMenu.contains(evento.target)) {
-      fecharMenu();
-    }
-  });
-
-  try {
-    window.matchMedia('(min-width: 821px)').addEventListener('change', (evento) => {
-      if (evento.matches) fecharMenu();
+  const aplicarMovimento = (modo) => {
+    const mudou = raiz.dataset.movimento !== modo;
+    raiz.dataset.movimento = modo;
+    const acao = acaoMovimento(modo);
+    controles.forEach((botao) => {
+      botao.querySelector('span').textContent = acao.titulo;
+      botao.querySelector('use').setAttribute('href', '#' + acao.icone);
+      if (botao.hasAttribute('data-dica')) {
+        botao.setAttribute('aria-label', acao.titulo);
+        botao.dataset.dica = acao.titulo + ' (A)';
+      }
     });
-  } catch {
-    // Fallback para ambientes sem matchMedia ou addEventListener em MediaQueryList.
-    window.addEventListener('resize', () => {
-      if (window.innerWidth >= 821) fecharMenu();
-    });
+    // Entrega cada troca, inclusive duas no mesmo quadro, antes de retomar efeitos.
+    if (mudou) document.dispatchEvent(new Event('mudancamovimento'));
+  };
+  const alternarMovimento = () => {
+    clearTimeout(avisoInicial);
+    escolhaExplicita = true;
+    const atual = raiz.dataset.movimento;
+    const novo = atual === 'reduzido' ? 'completo' : 'reduzido';
+    salvarArmazenamento('localStorage', 'movimento', novo);
+    aplicarMovimento(novo);
+    avisar(novo === 'completo' ? 'Todas as animações ativadas' : 'Animações reduzidas', acaoMovimento(atual).icone);
+  };
+  const seguirSistema = () => {
+    if (escolhaExplicita) return;
+    clearTimeout(avisoInicial);
+    aplicarMovimento(sistema.matches ? 'reduzido' : 'completo');
+  };
+  if (escolhaExplicita) aplicarMovimento(salvo);
+  else seguirSistema();
+  sistema.addEventListener('change', seguirSistema);
+  controles.forEach((botao) => botao.addEventListener('click', alternarMovimento));
+
+  if (sistema.matches && !escolhaExplicita && !lerArmazenamento('sessionStorage', 'avisoMovimento')) {
+    avisoInicial = setTimeout(() => {
+      salvarArmazenamento('sessionStorage', 'avisoMovimento', '1');
+      const acao = acaoMovimento('reduzido');
+      avisar(`Seu sistema reduziu as animações. Para retomá-las, use “${acao.titulo}” no topo ou pressione A.`, acao.icone, 7000);
+    }, 1200);
   }
-
-  return fecharMenu;
+  return alternarMovimento;
 }
 
 function iniciarRolagem() {
@@ -274,7 +284,7 @@ export function iniciarComum() {
   const botaoTema = document.getElementById('botao-de-troca');
   const aplicarTema = (tema, comAviso) => {
     raiz.dataset.tema = tema;
-    salvarArmazenamento(window.localStorage, 'theme', tema);
+    salvarArmazenamento('localStorage', 'theme', tema);
     if (botaoTema) {
       const proximo = tema === 'claro' ? 'escuro' : 'claro';
       botaoTema.setAttribute('aria-label', `Ativar modo ${proximo}`);
@@ -286,37 +296,7 @@ export function iniciarComum() {
   aplicarTema(raiz.dataset.tema === 'claro' ? 'claro' : 'escuro', false);
   botaoTema?.addEventListener('click', alternarTema);
 
-  const botaoMovimento = document.getElementById('botao-movimento');
-  const aplicarMovimento = (modo, salvar) => {
-    raiz.dataset.movimento = modo;
-    if (salvar) salvarArmazenamento(window.localStorage, 'movimento', modo);
-    if (botaoMovimento) {
-      const ligadas = modo === 'completo';
-      botaoMovimento.setAttribute('aria-pressed', String(ligadas));
-      botaoMovimento.setAttribute('aria-label', ligadas ? 'Reduzir animações' : 'Ativar todas as animações');
-      botaoMovimento.dataset.dica = ligadas ? 'Reduzir animações (A)' : 'Ativar animações (A)';
-    }
-  };
-  const alternarMovimento = () => {
-    const novo = raiz.dataset.movimento === 'reduzido' ? 'completo' : 'reduzido';
-    aplicarMovimento(novo, true);
-    avisar(novo === 'completo' ? 'Todas as animações ativadas' : 'Animações reduzidas', 'i-brilho');
-  };
-  aplicarMovimento(raiz.dataset.movimento === 'reduzido' ? 'reduzido' : 'completo', false);
-  botaoMovimento?.addEventListener('click', alternarMovimento);
-
-  if (
-    raiz.dataset.movimento === 'reduzido' &&
-    !lerArmazenamento(window.localStorage, 'movimento') &&
-    !lerArmazenamento(window.sessionStorage, 'avisoMovimento')
-  ) {
-    salvarArmazenamento(window.sessionStorage, 'avisoMovimento', '1');
-    setTimeout(
-      () => avisar('As animações estão reduzidas pela configuração do seu sistema. Use o botão de brilho no topo para ativá-las.', 'i-brilho', 7000),
-      1200,
-    );
-  }
-
+  const alternarMovimento = iniciarMovimento(raiz);
   iniciarLeituraVoz();
   const fecharMenu = iniciarMenuMobile(raiz);
   iniciarRolagem();

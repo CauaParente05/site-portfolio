@@ -108,7 +108,7 @@ function atualizarStatus(total, consultaVazia) {
 
 function renderizarResultados(consultaBruta) {
   if (!listaEl || !vazioEl || !entradaEl || !botaoLimparEl) return;
-  indice ??= criarIndicePaleta();
+  indice ??= criarIndicePaleta({ movimento: document.documentElement.dataset.movimento });
   const texto = String(consultaBruta ?? '');
   const consultaVazia = texto.trim().length === 0;
   botaoLimparEl.hidden = texto.length === 0;
@@ -328,17 +328,11 @@ function garantirDialogo() {
  */
 export function abrirPaleta(gatilho = null) {
   garantirDialogo();
-  indice ??= criarIndicePaleta();
   sessaoDialogo += 1;
   handoffDialogo = false;
 
-  const candidato =
-    gatilho instanceof HTMLElement
-      ? gatilho
-      : document.activeElement instanceof HTMLElement
-        ? document.activeElement
-        : null;
-  gatilhoOriginal = candidato && !candidato.closest('dialog') ? candidato : null;
+  const candidato = gatilho instanceof HTMLElement ? gatilho : document.activeElement;
+  gatilhoOriginal = candidato instanceof HTMLElement && !candidato.closest('dialog, #menu.aberto') ? candidato : null;
 
   acoesRegistradas.fecharMenu?.();
   document.querySelectorAll('dialog[open]').forEach((outro) => {
@@ -376,6 +370,10 @@ export function iniciarPaleta(acoes = {}) {
   iniciado = true;
 
   garantirDialogo();
+  document.addEventListener('mudancamovimento', () => {
+    indice = null;
+    if (dialogo.open) renderizarResultados(entradaEl.value);
+  });
   if (ehPlataformaApple()) {
     const botaoTopo = document.getElementById('botao-paleta');
     const atalhoEl = botaoTopo?.querySelector('.paleta-atalho');

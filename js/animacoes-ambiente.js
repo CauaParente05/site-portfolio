@@ -45,7 +45,16 @@ export function criarMola(aplicar, inicio, { rigidez = 0.1, amortecimento = 0.75
   for (const chave in inicio) {
     velocidade[chave] = 0;
   }
-  let rodando = false;
+  let quadro = null;
+
+  function cancelar() {
+    cancelAnimationFrame(quadro);
+    quadro = null;
+    Object.assign(atual, inicio);
+    Object.assign(alvo, inicio);
+    for (const chave in velocidade) velocidade[chave] = 0;
+    document.removeEventListener('mudancamovimento', cancelar);
+  }
 
   function passo() {
     let mexendo = false;
@@ -60,17 +69,19 @@ export function criarMola(aplicar, inicio, { rigidez = 0.1, amortecimento = 0.75
     }
     aplicar(atual);
     if (mexendo) {
-      requestAnimationFrame(passo);
+      quadro = requestAnimationFrame(passo);
     } else {
-      rodando = false;
+      quadro = null;
+      document.removeEventListener('mudancamovimento', cancelar);
     }
   }
 
   return (novoAlvo) => {
+    if (estaReduzido()) return;
     Object.assign(alvo, novoAlvo);
-    if (!rodando) {
-      rodando = true;
-      requestAnimationFrame(passo);
+    if (quadro === null) {
+      document.addEventListener('mudancamovimento', cancelar);
+      quadro = requestAnimationFrame(passo);
     }
   };
 }
@@ -92,8 +103,8 @@ export function iniciarConstelacao() {
   let largura = 0;
   let altura = 0;
   let pontos = [];
-  let visivel = true;
-  let rodando = false;
+  let visivel = false;
+  let quadro = null;
 
   const corAcento = () => {
     const hex = getComputedStyle(elementoRaiz).getPropertyValue('--acento').trim().replace('#', '') || '9d78ff';
@@ -181,24 +192,22 @@ export function iniciarConstelacao() {
   }
 
   function laco() {
-    if (!visivel || document.hidden || estaReduzido()) {
-      rodando = false;
-      desenhar(false);
-      return;
-    }
     desenhar(true);
-    requestAnimationFrame(laco);
+    quadro = requestAnimationFrame(laco);
   }
 
-  function iniciar() {
-    if (!rodando && visivel && !document.hidden && !estaReduzido()) {
-      rodando = true;
-      requestAnimationFrame(laco);
+  function sincronizar() {
+    if (!visivel || document.hidden || estaReduzido()) {
+      cancelAnimationFrame(quadro);
+      quadro = null;
+    } else if (quadro === null) {
+      quadro = requestAnimationFrame(laco);
     }
   }
 
   const hero = canvas.parentElement;
   hero.addEventListener('pointermove', (evento) => {
+    if (estaReduzido() || evento.pointerType === 'touch') return;
     const retangulo = canvas.getBoundingClientRect();
     mouse.x = evento.clientX - retangulo.left;
     mouse.y = evento.clientY - retangulo.top;
@@ -210,14 +219,17 @@ export function iniciarConstelacao() {
 
   new IntersectionObserver(([entrada]) => {
     visivel = entrada.isIntersecting;
-    iniciar();
+    sincronizar();
   }).observe(canvas);
-  document.addEventListener('visibilitychange', iniciar);
+  document.addEventListener('visibilitychange', sincronizar);
+  document.addEventListener('mudancamovimento', () => {
+    sincronizar();
+    if (estaReduzido()) desenhar(false);
+  });
   new MutationObserver(() => {
     rgb = corAcento();
     desenhar(false);
-    iniciar();
-  }).observe(elementoRaiz, { attributes: true, attributeFilter: ['data-tema', 'data-movimento'] });
+  }).observe(elementoRaiz, { attributes: true, attributeFilter: ['data-tema'] });
 
   let temporizadorResize;
   window.addEventListener('resize', () => {
@@ -226,7 +238,6 @@ export function iniciarConstelacao() {
   });
 
   dimensionar();
-  iniciar();
 }
 
 /**
@@ -247,9 +258,9 @@ export function iniciarAurora() {
 
   const luz = camada.querySelector('.aurora-cursor');
   let metade = luz.offsetWidth / 2;
-  window.addEventListener('resize', () => {
-    metade = luz.offsetWidth / 2;
-  });
+  const medir = () => { metade = luz.offsetWidth / 2; };
+  window.addEventListener('resize', medir);
+  document.addEventListener('mudancamovimento', medir);
 
   const mover = criarMola(
     ({ x, y }) => {
@@ -262,7 +273,7 @@ export function iniciarAurora() {
   window.addEventListener(
     'pointermove',
     (evento) => {
-      if (estaReduzido()) return;
+      if (estaReduzido() || evento.pointerType === 'touch') return;
       luz.classList.add('ativa');
       mover({ x: evento.clientX - metade, y: evento.clientY - metade });
     },

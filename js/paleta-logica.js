@@ -8,7 +8,7 @@ import { CERTIFICADOS } from '../dados/certificados.js';
 import { PERFIL } from '../dados/perfil.js';
 import { CATEGORIAS, PROJETOS } from '../dados/projetos.js';
 import { obterSlugProjeto, validarEstudoDeCaso } from './estudo-caso-logica.js';
-import { linkSeguro, montarUrlTag, normalizar, slug } from './utils.js';
+import { acaoMovimento, linkSeguro, montarUrlTag, normalizar, slug } from './utils.js';
 
 /**
  * Rótulos legíveis de cada categoria exibida na Paleta de Comandos (F3).
@@ -69,11 +69,12 @@ function garantirIdUnico(idBase, idsUsados) {
   return candidato;
 }
 
-function criarAcoesFixas(perfil, idsUsados) {
+function criarAcoesFixas(perfil, idsUsados, movimento) {
+  const animacoes = acaoMovimento(movimento);
   const email = ehTextoPreenchido(perfil?.contato?.email) ? perfil.contato.email.trim() : '';
   const specs = [
     ['acao:tema', 'Alternar tema', 'Trocar entre tema escuro e claro', 'i-sol', 'T', true, ['escuro claro dark light aparencia cor'], { tipo: 'comando', comando: 'alternarTema' }],
-    ['acao:movimento', 'Alternar animações', 'Ativar ou reduzir animações e transições', 'i-brilho', 'A', true, ['movimento reduzido transicoes acessibilidade'], { tipo: 'comando', comando: 'alternarMovimento' }],
+    ['acao:movimento', animacoes.titulo, 'Efeitos e transições da página', animacoes.icone, 'A', true, ['alternar animacoes movimento reduzido transicoes acessibilidade'], { tipo: 'comando', comando: 'alternarMovimento' }],
     ['acao:email', 'Copiar e-mail', email, 'i-copiar', null, true, ['email contato mensagem', email], { tipo: 'comando', comando: 'copiarEmail' }],
     ['acao:curriculo', 'Abrir currículo', 'Versão imprimível pronta para salvar em PDF', 'i-imprimir', null, true, ['cv pdf imprimir resumo profissional'], { tipo: 'navegar', url: 'curriculo.html' }],
     ['acao:portfolio', 'Ver todos os projetos', 'Explorar portfólio completo com filtros', 'i-camadas', null, true, ['portfolio catalogo trabalhos'], { tipo: 'navegar', url: 'portfolio.html' }],
@@ -282,7 +283,7 @@ function calcularPontuacao(item, consultaNormalizada, tokens) {
  * Constrói o índice unificado e imutável da Paleta de Comandos a partir dos
  * catálogos de projetos, certificados e dados do perfil (F3, RN03, RN05, RN06, RN07, RN11).
  *
- * @param {{ projetos?: object[], certificados?: object[], perfil?: object }} [opcoes={}] Fontes de dados opcionais.
+ * @param {{ projetos?: object[], certificados?: object[], perfil?: object, movimento?: string }} [opcoes={}] Fontes e modo de movimento atual (padrão completo).
  * @returns {readonly object[]} Lista imutável de itens indexados prontos para busca.
  */
 export function criarIndicePaleta(opcoes = {}) {
@@ -292,7 +293,7 @@ export function criarIndicePaleta(opcoes = {}) {
   const idsUsados = new Set();
 
   return Object.freeze([
-    ...criarAcoesFixas(perfil, idsUsados),
+    ...criarAcoesFixas(perfil, idsUsados, opcoes?.movimento ?? 'completo'),
     ...criarAcoesDemoJogavel(listaProjetos, idsUsados),
     ...indexarProjetos(listaProjetos, idsUsados),
     ...indexarTecnologias(listaProjetos, idsUsados),

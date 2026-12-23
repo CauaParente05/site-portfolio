@@ -46,7 +46,7 @@ describe('criarIndicePaleta (F3, RN03, RN05, RN06, RN07, RN11)', () => {
 
     const acoesEsperadas = [
       ['acao:tema', { tipo: 'comando', comando: 'alternarTema' }, 'T', true, 'i-sol'],
-      ['acao:movimento', { tipo: 'comando', comando: 'alternarMovimento' }, 'A', true, 'i-brilho'],
+      ['acao:movimento', { tipo: 'comando', comando: 'alternarMovimento' }, 'A', true, 'i-pausar'],
       ['acao:email', { tipo: 'comando', comando: 'copiarEmail' }, null, true, 'i-copiar'],
       ['acao:curriculo', { tipo: 'navegar', url: 'curriculo.html' }, null, true, 'i-imprimir'],
       ['acao:portfolio', { tipo: 'navegar', url: 'portfolio.html' }, null, true, 'i-camadas'],
@@ -74,6 +74,17 @@ describe('criarIndicePaleta (F3, RN03, RN05, RN06, RN07, RN11)', () => {
     assert.ok(slugsDemo.includes('metroid-leveling'));
     assert.ok(acoesDemo.every((demo) => typeof demo.acao.url === 'string' && demo.acao.url !== '#'));
   });
+
+  for (const [movimento, titulo, icone] of [
+    ['completo', 'Reduzir animações', 'i-pausar'],
+    ['reduzido', 'Ativar todas as animações', 'i-play'],
+  ]) {
+    it(`oferece a ação inversa ao modo ${movimento}, inclusive na busca sem acentos`, () => {
+      const indice = criarIndicePaleta({ movimento });
+      const acoes = buscarNaPaleta(indice, 'animacoes').filter((item) => item.id === 'acao:movimento');
+      assert.deepEqual(acoes.map((item) => [item.titulo, item.icone]), [[titulo, icone]]);
+    });
+  }
 
   it('indexa todos os projetos preservando slug health-sec, deep-link e estudo de caso', () => {
     const indice = criarIndicePaleta();

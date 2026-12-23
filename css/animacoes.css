@@ -81,29 +81,41 @@ html.arcade h1, html.arcade h2 { text-shadow: 0 0 14px rgba(157, 120, 255, 0.7);
 @keyframes vt-sai { to { opacity: 0; } }
 @keyframes vt-entra { from { opacity: 0; transform: translateY(8px); } }
 
-/* =========================================================
-   Movimento reduzido: vale quando o sistema pede menos
-   animação ou quando a pessoa escolhe pelo botão do topo.
-   A coreografia vira um aparecer único, sem deslocamento;
-   saem os movimentos contínuos e o campo que segue o cursor.
-   ========================================================= */
+/* Tab revela o grupo permanentemente. Reativar o ambiente não repete a abertura. */
+html:has(:focus-visible) { scroll-behavior: auto; }
+.hero-grade > div:focus-within { opacity: 1 !important; translate: none !important; }
+.js .sem-entrada, .js .sem-entrada img,
+.js.topo-concluido :is(.hero-nome .linha > span, [data-entrada], .foto-moldura, .hero-foto img) {
+    animation: none !important; opacity: 1; clip-path: none; transform: none;
+}
+.js .revelar-midia.sem-entrada { clip-path: none; }
+.projeto-capa .capa-acao:focus-visible { outline-offset: -4px; }
+dialog[open]:has(:focus-visible), dialog[open]:has(:focus-visible)::backdrop {
+    animation-duration: 0s !important;
+}
+
+/* Movimento reduzido inclui os cursores e as entradas ainda aguardando fontes. */
 html[data-movimento="reduzido"] { scroll-behavior: auto; }
-html[data-movimento="reduzido"].js.pronto .hero-nome .linha > span,
-html[data-movimento="reduzido"].js.pronto [data-entrada],
-html[data-movimento="reduzido"].js.pronto .hero-foto .foto-moldura { animation: aparece 400ms ease both; }
-html[data-movimento="reduzido"].js.pronto .hero-foto img,
-html[data-movimento="reduzido"].js .revelar-midia.visivel img { animation: none; }
-html[data-movimento="reduzido"].js .revelar-midia.visivel { animation: aparece 400ms ease backwards; }
-html[data-movimento="reduzido"] .entrada { animation-name: aparece; }
+html[data-movimento="reduzido"] *,
+html[data-movimento="reduzido"] *::before,
+html[data-movimento="reduzido"] *::after,
+html[data-movimento="reduzido"] dialog::backdrop {
+    animation: none !important; transition: none !important;
+}
+html[data-movimento="reduzido"].js :is(.hero-nome .linha > span, [data-entrada], .foto-moldura, .revelar-midia) {
+    opacity: 1; transform: none; clip-path: none;
+}
 html[data-movimento="reduzido"] .faixa-trilho { animation: none; transform: none !important; flex-wrap: wrap; width: auto; justify-content: center; row-gap: 0.5rem; }
 html[data-movimento="reduzido"] .faixa-trilho .copia,
 html[data-movimento="reduzido"] .faixa-trilho.reverso,
 html[data-movimento="reduzido"] .aurora-cursor,
 html[data-movimento="reduzido"] .onda,
 html[data-movimento="reduzido"] .botao-primario::after { display: none; }
-html[data-movimento="reduzido"] .aurora i,
-html[data-movimento="reduzido"] .selo-flutuante > span { animation: none; }
-html[data-movimento="reduzido"] .dividido .palavra > span { transform: none; transition: none; }
-html[data-movimento="reduzido"] .projeto-capa img { transform: none !important; }
-html[data-movimento="reduzido"]::view-transition-old(root),
-html[data-movimento="reduzido"]::view-transition-new(root) { animation: none; }
+html[data-movimento="reduzido"].js .dividido .palavra > span,
+html[data-movimento="reduzido"] :is(button:active, .botao:active, .marca-logo, .projeto-capa img, a .icone) {
+    transform: none !important;
+}
+html[data-movimento="reduzido"]::view-transition-group(*),
+html[data-movimento="reduzido"]::view-transition-old(*),
+html[data-movimento="reduzido"]::view-transition-new(*) { animation: none !important; }
+html[data-movimento="reduzido"]::view-transition-old(*) { display: none; }

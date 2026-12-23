@@ -28,13 +28,14 @@ export function iniciarFotoViva() {
   );
 
   foto.addEventListener('pointermove', (evento) => {
+    if (estaReduzido() || evento.pointerType === 'touch') return;
     const r = foto.getBoundingClientRect();
     const px = (evento.clientX - r.left) / r.width;
     const py = (evento.clientY - r.top) / r.height;
     moldura.style.setProperty('--gx', `${px * 100}%`);
     moldura.style.setProperty('--gy', `${py * 100}%`);
     moldura.classList.add('ativa');
-    if (!estaReduzido()) inclinar({ rx: (0.5 - py) * 12, ry: (px - 0.5) * 14 });
+    inclinar({ rx: (0.5 - py) * 12, ry: (px - 0.5) * 14 });
   });
   foto.addEventListener('pointerleave', () => {
     moldura.classList.remove('ativa');
@@ -53,7 +54,7 @@ export function iniciarFotoViva() {
   }));
 
   hero.addEventListener('pointermove', (evento) => {
-    if (estaReduzido()) return;
+    if (estaReduzido() || evento.pointerType === 'touch') return;
     const r = hero.getBoundingClientRect();
     const nx = (evento.clientX - r.left) / r.width - 0.5;
     const ny = (evento.clientY - r.top) / r.height - 0.5;
@@ -102,6 +103,7 @@ export function iniciarCartoesVivos() {
   document.addEventListener(
     'pointermove',
     (evento) => {
+      if (estaReduzido() || evento.pointerType === 'touch') return;
       const cert = evento.target.closest?.('.cert');
       if (cert) {
         const r = cert.getBoundingClientRect();
@@ -120,7 +122,7 @@ export function iniciarCartoesVivos() {
       capa.style.setProperty('--gy', `${py * 100}%`);
       capa.classList.add('ativa');
       ativo = capa;
-      if (!estaReduzido()) molaDe(capa)({ rx: (0.5 - py) * 7, ry: (px - 0.5) * 9 });
+      molaDe(capa)({ rx: (0.5 - py) * 7, ry: (px - 0.5) * 9 });
     },
     { passive: true },
   );
@@ -150,7 +152,7 @@ export function iniciarBotoesMagneticos() {
     );
 
     botao.addEventListener('pointermove', (evento) => {
-      if (estaReduzido()) return;
+      if (estaReduzido() || evento.pointerType === 'touch') return;
       const r = botao.getBoundingClientRect();
       const cx = r.left - x + r.width / 2;
       const cy = r.top - y + r.height / 2;
@@ -188,8 +190,12 @@ export function iniciarOndasDeClique() {
  * @returns {void}
  */
 export function iniciarLimpezaAoReduzir() {
-  const limpar = () => {
+  document.addEventListener('mudancamovimento', () => {
+    if (!estaReduzido()) return;
+    document.querySelectorAll('.onda').forEach((onda) => onda.remove());
+    document.querySelector('.aurora-cursor')?.classList.remove('ativa');
     document.querySelectorAll('.foto-moldura, .projeto-capa, .capa-tipografica').forEach((elemento) => {
+      elemento.classList.remove('ativa');
       elemento.style.transform = '';
     });
     document
@@ -199,14 +205,5 @@ export function iniciarLimpezaAoReduzir() {
       });
     const texto = document.querySelector('.hero-grade > div:first-child');
     if (texto) texto.style.opacity = '';
-  };
-
-  new MutationObserver(() => {
-    if (!estaReduzido()) return;
-    limpar();
-    setTimeout(limpar, 800);
-  }).observe(document.documentElement, {
-    attributes: true,
-    attributeFilter: ['data-movimento'],
   });
 }

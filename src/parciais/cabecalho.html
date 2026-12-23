@@ -9,6 +9,12 @@
             </a>
             <nav class="navegacao" aria-label="Principal">
                 <ul class="menu" id="menu">
+                    <li class="movimento-menu">
+                        <button type="button" class="acao-movimento">
+                            <svg class="icone" aria-hidden="true"><use href="#i-pausar"></use></svg>
+                            <span>Reduzir animações</span>
+                        </button>
+                    </li>
                     <li><a href="index.html"{{ATIVO_INICIO}}>Início</a></li>
                     <li><a href="portfolio.html"{{ATIVO_PORTFOLIO}}>Projetos</a></li>
                     <li><a href="certificados.html"{{ATIVO_CERTIFICADOS}}>Certificados</a></li>
@@ -27,8 +33,9 @@
                             <svg class="icone icone-lua" aria-hidden="true"><use href="#i-lua"></use></svg>
                         </span>
                     </button>
-                    <button type="button" class="botao-icone" id="botao-movimento" aria-pressed="true" aria-label="Reduzir animações" data-dica="Reduzir animações (A)">
-                        <svg class="icone" aria-hidden="true"><use href="#i-brilho"></use></svg>
+                    <button type="button" class="botao-icone acao-movimento" id="botao-movimento" aria-label="Reduzir animações" aria-keyshortcuts="A" data-dica="Reduzir animações (A)">
+                        <svg class="icone" aria-hidden="true"><use href="#i-pausar"></use></svg>
+                        <span>Reduzir animações</span>
                     </button>
                     <button type="button" class="botao-icone" id="falar" aria-pressed="false" aria-label="Ler a página em voz alta" data-dica="Ouvir a página">
                         <svg class="icone" aria-hidden="true"><use href="#i-som"></use></svg>

@@ -98,7 +98,7 @@ test.describe('Caracterização do portfólio atual (F5, RNF03, RNF06)', () => {
     await page.getByRole('button', { name: 'Reduzir animações' }).click();
 
     await expect(raiz).toHaveAttribute('data-movimento', 'reduzido');
-    await expect(page.getByRole('button', { name: 'Ativar todas as animações' })).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.getByRole('button', { name: 'Ativar todas as animações' })).not.toHaveAttribute('aria-pressed');
     await expect.poll(() => page.evaluate(() => globalThis.localStorage.getItem('movimento'))).toBe('reduzido');
 
     await monitor.verificarSemErros();
@@ -107,12 +107,63 @@ test.describe('Caracterização do portfólio atual (F5, RNF03, RNF06)', () => {
 
     await page.keyboard.press('A');
     await expect(raiz).toHaveAttribute('data-movimento', 'completo');
-    await expect(page.getByRole('button', { name: 'Reduzir animações' })).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByRole('button', { name: 'Reduzir animações' })).not.toHaveAttribute('aria-pressed');
     await expect.poll(() => page.evaluate(() => globalThis.localStorage.getItem('movimento'))).toBe('completo');
 
     await monitor.verificarSemErros();
     await page.reload({ waitUntil: 'domcontentloaded' });
     await expect(raiz).toHaveAttribute('data-movimento', 'completo');
+  });
+
+  for (const [sistema, inicial, escolha] of [
+    ['reduce', 'reduzido', 'completo'],
+    ['no-preference', 'completo', 'reduzido'],
+  ]) {
+    test(`movimento segue ${sistema} até a escolha explícita de ${escolha}`, async ({ page, monitor }) => {
+      const raiz = page.locator('html');
+      const salvo = () => page.evaluate(() => globalThis.localStorage.getItem('movimento'));
+      const outro = sistema === 'reduce' ? 'no-preference' : 'reduce';
+      await page.emulateMedia({ reducedMotion: sistema });
+      await page.goto('/');
+      await expect(raiz).toHaveAttribute('data-movimento', inicial);
+      expect(await salvo()).toBeNull();
+      await page.emulateMedia({ reducedMotion: outro });
+      await expect.soft(raiz).toHaveAttribute('data-movimento', escolha);
+      await page.emulateMedia({ reducedMotion: sistema });
+      await expect(raiz).toHaveAttribute('data-movimento', inicial);
+      expect(await salvo()).toBeNull();
+
+      for (const modo of [escolha, inicial, escolha, inicial, escolha]) {
+        await page.keyboard.press('a');
+        expect(await raiz.getAttribute('data-movimento')).toBe(modo);
+        expect(await salvo()).toBe(modo);
+      }
+      await monitor.verificarSemErros();
+      await page.reload();
+      await expect(raiz).toHaveAttribute('data-movimento', escolha);
+      await page.emulateMedia({ reducedMotion: outro });
+      await page.emulateMedia({ reducedMotion: sistema });
+      await expect(raiz).toHaveAttribute('data-movimento', escolha);
+      expect(await salvo()).toBe(escolha);
+    });
+  }
+
+  test('movimento permanece operável quando o navegador bloqueia o armazenamento', async ({ page }) => {
+    await page.addInitScript(() => {
+      for (const chave of ['localStorage', 'sessionStorage']) {
+        Object.defineProperty(globalThis, chave, {
+          get() { throw new globalThis.DOMException('Armazenamento bloqueado', 'SecurityError'); },
+        });
+      }
+    });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    const raiz = page.locator('html');
+    expect(await raiz.getAttribute('data-movimento')).toBe('reduzido');
+    await page.keyboard.press('a');
+    expect(await raiz.getAttribute('data-movimento')).toBe('completo');
+    await page.reload();
+    expect(await raiz.getAttribute('data-movimento')).toBe('reduzido');
   });
 
   test('filtra projetos por busca, área, papel e demo sincronizando e restaurando pela URL', async ({ page, monitor }) => {

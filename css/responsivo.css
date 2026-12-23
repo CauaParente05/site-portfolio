@@ -30,25 +30,42 @@
     .cert-horas { display: none; }
 }
 
-@media (max-width: 820px) {
+/* A navegação também precisa recolher quando só o texto é ampliado. */
+.cabecalho { container: topo / inline-size; }
+html.menu-aberto { overflow: hidden; }
+@container topo (width < 68rem) {
     .botao-menu { display: grid; }
     .menu {
-        position: absolute; top: 100%; left: 0; right: 0; height: calc(100dvh - var(--header-h));
-        flex-direction: column; gap: 0; padding: 1rem var(--margem) 2rem; overflow-y: auto;
+        position: absolute; top: 100%; left: 0; right: 0; height: calc(100dvh - 100%);
+        flex-flow: column nowrap; gap: 0; padding: 1rem var(--margem) 2rem; overflow-y: auto;
         background: var(--fundo); counter-reset: item;
         opacity: 0; visibility: hidden; transform: translateY(-8px);
-        transition: opacity 200ms var(--ease-out), transform 250ms var(--ease-out), visibility 0s linear 250ms;
+        /* A consulta de largura pode mudar no primeiro quadro. O menu fechado
+           precisa sair imediatamente da ordem de foco e do alcance do toque. */
+        pointer-events: none;
     }
-    .menu.aberto { opacity: 1; visibility: visible; transform: none; transition: opacity 200ms var(--ease-out), transform 250ms var(--ease-out), visibility 0s; }
+    .menu.aberto {
+        opacity: 1; visibility: visible; transform: none; pointer-events: auto;
+        transition: opacity 200ms var(--ease-out), transform 250ms var(--ease-out);
+    }
+    .menu:has(:focus-visible) { transition: none; }
+    .movimento-menu { display: block; }
+    .movimento-menu button {
+        background: var(--superficie); border: 1px solid var(--linha-forte);
+        font-size: 1rem; max-width: 100%; overflow-wrap: anywhere;
+    }
+    #botao-movimento { width: 44px; }
+    #botao-movimento span { display: none; }
+    .menu-aberto #botao-movimento { visibility: hidden; }
+    .cabecalho .botoes .botao-icone { min-width: 44px; min-height: 44px; }
     .menu a {
         display: flex; justify-content: space-between; align-items: baseline;
         padding: 1rem 0; border-bottom: 1px solid var(--linha);
-        font-size: 2rem; letter-spacing: -0.04em; color: var(--texto);
+        font-size: min(2rem, 8vw); letter-spacing: -0.04em; color: var(--texto);
     }
     .menu a::after { counter-increment: item; content: '0' counter(item); font-family: var(--fonte-mono); font-size: 0.72rem; letter-spacing: 0; color: var(--texto-fraco); }
     .menu a[aria-current="page"]::before { display: none; }
     .menu a[aria-current="page"] { color: var(--acento-texto); }
-    html.menu-aberto { overflow: hidden; }
     .botoes { border-left: 0; padding-left: 0; }
 }
 

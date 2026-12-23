@@ -1,12 +1,10 @@
 /**
  * Animações de entrada e rolagem: títulos palavra por palavra, rótulos
- * decodificados, digitação no hero e ficha `whoami`, faixas de tecnologias,
+ * decodificados, digitação no hero e ficha `whoami`,
  * contadores numéricos e revelação das capas em destaque.
  */
 
 import { estaReduzido } from './animacoes-ambiente.js';
-
-const esperar = (ms) => new Promise((resolver) => setTimeout(resolver, ms));
 
 function dividirEmPalavras(titulo) {
   const textoCompleto = titulo.textContent.replace(/\s+/g, ' ').trim();
@@ -100,6 +98,13 @@ export function iniciarRotulosDecodificados() {
 
         const { visual, final } = entrada.target.decodificar;
         let quadro = 0;
+        let temporizador;
+        const concluir = () => {
+          clearTimeout(temporizador);
+          visual.textContent = final;
+          document.removeEventListener('mudancamovimento', concluir);
+        };
+        document.addEventListener('mudancamovimento', concluir);
         const total = 18;
         const passo = () => {
           quadro += 1;
@@ -111,8 +116,8 @@ export function iniciarRotulosDecodificados() {
                 : simbolos[Math.floor(Math.random() * simbolos.length)],
             )
             .join('');
-          if (quadro < total) setTimeout(passo, 32);
-          else visual.textContent = final;
+          if (quadro < total) temporizador = setTimeout(passo, 32);
+          else concluir();
         };
         passo();
       });
@@ -159,22 +164,7 @@ export function iniciarFrasesDigitadas() {
   let apagando = true;
   let temporizador = null;
 
-  const cancelar = () => {
-    if (temporizador !== null) {
-      clearTimeout(temporizador);
-      temporizador = null;
-    }
-  };
-
   const passo = () => {
-    if (estaReduzido()) {
-      cancelar();
-      indice = 0;
-      letra = frases[0].length;
-      apagando = true;
-      digitado.textContent = frases[0];
-      return;
-    }
     const frase = frases[indice];
     letra += apagando ? -1 : 1;
     digitado.textContent = frase.slice(0, letra);
@@ -192,7 +182,8 @@ export function iniciarFrasesDigitadas() {
 
   const sincronizarMovimento = () => {
     if (estaReduzido()) {
-      cancelar();
+      clearTimeout(temporizador);
+      temporizador = null;
       indice = 0;
       letra = frases[0].length;
       apagando = true;
@@ -202,11 +193,7 @@ export function iniciarFrasesDigitadas() {
     }
   };
 
-  // Reage imediatamente à alternância do modo de movimento reduzido (RNF02).
-  new MutationObserver(sincronizarMovimento).observe(document.documentElement, {
-    attributes: true,
-    attributeFilter: ['data-movimento'],
-  });
+  document.addEventListener('mudancamovimento', sincronizarMovimento);
   sincronizarMovimento();
 }
 
@@ -226,100 +213,35 @@ export async function iniciarFichaDigitada() {
     return { dd, texto, visivel: dd.lastChild };
   });
 
-  await esperar(1300);
-  for (const { dd, texto, visivel } of alvos) {
-    dd.classList.add('digitando-agora');
-    for (const letra of texto) {
-      visivel.textContent += letra;
-      await esperar(estaReduzido() ? 0 : 18 + Math.random() * 28);
-    }
-    dd.classList.remove('digitando-agora');
-    await esperar(120);
-  }
-}
-
-/**
- * Move continuamente as faixas de tecnologias `.faixa` reagindo à velocidade
- * e direção da rolagem, pausando no hover e no modo reduzido.
- *
- * @returns {void}
- */
-export function iniciarFaixasVivas() {
-  const faixa = document.querySelector('.faixa');
-  if (!faixa) return;
-
-  const trilhos = [...faixa.querySelectorAll('.faixa-trilho')];
-  faixa.classList.add('viva');
-  const posicoes = trilhos.map(() => 0);
-  let larguras = [];
-  let visivel = true;
-  let rodando = false;
-  let ultimoY = window.scrollY;
-  let ultimoT = performance.now();
-  let impulso = 0;
-  let sentido = 1;
-  let fator = 1;
-  let fatorAlvo = 1;
-
-  const medir = () => {
-    larguras = trilhos.map((trilho) => trilho.scrollWidth / 2);
-  };
-  medir();
-  document.fonts?.ready.then(medir);
-  window.addEventListener('resize', medir);
-  faixa.addEventListener('pointerenter', () => {
-    fatorAlvo = 0;
-  });
-  faixa.addEventListener('pointerleave', () => {
-    fatorAlvo = 1;
-  });
-
-  function quadro(agora) {
-    if (!visivel || estaReduzido()) {
-      rodando = false;
-      if (estaReduzido()) {
-        trilhos.forEach((trilho) => {
-          trilho.style.transform = '';
-        });
+  return new Promise((resolver) => {
+    let indice = 0;
+    let letra = 0;
+    let temporizador;
+    const concluir = () => {
+      clearTimeout(temporizador);
+      document.removeEventListener('mudancamovimento', concluir);
+      for (const { dd, texto, visivel } of alvos) {
+        dd.classList.remove('digitando-agora');
+        visivel.textContent = texto;
       }
-      return;
-    }
-
-    const dt = Math.min(64, agora - ultimoT) / 1000;
-    ultimoT = agora;
-    const dy = window.scrollY - ultimoY;
-    ultimoY = window.scrollY;
-    if (dy) sentido = dy > 0 ? 1 : -1;
-
-    impulso += (Math.min(Math.abs(dy) / Math.max(dt, 0.001), 3000) * 0.35 - impulso) * 0.08;
-    fator += (fatorAlvo - fator) * 0.08;
-
-    trilhos.forEach((trilho, indice) => {
-      const base = indice === 0 ? 40 : 28;
-      const direcao = (trilho.classList.contains('reverso') ? -1 : 1) * sentido;
-      posicoes[indice] -= (base + impulso) * fator * direcao * dt;
-      const largura = larguras[indice] || 1;
-      posicoes[indice] = ((posicoes[indice] % largura) - largura) % largura;
-      trilho.style.transform = `translate3d(${posicoes[indice]}px, 0, 0)`;
-    });
-    requestAnimationFrame(quadro);
-  }
-
-  function iniciar() {
-    if (rodando || !visivel || estaReduzido()) return;
-    rodando = true;
-    ultimoT = performance.now();
-    ultimoY = window.scrollY;
-    requestAnimationFrame(quadro);
-  }
-
-  new IntersectionObserver(([entrada]) => {
-    visivel = entrada.isIntersecting;
-    iniciar();
-  }).observe(faixa);
-  new MutationObserver(iniciar).observe(document.documentElement, {
-    attributes: true,
-    attributeFilter: ['data-movimento'],
+      resolver();
+    };
+    const passo = () => {
+      const { dd, texto, visivel } = alvos[indice];
+      dd.classList.add('digitando-agora');
+      visivel.textContent = texto.slice(0, ++letra);
+      if (letra < texto.length) {
+        temporizador = setTimeout(passo, 18 + Math.random() * 28);
+        return;
+      }
+      dd.classList.remove('digitando-agora');
+      letra = 0;
+      indice++;
+      if (indice === alvos.length) concluir();
+      else temporizador = setTimeout(passo, 120);
+    };
+    document.addEventListener('mudancamovimento', concluir);
+    temporizador = setTimeout(passo, 1300);
   });
 }
 
@@ -345,12 +267,20 @@ export function iniciarContadores() {
 
         const inicio = performance.now();
         const duracao = 1400;
-        const quadro = (agora) => {
-          const t = Math.min(1, (agora - inicio) / duracao);
-          elemento.textContent = String(Math.round(alvo * (1 - Math.pow(1 - t, 4))));
-          if (t < 1) requestAnimationFrame(quadro);
+        let pendente;
+        const concluir = () => {
+          cancelAnimationFrame(pendente);
+          elemento.textContent = String(alvo);
+          document.removeEventListener('mudancamovimento', concluir);
         };
-        requestAnimationFrame(quadro);
+        const quadro = (agora) => {
+          const t = Math.max(0, (agora - inicio) / duracao);
+          if (t >= 1) return concluir();
+          elemento.textContent = String(Math.round(alvo * (1 - Math.pow(1 - t, 4))));
+          pendente = requestAnimationFrame(quadro);
+        };
+        document.addEventListener('mudancamovimento', concluir);
+        pendente = requestAnimationFrame(quadro);
       });
     },
     { threshold: 0.6 },
@@ -378,7 +308,9 @@ export function iniciarCapasReveladas() {
     (entradas) => {
       entradas.forEach((entrada) => {
         if (!entrada.isIntersecting) return;
-        entrada.target.querySelector('.revelar-midia')?.classList.add('visivel');
+        const capa = entrada.target.querySelector('.revelar-midia');
+        if (estaReduzido()) capa?.classList.add('sem-entrada');
+        capa?.classList.add('visivel');
         observador.unobserve(entrada.target);
       });
     },

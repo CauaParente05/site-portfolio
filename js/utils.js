@@ -28,6 +28,18 @@ const REGEX_DATA_AAAAMM = /^(\d{4})-(\d{2})$/;
 const REGEX_DATA_AAAAMMDD = /^(\d{4})-(\d{2})-(\d{2})$/;
 const REGEX_DIACRITICOS = /[\u0300-\u036f]/g;
 
+/**
+ * Define a próxima ação de movimento para o cabeçalho e a paleta (RF-03).
+ *
+ * @param {string} modo Preferência efetiva, completo ou reduzido.
+ * @returns {{ titulo: string, icone: string }} Nome do comando e símbolo do sprite.
+ */
+export function acaoMovimento(modo) {
+  return modo === 'reduzido'
+    ? { titulo: 'Ativar todas as animações', icone: 'i-play' }
+    : { titulo: 'Reduzir animações', icone: 'i-pausar' };
+}
+
 function contemCaractereControle(texto) {
   for (let indice = 0; indice < texto.length; indice += 1) {
     const codigo = texto.charCodeAt(indice);
