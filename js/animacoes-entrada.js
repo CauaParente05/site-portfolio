@@ -1,6 +1,6 @@
 /**
  * Animações de entrada e rolagem: títulos palavra por palavra, rótulos
- * decodificados, digitação no hero e ficha `whoami`,
+ * decodificados, digitação da ficha `whoami`,
  * contadores numéricos e revelação das capas em destaque.
  */
 
@@ -83,7 +83,7 @@ export function iniciarTitulosAnimados() {
 }
 
 /**
- * Aplica o efeito de decodificação de caracteres nos rótulos de seção e migalhas.
+ * Aplica o efeito de decodificação de caracteres nas migalhas.
  *
  * @returns {void}
  */
@@ -125,7 +125,7 @@ export function iniciarRotulosDecodificados() {
     { threshold: 1 },
   );
 
-  document.querySelectorAll('.rotulo, .migalhas > p').forEach((elemento) => {
+  document.querySelectorAll('.migalhas > p').forEach((elemento) => {
     const no = [...elemento.childNodes]
       .reverse()
       .find((item) => item.nodeType === Node.TEXT_NODE && item.textContent.trim());
@@ -142,63 +142,7 @@ export function iniciarRotulosDecodificados() {
 }
 
 /**
- * Alterna as frases digitadas no metadado do hero (`#digitado`).
- *
- * @returns {void}
- */
-export function iniciarFrasesDigitadas() {
-  const digitado = document.getElementById('digitado');
-  if (!digitado?.dataset.frases) return;
-
-  let frases;
-  try {
-    frases = JSON.parse(digitado.dataset.frases);
-  } catch {
-    // Atributo data-frases malformado mantém o texto estático inicial.
-    return;
-  }
-  if (!Array.isArray(frases) || frases.length === 0) return;
-
-  let indice = 0;
-  let letra = frases[0].length;
-  let apagando = true;
-  let temporizador = null;
-
-  const passo = () => {
-    const frase = frases[indice];
-    letra += apagando ? -1 : 1;
-    digitado.textContent = frase.slice(0, letra);
-    let intervalo = apagando ? 30 : 65;
-    if (!apagando && letra === frase.length) {
-      apagando = true;
-      intervalo = 2200;
-    } else if (apagando && letra === 0) {
-      apagando = false;
-      indice = (indice + 1) % frases.length;
-      intervalo = 350;
-    }
-    temporizador = setTimeout(passo, intervalo);
-  };
-
-  const sincronizarMovimento = () => {
-    if (estaReduzido()) {
-      clearTimeout(temporizador);
-      temporizador = null;
-      indice = 0;
-      letra = frases[0].length;
-      apagando = true;
-      digitado.textContent = frases[0];
-    } else if (temporizador === null) {
-      temporizador = setTimeout(passo, 2600);
-    }
-  };
-
-  document.addEventListener('mudancamovimento', sincronizarMovimento);
-  sincronizarMovimento();
-}
-
-/**
- * Digita progressivamente os campos da ficha `whoami` após a entrada do hero.
+ * Digita progressivamente os campos da ficha `whoami` em Sobre mim.
  *
  * @returns {Promise<void>} Promessa concluída ao término da digitação.
  */
@@ -208,7 +152,7 @@ export async function iniciarFichaDigitada() {
 
   const alvos = valores.map((dd) => {
     const texto = dd.textContent;
-    dd.innerHTML = '<span class="sr-only"></span><span aria-hidden="true"></span>';
+    dd.innerHTML = '<span class="ficha-valor"></span><span aria-hidden="true"></span>';
     dd.firstChild.textContent = texto;
     return { dd, texto, visivel: dd.lastChild };
   });

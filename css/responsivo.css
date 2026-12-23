@@ -15,16 +15,29 @@
     @container (width < 44rem) {
         .filtros { position: static; }
     }
+    #certificados-destaque, .contato .container { container-type: inline-size; }
+    @container (width < 48rem) {
+        #certificados-destaque .cert { grid-template-columns: minmax(0, 1fr) auto; gap: 0.75rem 1rem; overflow-wrap: anywhere; }
+        #certificados-destaque .cert-corpo { grid-column: 1 / -1; grid-row: 2; }
+        #certificados-destaque .cert-acao { grid-column: 1 / -1; justify-self: start; }
+        #certificados-destaque .cert-horas { display: block; grid-column: 2; grid-row: 1; }
+        .contato-lista { grid-template-columns: minmax(0, 1fr); }
+        .contato .contato-lista li a { padding: 1.1rem 0; border-left: 0; }
+    }
+    @container (width < 20rem) {
+        .contato-lista a { flex-wrap: wrap; gap: 0.5rem; overflow-wrap: anywhere; }
+        .contato-lista small { width: 100%; }
+    }
 }
 
 @media (max-width: 980px) {
-    .hero-grade { grid-template-columns: 1fr; align-items: start; }
-    .hero-foto { width: min(340px, 70%); }
+    .hero-grade { grid-template-columns: minmax(0, 1fr) 28%; gap: 1.5rem; }
+    .hero-grade .selo-disponibilidade { grid-template-columns: auto minmax(0, 1fr); }
+    .hero-grade .selo-disponibilidade-local { grid-column: 2; }
+    .hero-grade .selo-disponibilidade-local::before { content: none; }
     .ficha { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .destaque { grid-template-columns: 1fr; gap: 1.5rem; }
-    .destaque .destaque-midia, .destaque:nth-child(even) .destaque-midia,
-    .destaque .destaque-info, .destaque:nth-child(even) .destaque-info { grid-column: 1; grid-row: auto; }
-    .destaque-info { max-width: 60ch; }
+    .destaque { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; gap: 1.5rem; }
+    .destaque-midia, .lista-destaques > li:nth-child(even) .destaque-midia { grid-column: 1; grid-row: auto; }
     .bio-layout { grid-template-columns: 1fr; }
     .cert { grid-template-columns: 7.5rem minmax(0, 1fr) auto; }
     .cert-horas { display: none; }
@@ -71,7 +84,11 @@ html.menu-aberto { overflow: hidden; }
 
 @media (max-width: 760px) {
     :root { --header-h: 60px; }
-    .cabeca-secao { grid-template-columns: 1fr; }
+    .hero-grade { grid-template-columns: minmax(0, 1fr); }
+    .cabecalho:not(.rolado) ~ main:has(.hero) ~ .toast { bottom: 18vh; }
+    .hero-foto .foto-moldura { aspect-ratio: 11 / 8; max-height: 22rem; }
+    .hero-grade .selo-disponibilidade { font-size: 0.875rem; }
+    .destaque .tags .tag-link { min-height: 44px; }
     .numeros ul, .numeros.tres ul { grid-template-columns: 1fr 1fr; }
     .numeros li { padding: 1.5rem 0 1.5rem 1.25rem; }
     .numeros li:nth-child(odd) { border-left: 0; padding-left: 0; }
@@ -83,8 +100,6 @@ html.menu-aberto { overflow: hidden; }
     .cert-corpo { grid-column: 1 / -1; grid-row: 2; }
     .cert-acao { grid-column: 1 / -1; justify-self: start; }
     .cert-horas { display: block; grid-column: 2; grid-row: 1; }
-    .contato-lista { grid-template-columns: 1fr; }
-    .contato-lista li a { padding: 1.1rem 0 !important; border-left: 0 !important; }
     .rodape-topo { flex-direction: column; align-items: flex-start; }
     .rodape-dica { display: none; }
     .filtros { position: static; }
@@ -94,11 +109,7 @@ html.menu-aberto { overflow: hidden; }
 }
 
 @media (max-width: 560px) {
-    .hero-ficha { grid-template-columns: 1fr; }
-    .hero-meta { grid-template-columns: 1fr; gap: 0.4rem; }
-    .hero-meta p:last-child { display: none; }
-    .selo-flutuante.s1 { left: -10px; }
-    .selo-flutuante.s3 { left: -8px; }
+    .bio-ficha { grid-template-columns: minmax(0, 1fr); }
     .marca-texto { font-size: 0.9rem; }
 }
 

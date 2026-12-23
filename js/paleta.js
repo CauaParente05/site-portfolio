@@ -336,7 +336,7 @@ export function abrirPaleta(gatilho = null) {
 
   acoesRegistradas.fecharMenu?.();
   document.querySelectorAll('dialog[open]').forEach((outro) => {
-    if (outro !== dialogo) outro.close();
+    if (outro !== dialogo) outro.close('interrompido');
   });
 
   entradaEl.value = '';

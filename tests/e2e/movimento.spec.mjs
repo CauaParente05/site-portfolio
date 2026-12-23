@@ -15,7 +15,7 @@ async function cameraLenta(page) {
   await sessao.send('Animation.setPlaybackRate', { playbackRate: 0.05 });
 }
 
-test('aviso do sistema identifica a ação de retomada', async ({ page }) => {
+test('aviso do sistema identifica a ação de retomada sem cobrir o primeiro título', async ({ page, isMobile }) => {
   await congelarRelogio(page);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
@@ -23,6 +23,10 @@ test('aviso do sistema identifica a ação de retomada', async ({ page }) => {
   const aviso = page.locator('.toast');
   expect.soft(await aviso.textContent()).toContain(ATIVAR);
   expect(await aviso.locator('use').getAttribute('href')).toBe('#i-play');
+  const caixa = await aviso.boundingBox();
+  const titulo = await page.locator(isMobile ? '#titulo-destaques' : '#destaques h3').first().boundingBox();
+  expect(caixa.y >= titulo.y + titulo.height || caixa.y + caixa.height <= titulo.y ||
+    caixa.x >= titulo.x + titulo.width || caixa.x + caixa.width <= titulo.x).toBe(true);
 });
 
 test('aviso do sistema não substitui uma escolha rápida', async ({ page }) => {
@@ -250,26 +254,83 @@ for (const tema of ['escuro', 'claro']) {
       expect(await luz.evaluate(e => e.style.translate)).toBe(posicao);
     });
 
-    test('termina ficha e frase, para cursores e retoma um só ciclo', async ({ page }) => {
+    test('Sobre mim termina a ficha, para o cursor e não repete a digitação', async ({ page }) => {
       await congelarRelogio(page);
-      await page.goto('/');
-      const frase = page.locator('#digitado');
-      const inicial = await frase.textContent();
+      await page.goto('/biografia.html');
       const ficha = page.locator('.ficha dd [aria-hidden]');
-      const valores = await page.locator('.ficha dd .sr-only').allTextContents();
-      await page.clock.runFor(2640);
-      expect(await frase.textContent()).not.toBe(inicial);
+      const valores = await page.locator('.ficha dd .ficha-valor').allTextContents();
+      const inicioHistoria = async () => (await page.locator('.bio-texto').boundingBox()).y;
+      const antes = await inicioHistoria();
+      expect(valores).toEqual(['Olinda, PE', 'Ciência da Computação', 'back-end · sistemas · jogos', 'MySQL · redes · finlandês']);
+      await page.clock.runFor(1450);
+      expect(await page.locator('.digitando-agora').count()).toBe(1);
+      expect(await ficha.first().textContent()).not.toBe('');
       expect(await ficha.allTextContents()).not.toEqual(valores);
       await page.keyboard.press('a');
       expect.soft(await ficha.allTextContents()).toEqual(valores);
-      expect(await frase.textContent()).toBe(inicial);
+      expect.soft(await inicioHistoria()).toBe(antes);
       expect.soft(await page.locator('.digitando-agora').count()).toBe(0);
       expect.soft(await page.evaluate(() => globalThis.document.getAnimations()
         .filter(a => a.playState === 'running').map(a => a.animationName || a.transitionProperty))).toEqual([]);
       for (const tecla of ['a', 'a', 'a']) await page.keyboard.press(tecla);
       await page.clock.runFor(2601);
-      expect(await frase.textContent()).toBe(inicial.slice(0, -1));
       expect(await ficha.allTextContents()).toEqual(valores);
+      await page.keyboard.press('a');
+      await page.reload();
+      expect(await page.locator('.ficha dd').allTextContents()).toEqual(valores);
+      expect(await page.locator('.digitando-agora').count()).toBe(0);
     });
+
+    test('Ferramentas retoma um só ciclo por trilho e a frase rotativa não volta', async ({ page }) => {
+      await congelarRelogio(page);
+      await page.goto('/');
+      const faixa = page.locator('[aria-labelledby="titulo-stack"] .faixa');
+      expect(await faixa.count()).toBe(1);
+      await expect(faixa).toHaveAttribute('aria-hidden', 'true');
+      await faixa.evaluate(e => e.scrollIntoView({ behavior: 'instant', block: 'center' }));
+      await expect(faixa).toBeInViewport();
+      await page.clock.runFor(64);
+      const trilhos = faixa.locator('.faixa-trilho');
+      const posicoes = () => trilhos.evaluateAll(lista => lista.map(t => globalThis.getComputedStyle(t).transform));
+      const antes = await posicoes();
+      await page.clock.runFor(64);
+      expect((await posicoes()).filter((valor, i) => valor !== antes[i])).toHaveLength(2);
+      await page.keyboard.press('a');
+      expect(await posicoes()).toEqual(['none', 'none']);
+      await page.clock.runFor(2640);
+      expect(await trilhos.evaluateAll(lista => lista.map(t => t.style.transform))).toEqual(['', '']);
+      for (const tecla of ['a', 'a', 'a']) await page.keyboard.press(tecla);
+      await faixa.evaluate(e => e.scrollIntoView({ behavior: 'instant', block: 'center' }));
+      await expect(faixa).toBeInViewport();
+      await page.clock.runFor(64);
+      await trilhos.evaluateAll(lista => lista.forEach(t => {
+        t.mudancas = 0;
+        new globalThis.MutationObserver(registros => { t.mudancas += registros.length; })
+          .observe(t, { attributes: true, attributeFilter: ['style'] });
+      }));
+      await page.clock.runFor(64);
+      expect(await trilhos.evaluateAll(lista => lista.map(t => t.mudancas))).toEqual([4, 4]);
+      expect(await page.locator('#digitado, .cursor-texto, [data-frases]').count()).toBe(0);
+    });
+
+    for (const [secao, chave, total] of [['destaques', 'total', 21], ['certificados', 'horas', 132]]) {
+      test(`redução durante a contagem em ${secao} fixa o total no mesmo quadro`, async ({ page }) => {
+        await congelarRelogio(page);
+        await page.goto('/');
+        const contador = page.locator(`[aria-labelledby="titulo-${secao}"] [data-numero="${chave}"]`);
+        expect(await contador.count()).toBe(1);
+        await contador.evaluate(e => e.scrollIntoView({ behavior: 'instant', block: 'center' }));
+        await expect(contador).toBeInViewport({ ratio: 1 });
+        await page.clock.runFor(160);
+        const parcial = Number(await contador.textContent());
+        expect(parcial).toBeGreaterThan(0);
+        expect(parcial).toBeLessThan(total);
+        await page.keyboard.press('a');
+        expect(Number(await contador.textContent())).toBe(total);
+        for (const tecla of ['a', 'a', 'a']) await page.keyboard.press(tecla);
+        await page.clock.runFor(1500);
+        expect(Number(await contador.textContent())).toBe(total);
+      });
+    }
   });
 }

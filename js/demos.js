@@ -317,7 +317,9 @@ function criarDialogo() {
     document.body.classList.remove('demo-aberta');
     const aoFechar = callbackAoFechar;
     callbackAoFechar = null;
-    aoFechar?.({ interrompido: Boolean(document.querySelector('dialog[open]')) });
+    // A paleta pode ter fechado antes de este evento chegar.
+    const interrompido = dialogo.returnValue === 'interrompido' || Boolean(document.querySelector('dialog[open]'));
+    aoFechar?.({ interrompido });
   });
 
   abas.addEventListener('click', (evento) => {
@@ -352,6 +354,7 @@ function abrir(projeto) {
       : '';
   abas.hidden = projeto.demos.length < 2;
   document.body.classList.add('demo-aberta');
+  dialogo.returnValue = '';
   if (!dialogo.open) dialogo.showModal();
   mostrar(0);
 }

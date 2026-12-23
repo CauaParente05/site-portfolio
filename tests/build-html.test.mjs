@@ -105,7 +105,7 @@ describe('Injeção de métricas, ano do rodapé e navegação ativa (RN08, RN09
     assert.equal(numeros.horas, 132);
     assert.equal(numeros.emissores, 9);
 
-    assert.ok(indexHtml.includes(`<span data-total-projetos>${numeros.total}</span>`));
+    assert.ok(!indexHtml.includes('data-total-projetos'), 'A ação não deve repetir o total da lista');
     assert.ok(indexHtml.includes(`<strong data-numero="total" data-contar>${numeros.total}</strong>`));
     assert.ok(indexHtml.includes(`<strong data-numero="equipe" data-contar>${numeros.equipe}</strong>`));
     assert.ok(indexHtml.includes(`<strong data-numero="certificados" data-contar>${numeros.certificados}</strong>`));
@@ -123,6 +123,21 @@ describe('Injeção de métricas, ano do rodapé e navegação ativa (RN08, RN09
       );
     }
   });
+
+  for (const [lista, chaves] of [['destaques', ['total', 'equipe']], ['certificados-destaque', ['certificados', 'horas']]]) {
+    it(`mantém os totais dinâmicos junto a #${lista}, inclusive sem JavaScript`, () => {
+      const metricas = calcularTodasMetricas({
+        projetos: [{ emEquipe: true }, {}],
+        certificados: [{ horas: 7.5, cursos: [{}, {}] }],
+      });
+      const html = montarHtmlPaginas({ metricas }).get('index.html');
+      const secao = html.split('</section>').find(trecho => trecho.includes(`id="${lista}"`));
+      const totais = [...secao.matchAll(/data-numero="(\w+)" data-contar>(\d+)</g)];
+      assert.deepEqual(totais.map(([, chave, valor]) => [chave, Number(valor)]),
+        chaves.map(chave => [chave, metricas.numeros[chave]]));
+      assert.equal(html.match(/data-contar/g).length, 4);
+    });
+  }
 
   it('marca aria-current="page" exclusivamente na rota ativa e em nenhuma na 404.html', () => {
     const paginas = montarHtmlPaginas({ diretorioRaiz: DIRETORIO_RAIZ_PROJETO });
@@ -197,6 +212,9 @@ describe('Estilos extras, selo de disponibilidade e página de currículo (F2, R
       diretorioRaiz: DIRETORIO_RAIZ_PROJETO,
       perfil: perfilInativo,
     });
+    const abertura = paginasInativas.get('index.html').split('</section>')[0].split('<main').at(-1);
+    assert.doesNotMatch(abertura, /estágio/i);
+    assert.match(abertura, /sistemas|shell|jogos/i);
     assert.ok(
       !paginasInativas.get('index.html').includes('data-disponibilidade'),
       'index.html não deve renderizar data-disponibilidade quando ativa === false',

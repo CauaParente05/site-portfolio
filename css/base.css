@@ -69,16 +69,6 @@ h1 em, h2 em, h3 em, .rodape-marca em {
 
 .container { width: min(var(--largura), 100% - 2 * var(--margem)); margin-inline: auto; }
 
-/* Rótulo de seção: número + nome, em mono */
-.rotulo {
-    display: flex; align-items: baseline; gap: 0.75rem;
-    margin: 0;
-    font-family: var(--fonte-mono); font-size: 0.75rem; font-weight: 400;
-    text-transform: uppercase; letter-spacing: 0.08em;
-    color: var(--texto-suave);
-}
-.rotulo > span:first-child { color: var(--acento-texto); }
-
 kbd {
     font-family: var(--fonte-mono); font-size: 0.72rem;
     padding: 2px 7px; border-radius: 5px;

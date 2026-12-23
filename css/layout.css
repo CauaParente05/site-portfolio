@@ -142,13 +142,12 @@ main { flex: 1; }
 .secao { padding: clamp(5rem, 11vw, 9rem) 0; }
 
 .cabeca-secao {
-    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 1.5rem 2rem;
-    padding-top: 1.25rem; border-top: 1px solid var(--linha);
-    margin-bottom: clamp(3rem, 6vw, 5rem);
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.25rem 1rem;
+    padding-top: 1.5rem; border-top: 1px solid var(--linha);
+    margin-bottom: 1.5rem;
 }
-.titulo-secao { font-size: var(--tamanho-secao); max-width: 15ch; }
-.texto-secao { color: var(--texto-suave); max-width: 54ch; margin: 1.25rem 0 0; font-size: 1.05rem; }
-.cabeca-secao .link-seta { margin-top: 1.75rem; }
+.titulo-secao { font-size: var(--tamanho-secao); }
+.texto-secao { color: var(--texto-suave); max-width: 60ch; margin: 0 0 2rem; font-size: 1.05rem; }
 
 /* ---------- Topo das páginas internas ---------- */
 .pagina-topo { padding: clamp(3rem, 8vw, 6.5rem) 0 clamp(2.5rem, 5vw, 4rem); }

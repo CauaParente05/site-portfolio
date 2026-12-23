@@ -150,24 +150,28 @@ function criarCard(projeto, nivelTitulo = 'h3', termoAtivo = '') {
 }
 
 // Destaques da página inicial: capa ampla e texto lateral alternando colunas.
-function criarDestaque(projeto, indice, total) {
+function criarDestaque(projeto) {
   const demo = projeto.demos?.[0];
   const idDestaque = slug(projeto.titulo);
-  const formatarNumero = (valor) => String(valor).padStart(2, '0');
+  // RN-02: só incluir resumoDestaque no catálogo após revisão editorial.
+  const resumo = typeof projeto.resumoDestaque === 'string' && projeto.resumoDestaque.trim();
   return `
-        <li class="destaque">
-            <div class="destaque-midia revelar-midia">${demo ? criarCapa(projeto, demo) : criarCapaTipografica(projeto)}</div>
-            <article class="destaque-info" aria-labelledby="dest-${idDestaque}">
-                <span class="destaque-indice" aria-hidden="true"><b>${formatarNumero(indice + 1)}</b> / ${formatarNumero(total)}</span>
-                <div class="projeto-meta">
-                    <span>${escapar(CATEGORIAS[projeto.categoria])}</span>
-                    <span>${escapar(formatarData(projeto.data))}</span>
+        <li>
+            <article class="destaque" aria-labelledby="dest-${idDestaque}">
+                <div class="destaque-cabecalho">
+                    <div class="projeto-meta">
+                        <span>${escapar(CATEGORIAS[projeto.categoria])}</span>
+                        <span>${escapar(formatarData(projeto.data))}</span>
+                    </div>
+                    <h3 id="dest-${idDestaque}">${escapar(projeto.titulo)}</h3>
+                    <p class="projeto-contexto">${escapar(projeto.contexto)}</p>
                 </div>
-                <h3 id="dest-${idDestaque}">${escapar(projeto.titulo)}</h3>
-                <p class="projeto-contexto">${escapar(projeto.contexto)}</p>
-                <p class="projeto-descricao">${escapar(projeto.descricao)}</p>
-                ${criarTags(projeto)}
-                <div class="projeto-links">${criarLinks(projeto)}</div>
+                <div class="destaque-midia revelar-midia">${demo ? criarCapa(projeto, demo) : criarCapaTipografica(projeto)}</div>
+                <div class="destaque-info">
+                    <p class="projeto-descricao">${escapar(resumo || projeto.descricao)}</p>
+                    ${criarTags(projeto)}
+                    <div class="projeto-links">${criarLinks(projeto)}</div>
+                </div>
             </article>
         </li>`;
 }
@@ -182,7 +186,7 @@ export function iniciarInicio() {
   const destaques = document.getElementById('destaques');
   if (destaques) {
     const lista = PROJETOS.filter((projeto) => projeto.destaque).sort(porData);
-    destaques.innerHTML = lista.map((projeto, indice) => criarDestaque(projeto, indice, lista.length)).join('');
+    destaques.innerHTML = lista.map(criarDestaque).join('');
   }
 
   const metricas = calcularMetricasProjetos(PROJETOS);
@@ -197,9 +201,6 @@ export function iniciarInicio() {
     if (elemento.dataset.numero in valores) {
       elemento.textContent = String(valores[elemento.dataset.numero]);
     }
-  });
-  document.querySelectorAll('[data-total-projetos]').forEach((elemento) => {
-    elemento.textContent = String(metricas.total);
   });
 }
 

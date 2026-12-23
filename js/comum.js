@@ -113,6 +113,21 @@ export function avisar(mensagem, iconeId = 'i-check', duracao = 2600) {
   temporizadorToast = setTimeout(() => toast.classList.remove('visivel'), duracao);
 }
 
+// innerText também inclui as cópias decorativas da faixa, dos títulos e da ficha.
+function textoParaLeitura() {
+  const principal = document.querySelector('main');
+  if (!principal) return '';
+  const leitor = document.createTreeWalker(principal, NodeFilter.SHOW_TEXT);
+  const trechos = [];
+  while (leitor.nextNode()) {
+    const no = leitor.currentNode;
+    const texto = no.textContent.trim();
+    if (!texto || no.parentElement.closest('[aria-hidden="true"]')) continue;
+    if (no.parentElement.getClientRects().length) trechos.push(texto);
+  }
+  return trechos.join(' ');
+}
+
 function iniciarLeituraVoz() {
   const botaoFalar = document.getElementById('falar');
   if (!botaoFalar) return;
@@ -136,7 +151,7 @@ function iniciarLeituraVoz() {
       avisar('Leitura interrompida', 'i-parar');
       return;
     }
-    const texto = document.querySelector('main')?.innerText.trim();
+    const texto = textoParaLeitura();
     if (!texto) return;
     const fala = new SpeechSynthesisUtterance(texto);
     fala.lang = 'pt-BR';

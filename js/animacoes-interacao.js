@@ -1,13 +1,13 @@
 /**
  * Animações de interação disparadas pelo ponteiro: inclinação 3D da foto
- * e selos do hero, capas com reflexo, holofote nos certificados, botões
+ * do hero, capas com reflexo, holofote nos certificados, botões
  * magnéticos, ondas de clique e limpeza imediata ao ativar o modo reduzido.
  */
 
 import { criarMola, ehMouseFino, estaReduzido } from './animacoes-ambiente.js';
 
 /**
- * Ativa inclinação 3D com reflexo na foto do hero e paralaxe nos selos flutuantes.
+ * Ativa inclinação 3D com reflexo na foto do hero.
  *
  * @returns {void}
  */
@@ -15,9 +15,8 @@ export function iniciarFotoViva() {
   const foto = document.querySelector('.hero-foto');
   if (!foto || !ehMouseFino()) return;
 
-  const hero = foto.closest('.hero');
   const moldura = foto.querySelector('.foto-moldura');
-  if (!hero || !moldura) return;
+  if (!moldura) return;
 
   const inclinar = criarMola(
     ({ rx, ry }) => {
@@ -40,28 +39,6 @@ export function iniciarFotoViva() {
   foto.addEventListener('pointerleave', () => {
     moldura.classList.remove('ativa');
     inclinar({ rx: 0, ry: 0 });
-  });
-
-  const selos = [...foto.querySelectorAll('.selo-flutuante')].map((selo, indice) => ({
-    profundidade: [-22, 28, -14][indice] ?? 12,
-    mover: criarMola(
-      ({ x, y }) => {
-        selo.style.translate = x || y ? `${x}px ${y}px` : '';
-      },
-      { x: 0, y: 0 },
-      { rigidez: 0.06, amortecimento: 0.8 },
-    ),
-  }));
-
-  hero.addEventListener('pointermove', (evento) => {
-    if (estaReduzido() || evento.pointerType === 'touch') return;
-    const r = hero.getBoundingClientRect();
-    const nx = (evento.clientX - r.left) / r.width - 0.5;
-    const ny = (evento.clientY - r.top) / r.height - 0.5;
-    selos.forEach((selo) => selo.mover({ x: nx * selo.profundidade, y: ny * selo.profundidade }));
-  });
-  hero.addEventListener('pointerleave', () => {
-    selos.forEach((selo) => selo.mover({ x: 0, y: 0 }));
   });
 }
 
@@ -199,7 +176,7 @@ export function iniciarLimpezaAoReduzir() {
       elemento.style.transform = '';
     });
     document
-      .querySelectorAll('.botao, .selo-flutuante, .hero-foto, .hero-grade > div, #constelacao')
+      .querySelectorAll('.botao, .hero-foto, .hero-grade > div, #constelacao')
       .forEach((elemento) => {
         elemento.style.translate = '';
       });

@@ -304,8 +304,8 @@ test.describe('Navegação Conectada: Paleta Ctrl+K e Tags Clicáveis (F3, RN06,
     await expect(dialogoPaleta).toBeVisible();
     await expect(entrada).toBeFocused();
     await page.keyboard.press('Escape');
+    await expect(page).toHaveURL(url => !url.searchParams.has('projeto'));
     await expect(page.locator('dialog[open]')).toHaveCount(0);
-    expect(new URL(page.url()).searchParams.get('projeto')).toBeNull();
   });
 
   test('documenta o atalho Ctrl + K no diálogo de atalhos de teclado (?)', async ({ page }) => {

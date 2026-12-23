@@ -9,7 +9,6 @@ import {
   iniciarCapasReveladas,
   iniciarContadores,
   iniciarFichaDigitada,
-  iniciarFrasesDigitadas,
   iniciarRotulosDecodificados,
   iniciarTitulosAnimados,
 } from './animacoes-entrada.js';
@@ -57,7 +56,6 @@ export function iniciarAnimacoes() {
   iniciarConstelacao();
   iniciarTitulosAnimados();
   iniciarRotulosDecodificados();
-  iniciarFrasesDigitadas();
   iniciarFichaDigitada();
   iniciarFaixasVivas();
   iniciarParallaxTopo();

@@ -47,6 +47,12 @@ test.describe('Caracterização do portfólio atual (F5, RNF03, RNF06)', () => {
       if (pagina.rota === '/index.html') {
         await expect(page.locator('#destaques > li')).toHaveCount(4);
         await expect(page.locator('#certificados-destaque > li')).toHaveCount(4);
+        expect.soft(await page.locator('.hero + section #destaques').count()).toBe(1);
+        expect.soft(await page.locator('.hero [data-contar], #digitado, .selo-flutuante, .ficha').count()).toBe(0);
+        expect.soft(await page.locator('[aria-labelledby="titulo-stack"] .faixa[aria-hidden="true"]').count()).toBe(1);
+      }
+      if (pagina.rota === '/biografia.html') {
+        expect.soft(await page.locator('main .ficha dd').count()).toBe(4);
       }
 
       await monitor.verificarSemErros();
