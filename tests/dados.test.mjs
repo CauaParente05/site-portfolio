@@ -123,6 +123,17 @@ describe('dados/projetos.js — CATEGORIAS e PROJETOS (RN03, RN05, RN08, F4)', (
     }
   });
 
+  it('preserva os quatro resumos aprovados para os projetos em equipe (IV-3.2)', () => {
+    const destaques = PROJETOS.filter(p => p.destaque);
+    assert.ok(destaques.every(p => p.emEquipe && p.estudoDeCaso.meuPapel));
+    assert.deepEqual(Object.fromEntries(destaques.map(p => [obterSlugProjeto(p), p.resumoDestaque])), {
+      'health-sec': 'Escrevi 14 consultas SQL e implementei o cadastro de lotes e profissionais em Java.',
+      'sense-sebrae-pe': 'Conectei o portal simulado à API de telemetria e integrei a pontuação de saúde do cliente à fila de atendimento.',
+      'revitaliza-recife': 'Implementei em C o carregamento das 24 casas do tabuleiro em uma lista circular e a mecânica das cartas de ação.',
+      'cesar-30-anos': 'Programei mecânicas de jogo em C# e animei elementos gráficos na Unity com a equipe da FORJA.',
+    });
+  });
+
   it('garante unicidade de slug canônico e de título e fixa slugs dos 4 destaques (RN02)', () => {
     const slugsTitulo = PROJETOS.map((projeto) => slug(projeto.titulo));
     const slugsCanonicos = PROJETOS.map((projeto) => obterSlugProjeto(projeto));

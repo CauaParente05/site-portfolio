@@ -7,6 +7,7 @@
  * - `emEquipe`: indica explicitamente se o projeto foi desenvolvido em equipe (RN08)
  * - `categoria`: `'web'` | `'sistemas'` | `'jogos'` | `'python'`
  * - `data`: `'AAAA-MM'` (última atividade, usada para ordenação)
+ * - `resumoDestaque`: contribuição individual aprovada para o Início. Sem ela, usa-se `descricao`.
  * - `privado`: quando `true`, omite `repo` e exibe selo de código privado (RN03)
  */
 
@@ -35,6 +36,7 @@ export const PROJETOS = [
     repo: 'https://github.com/CauaParente05/HEALTH-SEC',
     data: '2026-11',
     destaque: true,
+    resumoDestaque: 'Escrevi 14 consultas SQL e implementei o cadastro de lotes e profissionais em Java.',
     estudoDeCaso: ESTUDOS_CASO['health-sec'],
   },
   {
@@ -51,6 +53,7 @@ export const PROJETOS = [
     repo: 'https://github.com/begnp/SebraeSense',
     data: '2026-06',
     destaque: true,
+    resumoDestaque: 'Conectei o portal simulado à API de telemetria e integrei a pontuação de saúde do cliente à fila de atendimento.',
     estudoDeCaso: ESTUDOS_CASO['sense-sebrae-pe'],
   },
   {
@@ -97,6 +100,7 @@ export const PROJETOS = [
     repo: 'https://github.com/queirozarthur/Revitaliza-Recife',
     data: '2026-05',
     destaque: true,
+    resumoDestaque: 'Implementei em C o carregamento das 24 casas do tabuleiro em uma lista circular e a mecânica das cartas de ação.',
     estudoDeCaso: ESTUDOS_CASO['revitaliza-recife'],
   },
   {
@@ -110,6 +114,7 @@ export const PROJETOS = [
     tags: ['Unity', 'C#', 'Game dev'],
     data: '2025-12',
     destaque: true,
+    resumoDestaque: 'Programei mecânicas de jogo em C# e animei elementos gráficos na Unity com a equipe da FORJA.',
     estudoDeCaso: ESTUDOS_CASO['cesar-30-anos'],
   },
   {

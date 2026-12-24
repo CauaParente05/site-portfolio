@@ -67,11 +67,15 @@ for (const modo of ['reduce', 'no-preference']) {
   });
 }
 
-test('destaques mantêm as quatro descrições e cada estudo identifica a contribuição', async ({ page }) => {
+test('destaques exibem os resumos na ordem aprovada e cada estudo identifica a contribuição', async ({ page }) => {
   await page.goto('/');
+  await expect(page.locator('#destaques h3')).toHaveText([
+    'HEALTH-SEC · Sala de Vacina', 'SENSE · SEBRAE-PE', 'Revitaliza Recife', 'CESAR 30 anos',
+  ]);
   for (const projeto of PROJETOS.filter(p => p.destaque)) {
     const artigo = page.getByRole('article', { name: projeto.titulo });
-    await expect(artigo.locator('.projeto-descricao')).toHaveText(projeto.descricao);
+    expect(projeto.resumoDestaque).toBeTruthy();
+    await expect(artigo.locator('.projeto-descricao')).toHaveText(projeto.resumoDestaque);
     await expect(artigo.locator('.projeto-contexto')).toHaveText(projeto.contexto);
     expect.soft(await artigo.locator('.destaque-indice').count()).toBe(0);
     const ordem = await artigo.locator('h3, .projeto-contexto, .revelar-midia').evaluateAll(elementos =>
@@ -111,7 +115,9 @@ test('resumo editorial opcional é texto literal, vazio preserva a descrição',
     const amostra = `
       const amostras = PROJETOS.filter(p => p.destaque);
       amostras[0].resumoDestaque = " Exemplo <b>literal</b> ";
-      amostras[1].resumoDestaque = "  ";`;
+      amostras[1].resumoDestaque = "  ";
+      delete amostras[2].resumoDestaque;
+      delete amostras[3].resumoDestaque;`;
     await rota.fulfill({ response: resposta, body: await resposta.text() + amostra });
   });
   await page.goto('/');
