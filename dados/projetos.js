@@ -105,6 +105,7 @@ export const PROJETOS = [
   },
   {
     titulo: 'CESAR 30 anos',
+    capa: 'midia/cesar-30.svg',
     descricao: 'Jogo desenvolvido em Unity com C# em conjunto com a FORJA Game Studio e escolhido no FORJA Select 25.2 para integrar o portfólio do estúdio. Como o repositório pertence à organização e é privado, o código não está disponível publicamente.',
     contexto: 'Projeto em equipe com a FORJA Game Studio',
     categoria: 'jogos',
@@ -252,6 +253,7 @@ export const PROJETOS = [
   },
   {
     titulo: 'Click Delivery (OO)',
+    capa: 'midia/click-delivery-oo.svg',
     descricao: 'Versão orientada a objetos do Click Delivery, na qual o app de restaurantes foi reorganizado em classes e modelos.',
     contexto: 'Estudo pessoal',
     categoria: 'python',
@@ -291,6 +293,7 @@ export const PROJETOS = [
   },
   {
     titulo: 'Meu progresso com Python',
+    capa: 'midia/python-exercicios.svg',
     descricao: 'Exercícios que resolvi enquanto aprendia Python.',
     contexto: 'Estudo pessoal',
     categoria: 'python',
@@ -302,6 +305,7 @@ export const PROJETOS = [
   },
   {
     titulo: 'Site Portfólio',
+    capa: 'midia/site-portfolio.webp',
     descricao: 'O próprio site que você está vendo, feito com HTML, CSS e JavaScript puros. Tem tema claro e escuro, leitura em voz alta, filtros de projetos e animações.',
     contexto: 'CESAR School · Introdução à Computação',
     categoria: 'web',

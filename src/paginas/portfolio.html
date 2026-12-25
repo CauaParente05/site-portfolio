@@ -10,6 +10,7 @@
             <div class="filtros" role="search" hidden>
                 <div class="busca">
                     <label for="busca">Buscar projetos</label>
+                    <svg class="icone" aria-hidden="true"><use href="#i-busca"></use></svg>
                     <input type="search" id="busca" placeholder="Nome ou tecnologia" autocomplete="off" aria-describedby="dica-busca">
                     <kbd id="dica-busca" aria-hidden="true" title="Atalho: tecla barra">/</kbd>
                 </div>
@@ -30,8 +31,10 @@
                     </select>
                 </label>
                 <label class="com-demo">
-                    <input type="checkbox" id="filtro-demo">
-                    <span>Com demonstração (<span id="total-demo">{{METRICA_PROJETOS_COM_DEMO}}</span>)</span>
+                    <input type="checkbox" id="filtro-demo" aria-labelledby="rotulo-demo total-demo">
+                    <span id="rotulo-demo">Com demonstração</span>
+                    <span class="demo-curto" aria-hidden="true">Com demo</span>
+                    <span id="total-demo">{{METRICA_PROJETOS_COM_DEMO}}</span>
                 </label>
             </div>
 

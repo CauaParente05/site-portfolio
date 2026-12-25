@@ -180,6 +180,31 @@ for (const rota of ['/', '/portfolio.html']) {
   });
 }
 
+test('capas sem demo aparecem na grade e o filtro de demonstrações aceita teclado', async ({ page }) => {
+  await page.goto('/portfolio.html');
+  const grade = page.locator('#lista-projetos');
+  const semDemo = PROJETOS.filter(projeto => !projeto.demos?.length);
+  const comDemo = PROJETOS.length - semDemo.length;
+  await expect(grade.locator('.capa-estatica')).toHaveCount(semDemo.length);
+  for (const projeto of semDemo) {
+    const artigo = grade.getByRole('article', { name: projeto.titulo, exact: true });
+    const imagem = artigo.locator('.capa-estatica img');
+    await imagem.scrollIntoViewIfNeeded();
+    await imagem.evaluate(img => img.decode());
+    await expect(artigo.locator('[data-demo]')).toHaveCount(0);
+    await expect(imagem).toHaveAttribute('src', projeto.capa);
+  }
+  const filtro = page.getByRole('checkbox', { name: /Com demonstração/ });
+  await filtro.focus();
+  await page.keyboard.press('Space');
+  await expect(filtro).toBeChecked();
+  await expect(grade.locator('article')).toHaveCount(comDemo);
+  await expect(grade.locator('.capa-estatica')).toHaveCount(0);
+  await page.locator('#total-demo').click();
+  await expect(filtro).not.toBeChecked();
+  await expect(grade.locator('.capa-estatica')).toHaveCount(semDemo.length);
+});
+
 test('título e Assistir cabem na primeira tela sem sobreposição (CS-01)', async ({ page }) => {
   await page.goto('/portfolio.html');
   const primeiro = page.getByRole('article', { name: /HEALTH-SEC/ });

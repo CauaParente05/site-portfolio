@@ -93,6 +93,7 @@
             <div class="filtros" role="search" hidden>
                 <div class="busca">
                     <label for="busca">Buscar projetos</label>
+                    <svg class="icone" aria-hidden="true"><use href="#i-busca"></use></svg>
                     <input type="search" id="busca" placeholder="Nome ou tecnologia" autocomplete="off" aria-describedby="dica-busca">
                     <kbd id="dica-busca" aria-hidden="true" title="Atalho: tecla barra">/</kbd>
                 </div>
@@ -113,8 +114,10 @@
                     </select>
                 </label>
                 <label class="com-demo">
-                    <input type="checkbox" id="filtro-demo">
-                    <span>Com demonstração (<span id="total-demo">17</span>)</span>
+                    <input type="checkbox" id="filtro-demo" aria-labelledby="rotulo-demo total-demo">
+                    <span id="rotulo-demo">Com demonstração</span>
+                    <span class="demo-curto" aria-hidden="true">Com demo</span>
+                    <span id="total-demo">17</span>
                 </label>
             </div>
 
@@ -180,7 +183,7 @@ Pizza Hut<b class="cursor"></b></code><span class="capa-selo" aria-hidden="true"
                     <span class="projeto-papel">Autor</span>
                 </div>
                 <h2 id="proj-site-portfolio">Site Portfólio</h2>
-
+                <div class="capa-estatica"><img src="midia/site-portfolio.webp" alt="" width="640" height="400" loading="lazy" decoding="async"></div>
                 <p class="projeto-contexto">CESAR School · Introdução à Computação</p>
                 <p class="projeto-descricao">O próprio site que você está vendo, feito com HTML, CSS e JavaScript puros. Tem tema claro e escuro, leitura em voz alta, filtros de projetos e animações.</p>
                 <ul class="tags" aria-label="Tecnologias"><li class="tag-item"><a class="tag-link" href="portfolio.html?q=HTML" data-tag="HTML" aria-label="Filtrar projetos por HTML">HTML</a></li><li class="tag-item"><a class="tag-link" href="portfolio.html?q=CSS" data-tag="CSS" aria-label="Filtrar projetos por CSS">CSS</a></li><li class="tag-item"><a class="tag-link" href="portfolio.html?q=JavaScript" data-tag="JavaScript" aria-label="Filtrar projetos por JavaScript">JavaScript</a></li></ul>
@@ -220,7 +223,7 @@ Allocate to customer 1 the resources 2 0 0<b class="cursor"></b></code><span cla
                     <span class="projeto-papel">Autor</span>
                 </div>
                 <h2 id="proj-click-delivery-oo">Click Delivery (OO)</h2>
-
+                <div class="capa-estatica"><img src="midia/click-delivery-oo.svg" alt="" width="640" height="400" loading="lazy" decoding="async"></div>
                 <p class="projeto-contexto">Estudo pessoal</p>
                 <p class="projeto-descricao">Versão orientada a objetos do Click Delivery, na qual o app de restaurantes foi reorganizado em classes e modelos.</p>
                 <ul class="tags" aria-label="Tecnologias"><li class="tag-item"><a class="tag-link" href="portfolio.html?q=Python" data-tag="Python" aria-label="Filtrar projetos por Python">Python</a></li><li class="tag-item"><a class="tag-link" href="portfolio.html?q=POO" data-tag="POO" aria-label="Filtrar projetos por POO">POO</a></li></ul>
@@ -422,7 +425,7 @@ main.c<b class="cursor"></b></code><span class="capa-selo" aria-hidden="true">Ex
                     <span class="projeto-papel colaborador">Colaborador</span>
                 </div>
                 <h2 id="proj-cesar-30-anos">CESAR 30 anos</h2>
-
+                <div class="capa-estatica"><img src="midia/cesar-30.svg" alt="" width="640" height="400" loading="lazy" decoding="async"></div>
                 <p class="projeto-contexto">Projeto em equipe com a FORJA Game Studio</p>
                 <p class="projeto-descricao">Jogo desenvolvido em Unity com C# em conjunto com a FORJA Game Studio e escolhido no FORJA Select 25.2 para integrar o portfólio do estúdio. Como o repositório pertence à organização e é privado, o código não está disponível publicamente.</p>
                 <ul class="tags" aria-label="Tecnologias"><li class="tag-item"><a class="tag-link" href="portfolio.html?q=Unity" data-tag="Unity" aria-label="Filtrar projetos por Unity">Unity</a></li><li class="tag-item"><a class="tag-link" href="portfolio.html?q=C%23" data-tag="C#" aria-label="Filtrar projetos por C#">C#</a></li><li class="tag-item"><a class="tag-link" href="portfolio.html?q=Game%20dev" data-tag="Game dev" aria-label="Filtrar projetos por Game dev">Game dev</a></li></ul>
@@ -534,7 +537,7 @@ MENU PRINCIPAL COM O PET
                     <span class="projeto-papel">Autor</span>
                 </div>
                 <h2 id="proj-meu-progresso-com-python">Meu progresso com Python</h2>
-
+                <div class="capa-estatica"><img src="midia/python-exercicios.svg" alt="" width="640" height="400" loading="lazy" decoding="async"></div>
                 <p class="projeto-contexto">Estudo pessoal</p>
                 <p class="projeto-descricao">Exercícios que resolvi enquanto aprendia Python.</p>
                 <ul class="tags" aria-label="Tecnologias"><li class="tag-item"><a class="tag-link" href="portfolio.html?q=Python" data-tag="Python" aria-label="Filtrar projetos por Python">Python</a></li><li class="tag-item"><a class="tag-link" href="portfolio.html?q=Exerc%C3%ADcios" data-tag="Exercícios" aria-label="Filtrar projetos por Exercícios">Exercícios</a></li></ul>

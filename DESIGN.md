@@ -27,3 +27,11 @@ O nome, o retrato natural e uma contribuição técnica apresentam Cauã. A cons
 Preservar o terminal das demonstrações e o modo arcade. Deslocar a ficha pessoal para Sobre mim e a faixa de tecnologias para Ferramentas. Retirar o brilho recorrente dos títulos e as etiquetas flutuantes do retrato. Não aguardar animações para responder ao teclado.
 
 Respeitar a preferência do sistema na ausência de escolha salva. Um comando afeta somente os efeitos da interface. Trocar de modo não interrompe vídeo, leitura em voz alta ou jogo. Validar reversão rápida sem duplicar eventos ou ciclos.
+
+## Busca e capas de Projetos
+
+A busca por nome ou tecnologia ocupa o primeiro campo e ganha uma linha própria em telas menores. O filtro de demonstrações é clicável em toda a área de 46 px de altura. A posição da chave indica o estado mesmo sem cor. O contador em Geist Mono mostra quantos projetos têm demonstração incorporada.
+
+Use os tokens de superfície, texto e acento em ambos os temas. O indicador desliza em 160 ms com `--ease-out` e muda imediatamente no modo reduzido. O foco de teclado contorna o controle inteiro.
+
+As capas seguem a proporção 16:10. Para projetos sem demonstração incorporada, use uma captura ou ilustração estática no campo `capa`. Reserve os botões de reprodução para demonstrações reais.

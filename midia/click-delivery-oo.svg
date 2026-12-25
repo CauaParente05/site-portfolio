@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <g stroke="#a68af9" stroke-width="5">
+    <path d="M126 162h73m-104 33h69m-21 37h42m-79 0h7"/>
+    <path d="M267 133c3-102 104-102 101 0" stroke-width="11"/>
+  </g>
+  <path d="m248 132 173-21 38 183-186 47-89-44z" fill="#5736b0"/>
+  <path d="m184 297 89 44-9-72-45-37z" fill="#392177"/>
+  <path d="m248 132 173-21 38 183-186 47z" fill="#9870ff"/>
+  <path d="m248 132 173-21 8 35-177 24z" fill="#c2a9ff"/>
+  <path d="M290 145c-10-105 86-109 92-12" stroke="#f1eaff" stroke-width="11"/>
+  <path d="m198 300 29-47 39 83" stroke="#8157ef" stroke-width="4"/>
+  <g transform="translate(346 239) rotate(-11)" stroke="#241544" stroke-width="8">
+    <path d="M-49 14h98M-40 12a40 40 0 0 1 80 0M0-29v-7m-5 0H5M-38 29h76"/>
+  </g>
+  <g transform="translate(407 145) rotate(13)">
+    <path d="M0 0h87v116l-11-8-11 8-11-8-11 8-11-8-11 8-10-8-11 8z" fill="#fff4dd"/>
+    <path d="M17 22h53m-53 18h29m15 0h9M17 58h24m20 0h9M17 84h53" stroke="#4a3087" stroke-width="5"/>
+  </g>
+  <path d="m512 66 5 18 18 5-18 5-5 18-5-18-18-5 18-5zM144 282l3 12 12 3-12 3-3 12-3-12-12-3 12-3z" fill="#ffc370"/>
+</svg>

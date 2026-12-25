@@ -28,8 +28,12 @@ const SELO_DEMO = {
   imagem: 'Imagem',
 };
 
-// Capa clicável no topo do card: imagem da demonstração ou prévia de terminal.
+// Uma capa editorial não oferece ação nem conta como demonstração.
 function criarCapa(projeto, demo, prioritaria = false) {
+  if (!demo) {
+    if (!projeto.capa) return '';
+    return `<div class="capa-estatica"><img src="${linkSeguro(projeto.capa)}" alt="" width="640" height="400" loading="lazy" decoding="async"></div>`;
+  }
   const idDemo = slug(projeto.titulo);
   const rotulo = `${demo.rotulo}: ${projeto.titulo}`;
   const atributos = `type="button" data-demo="${idDemo}" aria-label="${escapar(rotulo)}" aria-haspopup="dialog"`;
@@ -126,7 +130,7 @@ function criarCard(projeto, termoAtivo, primeiro) {
                     ${criarPapel(projeto)}
                 </div>
                 <h2 id="proj-${idProjeto}">${escapar(projeto.titulo)}</h2>
-                ${demo ? criarCapa(projeto, demo, primeiro) : ''}
+                ${criarCapa(projeto, demo, primeiro)}
                 <p class="projeto-contexto">${escapar(projeto.contexto)}</p>
                 <p class="projeto-descricao">${escapar(projeto.descricao)}</p>
                 ${criarTags(projeto, termoAtivo)}
@@ -155,7 +159,7 @@ function criarDestaque(projeto) {
                     <h3 id="dest-${idDestaque}">${escapar(projeto.titulo)}</h3>
                     <p class="projeto-contexto">${escapar(projeto.contexto)}</p>
                 </div>
-                <div class="destaque-midia revelar-midia">${demo ? criarCapa(projeto, demo) : ''}</div>
+                <div class="destaque-midia revelar-midia">${criarCapa(projeto, demo)}</div>
                 <div class="destaque-info">
                     <p class="projeto-descricao">${escapar(resumo || projeto.descricao)}</p>
                     ${criarTags(projeto)}
