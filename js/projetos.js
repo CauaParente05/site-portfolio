@@ -37,9 +37,12 @@ function criarCapa(projeto, demo, prioritaria = false) {
   const selo = `<span class="capa-selo" aria-hidden="true">${escapar(SELO_DEMO[demo.tipo])}</span>`;
 
   if (demo.capa) {
+    const fontes = demo.capaCompacta
+      ? ` srcset="${linkSeguro(demo.capaCompacta)} 768w, ${linkSeguro(demo.capa)} ${demo.largura}w" sizes="(max-width: 820px) 94vw, 50vw"`
+      : '';
     const carga = prioritaria ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"';
     return `<div class="projeto-capa">
-            <img src="${linkSeguro(demo.capa)}" alt="" ${carga} decoding="async">${selo}${acao}</div>`;
+            <img src="${linkSeguro(demo.capa)}"${fontes} alt="" width="${demo.largura}" height="${demo.altura}" ${carga} decoding="async">${selo}${acao}</div>`;
   }
 
   const linhas = (demo.previa ?? [])
@@ -163,18 +166,29 @@ function criarDestaque(projeto) {
 }
 
 /**
- * Renderiza os projetos em destaque e atualiza os indicadores numéricos
- * da página inicial usando `calcularMetricasProjetos` (RN08).
- *
+ * Gera os destaques no build, antes de o navegador resolver a âncora de contato.
+ * @param {object[]} projetos Catálogo de projetos.
+ * @returns {string} Lista de destaques.
+ */
+export function renderizarDestaques(projetos = PROJETOS) {
+  return projetos.filter((projeto) => projeto.destaque).sort(compararProjetosRecentes).map(criarDestaque).join('');
+}
+
+/**
+ * Reutiliza a marcação dos filtros para o catálogo inicial.
+ * @param {object[]} projetos Projetos na ordem de exibição.
+ * @param {string} termo Termo ativo.
+ * @returns {string} Itens da lista.
+ */
+export function renderizarProjetos(projetos = PROJETOS.toSorted(compararProjetosRecentes), termo = '') {
+  return projetos.map((projeto, indice) => criarCard(projeto, termo, indice === 0)).join('');
+}
+
+/**
+ * Atualiza os indicadores de projetos.
  * @returns {void}
  */
 export function iniciarInicio() {
-  const destaques = document.getElementById('destaques');
-  if (destaques) {
-    const lista = PROJETOS.filter((projeto) => projeto.destaque).sort(compararProjetosRecentes);
-    destaques.innerHTML = lista.map(criarDestaque).join('');
-  }
-
   const metricas = calcularMetricasProjetos(PROJETOS);
   const valores = {
     total: metricas.total,
@@ -237,7 +251,7 @@ export function iniciarPortfolio() {
     window.history.replaceState(null, '', `${window.location.pathname}${queryMesclada}`);
   };
 
-  function renderizar() {
+  function renderizar(inicial = false) {
     const termoAtivo = estado.q.trim();
     const termo = normalizar(termoAtivo);
     let resultado = PROJETOS.filter((projeto) => {
@@ -253,7 +267,9 @@ export function iniciarPortfolio() {
       estado.ordem === 'az' ? (a, b) => a.titulo.localeCompare(b.titulo, 'pt-BR') : compararProjetosRecentes,
     );
 
-    lista.innerHTML = resultado.map((projeto, indice) => criarCard(projeto, termoAtivo, indice === 0)).join('');
+    if (!inicial || window.location.search || !lista.childElementCount) {
+      lista.innerHTML = renderizarProjetos(resultado, termoAtivo);
+    }
     vazio.hidden = resultado.length > 0;
 
     const filtrado = Boolean(
@@ -356,5 +372,5 @@ export function iniciarPortfolio() {
     aplicarFiltroTag(tag);
   });
 
-  renderizar();
+  renderizar(true);
 }

@@ -9,8 +9,12 @@ import { compararProjetosRecentes, linkSeguro } from '../js/utils.js';
 function anteciparCatalogo() {
   const primeiro = PROJETOS.toSorted(compararProjetosRecentes)[0];
   const capa = linkSeguro(primeiro?.demos?.[0]?.capa);
+  const compacta = primeiro?.demos?.[0]?.capaCompacta;
+  const fontes = compacta
+    ? ` imagesrcset="${linkSeguro(compacta)} 768w, ${capa} ${primeiro.demos[0].largura}w" imagesizes="(max-width: 820px) 94vw, 50vw"`
+    : '';
   return capa.startsWith('midia/')
-    ? `    <link rel="preload" as="image" href="${capa}" fetchpriority="high">`
+    ? `    <link rel="preload" as="image" href="${capa}"${fontes} fetchpriority="high">`
     : '';
 }
 
@@ -42,7 +46,7 @@ export const PAGINAS = [
     arquivoTemplate: 'index.html',
     arquivoSaida: 'index.html',
     scripts: [{ src: 'js/pagina-inicio.js', module: true }],
-    headExtra: '',
+    headExtra: '    <link rel="preload" as="image" href="assets/foto.webp" fetchpriority="high">',
     jsonLd: true,
   },
   {

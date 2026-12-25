@@ -1,4 +1,5 @@
 import { test, expect } from './fixtures.mjs';
+import { renderizarDestaques } from '../../js/projetos.js';
 import { PROJETOS } from '../../dados/projetos.js';
 
 test('texto a 200% mantém listas, faixa e contato dentro da página', async ({ page, isMobile }) => {
@@ -24,10 +25,8 @@ test('nome e retrato entram com as três ações disponíveis desde o início', 
   await page.goto('/');
   await page.locator('html.pronto').waitFor({ state: 'attached' });
   const hero = page.locator('.hero');
-  const animacoes = await hero.evaluate(e => e.getAnimations({ subtree: true })
-    .filter(a => ['linha-sobe', 'revela-baixo'].includes(a.animationName))
-    .map(a => [a.animationName, a.effect.getTiming().delay, a.effect.getTiming().duration]));
-  expect.soft(animacoes).toEqual([['linha-sobe', 0, 700], ['revela-baixo', 100, 850]]);
+  await expect(hero.locator('.hero-nome .linha > span').first()).toHaveCSS('transform', 'none');
+  await expect(hero.locator('.foto-moldura')).toHaveCSS('clip-path', 'none');
   expect.soft(await hero.locator('.foto-moldura').evaluate(e => [
     globalThis.getComputedStyle(e, '::after').content, globalThis.getComputedStyle(e.querySelector('img')).filter,
   ])).toEqual(['none', 'none']);
@@ -110,17 +109,12 @@ test('fechar a paleta no mesmo quadro da demo não reabre o estudo do destaque',
 });
 
 test('resumo editorial opcional é texto literal, vazio preserva a descrição', async ({ page }) => {
-  await page.route('**/dados/projetos.js', async rota => {
-    const resposta = await rota.fetch();
-    const amostra = `
-      const amostras = PROJETOS.filter(p => p.destaque);
-      amostras[0].resumoDestaque = " Exemplo <b>literal</b> ";
-      amostras[1].resumoDestaque = "  ";
-      delete amostras[2].resumoDestaque;
-      delete amostras[3].resumoDestaque;`;
-    await rota.fulfill({ response: resposta, body: await resposta.text() + amostra });
-  });
-  await page.goto('/');
+  const amostras = PROJETOS.filter(p => p.destaque).map(p => ({ ...p }));
+  amostras[0].resumoDestaque = ' Exemplo <b>literal</b> ';
+  amostras[1].resumoDestaque = '  ';
+  delete amostras[2].resumoDestaque;
+  delete amostras[3].resumoDestaque;
+  await page.setContent(`<ol id="destaques">${renderizarDestaques(amostras)}</ol>`);
   const textos = await page.locator('#destaques .projeto-descricao').allTextContents();
   expect(textos).toEqual(['Exemplo <b>literal</b>', ...PROJETOS.filter(p => p.destaque).slice(1).map(p => p.descricao)]);
 });

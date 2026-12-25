@@ -57,12 +57,12 @@ function dividirEmPalavras(titulo) {
 }
 
 /**
- * Divide os títulos principais em palavras e anima sua entrada ao entrar na viewport.
+ * Divide os títulos de seção em palavras e anima sua entrada ao entrar na viewport.
  *
  * @returns {void}
  */
 export function iniciarTitulosAnimados() {
-  const titulos = document.querySelectorAll('.titulo-secao, .pagina-topo h1, .contato-titulo, .erro h1');
+  const titulos = document.querySelectorAll('.titulo-secao');
   if (!titulos.length) return;
 
   const observador = new IntersectionObserver(
@@ -73,7 +73,7 @@ export function iniciarTitulosAnimados() {
         observador.unobserve(entrada.target);
       });
     },
-    { threshold: 0.25 },
+    { rootMargin: '200px 0px' },
   );
 
   titulos.forEach((titulo) => {
@@ -235,7 +235,7 @@ export function iniciarContadores() {
 
 /**
  * Revela as capas `.revelar-midia` ao entrarem na viewport (observando o pai
- * para contornar o recorte de `clip-path`). Deve ser chamado após renderizar os destaques.
+ * para incluir o texto do destaque). Deve ser chamado após renderizar os destaques.
  *
  * @returns {void}
  */

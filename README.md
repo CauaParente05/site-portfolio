@@ -31,7 +31,7 @@ No teclado, use <kbd>Ctrl</kbd> + <kbd>K</kbd> ou <kbd>⌘</kbd> + <kbd>K</kbd> 
 ![npm](https://img.shields.io/badge/npm-1C162B?style=flat-square&logo=npm&logoColor=FF7676)
 ![Vercel](https://img.shields.io/badge/Vercel-1C162B?style=flat-square&logo=vercel&logoColor=white)
 
-Escrevi as páginas em HTML, CSS e JavaScript, sem framework. Um script em Node.js monta as páginas a partir de modelos e dos dados em [`dados/`](dados/). No navegador, os módulos em [`js/`](js/) montam o catálogo, aplicam os filtros e abrem as demonstrações. Os filtros ficam na URL, então dá para compartilhar uma busca.
+Escrevi as páginas em HTML, CSS e JavaScript, sem framework. Um script em Node.js monta as páginas a partir de modelos e dos dados em [`dados/`](dados/). Os projetos já vêm no HTML. No navegador, os módulos em [`js/`](js/) aplicam os filtros e abrem as demonstrações. Os filtros ficam na URL, então dá para compartilhar uma busca.
 
 ### Jogos no navegador
 
@@ -52,7 +52,7 @@ cd site-portfolio
 npm run dev
 ```
 
-Abra o [portfólio local](http://127.0.0.1:4173/). O servidor usa os módulos nativos do Node.js e aplica os cabeçalhos de [`vercel.json`](vercel.json). Para navegar pelo site, não precisa instalar dependências.
+Abra o [portfólio local](http://127.0.0.1:4173/). O servidor usa os módulos nativos do Node.js e aplica os cabeçalhos de [`vercel.json`](vercel.json). Quando o navegador aceita gzip, o servidor comprime arquivos de texto a partir de 1 KiB. Para navegar pelo site, não precisa instalar dependências.
 
 ## Onde editar
 
@@ -65,7 +65,9 @@ Abra o [portfólio local](http://127.0.0.1:4173/). O servidor usa os módulos na
 | Conteúdo das páginas, cabeçalho e rodapé | [`src/paginas/`](src/paginas/) e [`src/parciais/`](src/parciais/) |
 | Cores e tipografia | [`css/tokens.css`](css/tokens.css) |
 
-Depois de alterar os dados ou os modelos, gere as páginas e confira o resultado.
+Edite as folhas originais em [`css/`](css/). O build gera `css/site.min.css` na ordem de `ESTILOS_COMUNS` em [`scripts/paginas-config.mjs`](scripts/paginas-config.mjs). O currículo também carrega `css/curriculo.css`.
+
+Depois de alterar os dados, os modelos ou os estilos, rode os dois comandos abaixo.
 
 ```bash
 npm run build

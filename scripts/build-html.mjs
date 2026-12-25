@@ -16,6 +16,8 @@ import {
   renderizarSeloDisponibilidadeHtml,
 } from '../js/curriculo-logica.js';
 import { calcularTodasMetricas } from '../js/metricas.js';
+import { renderizarDestaques, renderizarProjetos } from '../js/projetos.js';
+import { renderizarCertificadosInicio } from '../js/certificados.js';
 import { escapar } from '../js/utils.js';
 import { ESTILOS_COMUNS, PAGINAS } from './paginas-config.mjs';
 import {
@@ -54,6 +56,17 @@ function lerTemplate(caminhoArquivo) {
   return normalizarLF(fs.readFileSync(caminhoArquivo, 'utf8')).trimEnd();
 }
 
+const CSS_COMUM = 'css/site.min.css';
+
+// Mantenha a ordem da cascata e a pasta original para preservar os URLs relativos.
+// Compacte apenas comentários e espaços fora de strings (inclusive SVGs em data URLs).
+function montarCssComum(raiz) {
+  const css = ESTILOS_COMUNS.map(arquivo => lerTemplate(path.join(raiz, arquivo))).join('\n');
+  const tokens = /("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|\/\*[^]*?\*\/|\s+/g;
+  const compacto = css.replace(tokens, (token, literal) => literal ?? (token.startsWith('/*') ? '' : ' '));
+  return '/* Gerado por npm run build. Edite as folhas em css/. */\n' + compacto.trim() + '\n';
+}
+
 function renderizarEstilos(estilos) {
   return estilos.map((href) => `<link rel="stylesheet" href="${href}">`).join('\n    ');
 }
@@ -89,16 +102,22 @@ function montarPaginaIndividual(pagina, contexto) {
     DESCRICAO: escapar(pagina.descricao),
     SEO_META: renderizarMetaSeoHtml(pagina, { urlBase, perfil }),
     ESTILOS: renderizarEstilos(estilosPagina),
-    MIDIA_FONTES: pagina.rotaAtiva === 'portfolio' ? ' media="print, (scripting: none)" id="fontes-catalogo"' : '',
+    // No catálogo a capa é o LCP. Deixe o CSS solicitar a fonte sem disputar o preload.
+    PRELOAD_FONTE: pagina.rotaAtiva === 'portfolio'
+      ? ''
+      : '    <link rel="preload" href="assets/geist.woff2" as="font" type="font/woff2" crossorigin>\n',
     HEAD_EXTRA: pagina.headExtra ? `${normalizarLF(pagina.headExtra).trimEnd()}\n` : '',
   };
 
-  const valoresCabecalho = {};
+  const valoresCabecalho = { LINK_CONTATO: pagina.rotaAtiva === 'inicio' ? '#contato' : 'index.html#contato' };
   for (const [rota, chavePlaceholder] of Object.entries(PLACEHOLDERS_ROTA_ATIVA)) {
     valoresCabecalho[chavePlaceholder] = pagina.rotaAtiva === rota ? ' aria-current="page"' : '';
   }
 
   const valoresConteudo = {
+    DESTAQUES: pagina.rotaAtiva === 'inicio' ? renderizarDestaques() : '',
+    CERTIFICADOS_DESTAQUE: pagina.rotaAtiva === 'inicio' ? renderizarCertificadosInicio() : '',
+    PROJETOS: pagina.rotaAtiva === 'portfolio' ? renderizarProjetos() : '',
     METRICA_PROJETOS_TOTAL: numeros.total,
     METRICA_PROJETOS_EQUIPE: numeros.equipe,
     METRICA_PROJETOS_COM_DEMO: numeros.comDemo,
@@ -114,7 +133,7 @@ function montarPaginaIndividual(pagina, contexto) {
 
   const head = aplicarPlaceholders(parciais.head, valoresHead);
   const cabecalho = aplicarPlaceholders(parciais.cabecalho, valoresCabecalho);
-  const main = aplicarPlaceholders(conteudoPagina, valoresConteudo);
+  const main = aplicarPlaceholders(conteudoPagina, valoresConteudo).replace(/[ \t]+$/gm, '');
   const rodape = aplicarPlaceholders(parciais.rodape, { ANO_RODAPE: perfil.anoRodape });
   const scripts = renderizarScripts(pagina.scripts);
 
@@ -188,7 +207,7 @@ export function montarHtmlPaginas(opcoes = {}) {
     perfil = PERFIL,
     metricas = calcularTodasMetricas(),
     paginas = PAGINAS,
-    estilos = ESTILOS_COMUNS,
+    estilos = [CSS_COMUM],
     urlBase = perfil?.contato?.portfolio,
   } = opcoes;
 
@@ -241,6 +260,9 @@ function montarArtefatosBuild(opcoes = {}) {
     artefatos.set(arquivoSeo, normalizarLF(conteudo));
   }
 
+  if (!opcoes.estilos || opcoes.estilos.includes(CSS_COMUM)) {
+    artefatos.set(CSS_COMUM, montarCssComum(diretorioRaiz));
+  }
   return artefatos;
 }
 
@@ -268,7 +290,7 @@ export function construirHtml(opcoes = {}) {
 }
 
 /**
- * Compara os arquivos gerados em memória (6 HTMLs, `robots.txt` e `sitemap.xml`) com os arquivos em
+ * Compara os arquivos gerados em memória (6 HTMLs, CSS comum, `robots.txt` e `sitemap.xml`) com os arquivos em
  * disco (normalizados em LF) para detectar drift sem falsos positivos por CRLF (RN08, RN09, RN12, RNF05).
  *
  * @param {{ diretorioRaiz?: string, diretorioSaida?: string, perfil?: typeof PERFIL, metricas?: ReturnType<typeof calcularTodasMetricas>, paginas?: typeof PAGINAS, estilos?: string[], urlBase?: string, dataAtualizacao?: string }} [opcoes={}] Opções de verificação.
@@ -310,7 +332,7 @@ if (ehExecucaoDireta) {
     const resultado = verificarSincroniaHtml();
     if (resultado.sincronizado) {
       console.log(
-        `Sincronia HTML e SEO validada: ${resultado.arquivosVerificados} arquivo(s) alinhado(s) com src/.`
+        `Sincronia HTML, CSS e SEO validada: ${resultado.arquivosVerificados} arquivo(s) alinhado(s) com src/.`
       );
     } else {
       console.error(`HTML dessincronizado com src/ (${resultado.erros.length} divergência(s)):`);
@@ -321,6 +343,6 @@ if (ehExecucaoDireta) {
     }
   } else {
     const { arquivosGerados } = construirHtml();
-    console.log(`Build HTML e SEO concluído: ${arquivosGerados.length} arquivo(s) gerado(s) (${arquivosGerados.join(', ')}).`);
+    console.log(`Build HTML, CSS e SEO concluído: ${arquivosGerados.length} arquivo(s) gerado(s) (${arquivosGerados.join(', ')}).`);
   }
 }

@@ -289,10 +289,7 @@ export function iniciarComum() {
     document.body.insertAdjacentHTML('afterbegin', SPRITE);
   }
 
-  // A entrada do topo começa com as fontes prontas, com limite de segurança para não esconder nada.
-  const marcarPronto = () => raiz.classList.add('pronto');
-  document.fonts?.ready.then(marcarPronto);
-  setTimeout(marcarPronto, 1200);
+  raiz.classList.add('pronto');
 
   garantirToast();
 
