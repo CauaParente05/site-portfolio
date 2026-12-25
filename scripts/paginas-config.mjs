@@ -3,6 +3,17 @@
  * processadas por `scripts/build-html.mjs` (RN08, RN09, RNF05, RNF07).
  */
 
+import { PROJETOS } from '../dados/projetos.js';
+import { compararProjetosRecentes, linkSeguro } from '../js/utils.js';
+
+function anteciparCatalogo() {
+  const primeiro = PROJETOS.toSorted(compararProjetosRecentes)[0];
+  const capa = linkSeguro(primeiro?.demos?.[0]?.capa);
+  return capa.startsWith('midia/')
+    ? `    <link rel="preload" as="image" href="${capa}" fetchpriority="high">`
+    : '';
+}
+
 /**
  * Folhas de estilo compartilhadas carregadas em todas as páginas HTML.
  */
@@ -45,7 +56,7 @@ export const PAGINAS = [
       { src: 'js/pagina-portfolio.js', module: true },
       { src: 'js/falha-catalogo.js', module: true },
     ],
-    headExtra: '',
+    headExtra: anteciparCatalogo(),
   },
   {
     titulo: 'Cauã Parente · Certificados',

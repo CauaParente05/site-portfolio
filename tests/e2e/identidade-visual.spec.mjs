@@ -10,6 +10,43 @@ const PAGINAS = [
   ['/404.html', '.erro h1 + p'],
 ];
 
+test('alvos de toque do cabeçalho, filtros e demonstração medem pelo menos 44 px', async ({ page, isMobile }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const conferir = async seletor => {
+    const alvos = page.locator(seletor);
+    await expect(alvos.first()).toBeVisible();
+    const pequenos = await alvos.evaluateAll(lista => lista.filter(alvo =>
+      alvo.offsetWidth < 44 || alvo.offsetHeight < 44,
+    ).map(alvo => alvo.id || alvo.className));
+    expect.soft(pequenos).toEqual([]);
+  };
+  await page.goto('/certificados.html');
+  await conferir('.cabecalho button:visible, .chip:visible');
+  await page.goto('/portfolio.html');
+  await conferir('.filtros select, .com-demo');
+  if (isMobile) await conferir('.tags .tag-link');
+  await page.getByRole('button', { name: /Assistir: HEALTH-SEC/ }).click();
+  await conferir('.dialogo-demo .botao-icone');
+});
+
+test('cabeçalho mantém os comandos acessíveis no espaço útil do zoom de 200%', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/portfolio.html');
+  for (const largura of [160, 180, 187, 195, 384, 640, 720]) {
+    await page.setViewportSize({ width: largura, height: 422 });
+    const medidas = await page.locator('.cabecalho .botoes button').evaluateAll(botoes =>
+      botoes.map(botao => botao.getBoundingClientRect()).map(({ left, right, width, height }) =>
+        left >= 0 && right <= globalThis.innerWidth && width >= 44 && height >= 44),
+    );
+    expect(medidas, `Comandos a ${largura}px`).toEqual([true, true, true, true, true]);
+    await expect(page.locator('html')).toHaveJSProperty('scrollWidth', largura);
+    await page.locator('#botao-menu').click();
+    await expect(page.locator('.menu a').first()).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#botao-menu')).toBeFocused();
+  }
+});
+
 test('Atalho / mantém a busca visível sem fontes web e com texto a 200% (H2)', async ({ page, isMobile }) => {
   if (!isMobile) await page.setViewportSize({ width: 900, height: 720 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -131,6 +168,9 @@ test('título e Assistir cabem na primeira tela sem sobreposição (CS-01)', asy
   await page.goto('/portfolio.html');
   const primeiro = page.getByRole('article', { name: /HEALTH-SEC/ });
   await expect(primeiro).toBeVisible();
+  await expect(primeiro.locator('img')).toHaveAttribute('loading', 'eager');
+  await expect(primeiro.locator('img')).toHaveAttribute('fetchpriority', 'high');
+  await expect(page.locator('#lista-projetos img[fetchpriority="high"]')).toHaveCount(1);
   await primeiro.evaluate(async artigo => {
     await artigo.ownerDocument.fonts.ready;
     await Promise.all(artigo.closest('li').getAnimations().map(a => a.finished));

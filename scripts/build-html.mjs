@@ -89,6 +89,7 @@ function montarPaginaIndividual(pagina, contexto) {
     DESCRICAO: escapar(pagina.descricao),
     SEO_META: renderizarMetaSeoHtml(pagina, { urlBase, perfil }),
     ESTILOS: renderizarEstilos(estilosPagina),
+    MIDIA_FONTES: pagina.rotaAtiva === 'portfolio' ? ' media="print, (scripting: none)" id="fontes-catalogo"' : '',
     HEAD_EXTRA: pagina.headExtra ? `${normalizarLF(pagina.headExtra).trimEnd()}\n` : '',
   };
 

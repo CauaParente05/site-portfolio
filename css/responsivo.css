@@ -5,6 +5,10 @@
 
 /* Com texto ampliado, nomes longos não devem alargar as colunas. */
 @media screen {
+    .botao-icone, .chip, .botao-copiar, .redes a, .term-botao, .menu a {
+        min-width: 44px; min-height: 44px;
+    }
+    .term-barra, .term-controles, .redes { flex-wrap: wrap; }
     .cv-folha, .bio-layout, .numeros, .stack { overflow-wrap: anywhere; }
     .projeto-meta { flex-wrap: wrap; }
     .linha-do-tempo li { grid-template-columns: min(6.5rem, 36%) 1fr; }
@@ -65,7 +69,6 @@ html.menu-aberto { overflow: hidden; }
     #botao-movimento { width: 44px; }
     #botao-movimento span { display: none; }
     .menu-aberto #botao-movimento { visibility: hidden; }
-    .cabecalho .botoes .botao-icone { min-width: 44px; min-height: 44px; }
     .menu a {
         display: flex; justify-content: space-between; align-items: baseline;
         padding: 1rem 0; border-bottom: 1px solid var(--linha);
@@ -75,6 +78,15 @@ html.menu-aberto { overflow: hidden; }
     .menu a[aria-current="page"]::before { display: none; }
     .menu a[aria-current="page"] { color: var(--acento-texto); }
     .botoes { border-left: 0; padding-left: 0; }
+}
+
+/* Cinco comandos de 44px deixam de caber entre as margens com zoom. */
+@media screen and (width < 252px) {
+    html:root { --header-h: 136px; }
+    .cabecalho .container { width: calc(100% - 24px); }
+    .cabecalho .navegacao { width: 100%; }
+    .cabecalho .botoes { flex-wrap: wrap; }
+    .cabecalho [data-dica]::before { display: none; }
 }
 
 @media (max-width: 760px) {
@@ -103,7 +115,9 @@ html.menu-aberto { overflow: hidden; }
 }
 
 @media (max-width: 560px) {
-    .bio-ficha { grid-template-columns: minmax(0, 1fr); }
+    /* A largura em ch mudava a quebra do título durante a troca da fonte. */
+    .pagina-topo h1 { max-width: 9.5em; }
+    .bio-ficha { grid-template-columns: minmax(0, 1fr); font-size-adjust: ch-width 0.6; }
     .marca-texto { font-size: 0.9rem; }
 }
 

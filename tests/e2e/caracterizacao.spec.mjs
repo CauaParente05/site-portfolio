@@ -234,6 +234,24 @@ test.describe('Caracterização do portfólio atual (F5, RNF03, RNF06)', () => {
     await expect(page).toHaveURL(/portfolio.html$/);
   });
 
+  test('carregamento reserva espaço para os filtros sem oferecer controles inativos', async ({ page }) => {
+    let liberar;
+    const bloqueio = new Promise(resolve => { liberar = resolve; });
+    await page.route('**/dados/projetos.js', async rota => {
+      await bloqueio;
+      await rota.continue();
+    });
+    await page.goto('/portfolio.html', { waitUntil: 'commit' });
+    const status = page.locator('#status-resultado');
+    await expect(status).toContainText('Carregando');
+    await expect(page.locator('.filtros')).toBeHidden();
+    const topo = await status.evaluate(elemento => elemento.getBoundingClientRect().top);
+    liberar();
+    await expect(page.locator('.filtros')).toBeVisible();
+    await expect(page.locator('#fontes-catalogo')).toHaveJSProperty('media', 'all');
+    expect(await status.evaluate(elemento => elemento.getBoundingClientRect().top)).toBeCloseTo(topo, 0);
+  });
+
   test('recupera catálogo após falha de carregamento', async ({ page, monitor }) => {
     monitor.permitir404('/dados/projetos.js');
     await page.route('**/dados/projetos.js', rota => rota.fulfill({ status: 404 }), { times: 1 });
@@ -243,6 +261,19 @@ test.describe('Caracterização do portfólio atual (F5, RNF03, RNF06)', () => {
     await page.getByRole('button', { name: 'Tentar novamente' }).click();
     await expect(page.locator('#lista-projetos h2')).toHaveCount(2);
     await expect(page.locator('#busca')).toHaveValue('FastAPI');
+  });
+
+  test('mídia indisponível mantém contexto, destino e retorno de foco', async ({ page }) => {
+    await page.route('**/midia/health-sec.mp4', rota => rota.fulfill({ contentType: 'video/mp4', body: '' }));
+    await page.goto('/portfolio.html');
+    const assistir = page.getByRole('button', { name: /Assistir: HEALTH-SEC/ });
+    await assistir.click();
+    const dialogo = page.getByRole('dialog', { name: /HEALTH-SEC/ });
+    await expect(dialogo.getByRole('status')).toContainText('conexão');
+    await expect(dialogo.locator('.demo-legenda')).toContainText('MySQL');
+    await expect(dialogo.getByRole('link')).toHaveAttribute('href', 'midia/health-sec.mp4');
+    await page.keyboard.press('Escape');
+    await expect(assistir).toBeFocused();
   });
 
   test('abre e fecha demonstrações de vídeo e terminal em portfolio.html', async ({ page }) => {

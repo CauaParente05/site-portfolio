@@ -300,6 +300,9 @@ function criarDialogo() {
 
   document.body.appendChild(dialogo);
   palco = dialogo.querySelector('.demo-palco');
+  palco.addEventListener('error', ({ target }) => {
+    if (target.matches('video, img')) palco.innerHTML = '<p class="demo-carregando" role="status">Mídia indisponível. Verifique a conexão com a internet e tente novamente.</p>';
+  }, true);
   abas = dialogo.querySelector('.demo-abas');
   legenda = dialogo.querySelector('.demo-legenda');
   tituloEl = dialogo.querySelector('#demo-titulo');

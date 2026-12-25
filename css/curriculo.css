@@ -152,6 +152,18 @@
     .cv-stack-grupo { grid-template-columns: 1fr; gap: 0.2rem; }
 }
 
+@media screen and (max-width: 450px) {
+    /* Reservar as mesmas linhas antes e depois de carregar Geist. */
+    .cv-acoes .botao { flex-basis: 100%; }
+    .cv-acoes .botao-copiar { flex-shrink: 1; }
+    .cv-cabecalho .selo-disponibilidade {
+        display: grid; grid-template-columns: auto minmax(0, 1fr);
+        border-radius: var(--raio); font-size-adjust: ch-width 0.6;
+    }
+    .cv-cabecalho .selo-disponibilidade-local { grid-column: 2; }
+    .cv-cabecalho .selo-disponibilidade-local::before { content: none; }
+}
+
 /* ---------- Movimento reduzido ---------- */
 html[data-movimento="reduzido"] .cv-contatos a,
 html[data-movimento="reduzido"] .cv-projeto-link a,

@@ -52,6 +52,17 @@ function extrairBlocoMenu(html) {
 }
 
 describe('Normalização LF e montagem determinística de HTML (Task 1.3)', () => {
+  it('antecipa a primeira capa do catálogo apenas em Projetos', () => {
+    const primeiro = PROJETOS.toSorted((a, b) => b.data.localeCompare(a.data) || a.titulo.localeCompare(b.titulo, 'pt-BR'))[0];
+    for (const [rota, html] of montarHtmlPaginas()) {
+      const capas = [...html.matchAll(/<link rel="preload" as="image" href="([^"]+)"/g)].map(item => item[1]);
+      assert.deepEqual(capas, rota === 'portfolio.html' ? [primeiro.demos[0].capa] : []);
+      if (rota === 'portfolio.html') {
+        assert.match(html, /fonts\.googleapis\.com\/css2[^>]+media="print, \(scripting: none\)"/);
+      }
+    }
+  });
+
   it('normaliza CRLF e CR para LF', () => {
     assert.equal(normalizarLF('a\r\nb\rc\n'), 'a\nb\nc\n');
   });

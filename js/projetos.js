@@ -10,7 +10,7 @@ import {
   validarEstudoDeCaso,
 } from './estudo-caso-logica.js';
 import { calcularMetricasProjetos } from './metricas.js';
-import { escapar, formatarData, icone, linkSeguro, montarUrlTag, normalizar, slug } from './utils.js';
+import { compararProjetosRecentes, escapar, formatarData, icone, linkSeguro, montarUrlTag, normalizar, slug } from './utils.js';
 
 export const ICONE_DEMO = {
   jogo: 'i-controle',
@@ -28,10 +28,8 @@ const SELO_DEMO = {
   imagem: 'Imagem',
 };
 
-const porData = (a, b) => b.data.localeCompare(a.data) || a.titulo.localeCompare(b.titulo, 'pt-BR');
-
 // Capa clicável no topo do card: imagem da demonstração ou prévia de terminal.
-function criarCapa(projeto, demo, carregamento = 'lazy') {
+function criarCapa(projeto, demo, prioritaria = false) {
   const idDemo = slug(projeto.titulo);
   const rotulo = `${demo.rotulo}: ${projeto.titulo}`;
   const atributos = `type="button" data-demo="${idDemo}" aria-label="${escapar(rotulo)}" aria-haspopup="dialog"`;
@@ -39,8 +37,9 @@ function criarCapa(projeto, demo, carregamento = 'lazy') {
   const selo = `<span class="capa-selo" aria-hidden="true">${escapar(SELO_DEMO[demo.tipo])}</span>`;
 
   if (demo.capa) {
+    const carga = prioritaria ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"';
     return `<div class="projeto-capa">
-            <img src="${linkSeguro(demo.capa)}" alt="" loading="${carregamento}" decoding="async">${selo}${acao}</div>`;
+            <img src="${linkSeguro(demo.capa)}" alt="" ${carga} decoding="async">${selo}${acao}</div>`;
   }
 
   const linhas = (demo.previa ?? [])
@@ -113,7 +112,7 @@ function criarTags(projeto, termoAtivo = '') {
   return `<ul class="tags" aria-label="Tecnologias">${itens}</ul>`;
 }
 
-function criarCard(projeto, nivelTitulo = 'h3', termoAtivo = '') {
+function criarCard(projeto, termoAtivo, primeiro) {
   const demo = projeto.demos?.[0];
   const idProjeto = slug(projeto.titulo);
   return `
@@ -123,8 +122,8 @@ function criarCard(projeto, nivelTitulo = 'h3', termoAtivo = '') {
                     <span>${escapar(CATEGORIAS[projeto.categoria])}</span>
                     ${criarPapel(projeto)}
                 </div>
-                <${nivelTitulo} id="proj-${idProjeto}">${escapar(projeto.titulo)}</${nivelTitulo}>
-                ${demo ? criarCapa(projeto, demo) : ''}
+                <h2 id="proj-${idProjeto}">${escapar(projeto.titulo)}</h2>
+                ${demo ? criarCapa(projeto, demo, primeiro) : ''}
                 <p class="projeto-contexto">${escapar(projeto.contexto)}</p>
                 <p class="projeto-descricao">${escapar(projeto.descricao)}</p>
                 ${criarTags(projeto, termoAtivo)}
@@ -172,7 +171,7 @@ function criarDestaque(projeto) {
 export function iniciarInicio() {
   const destaques = document.getElementById('destaques');
   if (destaques) {
-    const lista = PROJETOS.filter((projeto) => projeto.destaque).sort(porData);
+    const lista = PROJETOS.filter((projeto) => projeto.destaque).sort(compararProjetosRecentes);
     destaques.innerHTML = lista.map(criarDestaque).join('');
   }
 
@@ -251,10 +250,10 @@ export function iniciarPortfolio() {
     });
 
     resultado = resultado.sort(
-      estado.ordem === 'az' ? (a, b) => a.titulo.localeCompare(b.titulo, 'pt-BR') : porData,
+      estado.ordem === 'az' ? (a, b) => a.titulo.localeCompare(b.titulo, 'pt-BR') : compararProjetosRecentes,
     );
 
-    lista.innerHTML = resultado.map((projeto) => criarCard(projeto, 'h2', termoAtivo)).join('');
+    lista.innerHTML = resultado.map((projeto, indice) => criarCard(projeto, termoAtivo, indice === 0)).join('');
     vazio.hidden = resultado.length > 0;
 
     const filtrado = Boolean(

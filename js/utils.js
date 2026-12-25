@@ -3,6 +3,17 @@
  * Não acessa `window`, `document` nem `location`, permitindo uso direto em Node (`node:test`).
  */
 
+/**
+ * Ordena o catálogo e a pré-carga pela mesma data, com desempate por título.
+ *
+ * @param {{data: string, titulo: string}} a Primeiro projeto.
+ * @param {{data: string, titulo: string}} b Segundo projeto.
+ * @returns {number} Negativo quando o primeiro projeto precede o segundo.
+ */
+export function compararProjetosRecentes(a, b) {
+  return b.data.localeCompare(a.data) || a.titulo.localeCompare(b.titulo, 'pt-BR');
+}
+
 // Meses abreviados conforme ABNT NBR 6023: "maio" não recebe ponto.
 const MESES_ABNT = [
   'jan.',

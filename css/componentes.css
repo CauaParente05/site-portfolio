@@ -206,7 +206,7 @@
 }
 @media screen and (pointer: coarse), screen and (max-width: 760px) {
     .tags { gap: 8px; }
-    .tags .tag-link { min-height: 44px; padding: 6px 12px; }
+    .tags .tag-link { min-width: 44px; min-height: 44px; justify-content: center; padding: 6px 12px; }
 }
 html[data-movimento="reduzido"] .tags .tag-link { transition: none; }
 @media (prefers-reduced-motion: reduce) {
@@ -248,6 +248,11 @@ html[data-movimento="reduzido"] .tags .tag-link { transition: none; }
 .filtros {
     display: grid; gap: 0.75rem; align-items: end;
     grid-template-columns: 1.5fr 1.3fr 1fr 1fr auto;
+}
+/* Reservar o espaço durante a importação sem expor campos ainda inativos. */
+.js .secao-lista:has(.filtros[hidden]):has(#falha-catalogo[hidden]) { min-height: 100vh; }
+.js .secao-lista:has(#falha-catalogo[hidden]) .filtros[hidden] {
+    display: grid !important; visibility: hidden;
 }
 .filtros label { min-width: 0; color: var(--texto-suave); font-size: 0.875rem; }
 .busca { position: relative; }
