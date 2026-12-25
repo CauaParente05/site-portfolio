@@ -158,10 +158,8 @@ test.describe('Acessibilidade WCAG 2.2 AA — diálogos interativos (RNF02)', ()
       const dialogo = page.locator('dialog.dialogo-demo[open]');
       await expect(dialogo).toBeVisible();
 
-      const botaoMostrarTudo = dialogo.getByRole('button', { name: 'Mostrar tudo de uma vez' });
-      if (await botaoMostrarTudo.isVisible()) {
-        await botaoMostrarTudo.click();
-      }
+      // A gravação e seus controles chegam depois da abertura do diálogo.
+      await dialogo.getByRole('button', { name: 'Mostrar tudo de uma vez' }).click();
       await expect(dialogo.getByLabel('Saída do terminal')).toContainText('./banker 10 5 7');
 
       await auditarAcessibilidade(page, `Demo local terminal (tema ${tema})`, { seletorEscopo: 'dialog[open]' });

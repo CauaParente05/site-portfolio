@@ -9,7 +9,7 @@
         min-width: 44px; min-height: 44px;
     }
     .term-barra, .term-controles, .redes { flex-wrap: wrap; }
-    .cv-folha, .bio-layout, .numeros, .stack { overflow-wrap: anywhere; }
+    .cv-folha, .bio-layout, .numeros, .stack, .projeto-descricao, .rodape-marca { overflow-wrap: anywhere; }
     .projeto-meta { flex-wrap: wrap; }
     .linha-do-tempo li { grid-template-columns: min(6.5rem, 36%) 1fr; }
 

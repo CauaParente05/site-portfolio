@@ -47,6 +47,22 @@ test('cabeçalho mantém os comandos acessíveis no espaço útil do zoom de 200
   }
 });
 
+test('descrições e marca do rodapé com letras espaçadas cabem a 160 px úteis', async ({ page }) => {
+  await page.setViewportSize({ width: 160, height: 422 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/portfolio.html');
+  // Exercitar uma largura de texto maior mesmo em sistemas com fontes estreitas.
+  const textos = page.locator('.projeto-descricao, .rodape-marca');
+  await textos.evaluateAll(elementos => {
+    for (const elemento of elementos) elemento.style.letterSpacing = '0.12em';
+  });
+  const excessos = await textos.evaluateAll(elementos => elementos
+    .filter(elemento => elemento.scrollWidth > elemento.parentElement.clientWidth + 1)
+    .map(elemento => elemento.className));
+  expect(excessos).toEqual([]);
+  await expect(page.locator('html')).toHaveJSProperty('scrollWidth', 160);
+});
+
 test('Atalho / mantém a busca visível sem fontes web e com texto a 200% (H2)', async ({ page, isMobile }) => {
   if (!isMobile) await page.setViewportSize({ width: 900, height: 720 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
