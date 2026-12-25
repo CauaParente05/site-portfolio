@@ -1,3 +1,4 @@
+import { PROJETOS } from '../../dados/projetos.js';
 import { test, expect } from './fixtures.mjs';
 
 const PAGINAS = [
@@ -82,11 +83,70 @@ for (const [rota, seletorTexto] of PAGINAS) {
     expect.soft(Math.min(...tamanhos), 'Tamanho mínimo do texto comum').toBeGreaterThanOrEqual(16);
 
     // A fixture substitui as fontes externas. Conferir o recorte local além do overflow da página.
-    const cortes = await page.locator('html, .marca, main h1, .capa-tipografica').evaluateAll((elementos) =>
+    const cortes = await page.locator('html, .marca, main h1, .capa-acao').evaluateAll((elementos) =>
       elementos.filter((e) => e.scrollWidth > e.clientWidth + 1 ||
-        (e.matches('.capa-tipografica') && e.scrollHeight > e.clientHeight + 1))
+        (e.matches('.capa-acao') && e.scrollHeight > e.clientHeight + 1))
         .map((e) => e.className || e.tagName),
     );
     expect(cortes, 'Elementos com texto cortado ou rolagem lateral').toEqual([]);
   });
 }
+
+for (const rota of ['/', '/portfolio.html']) {
+  test(`ação principal única mesmo sem imagem em ${rota}`, async ({ page, monitor }) => {
+    monitor.permitir404('/midia/health-sec.webp');
+    await page.route('**/midia/health-sec.webp', rotaImagem => rotaImagem.fulfill({ status: 404 }));
+    await page.goto(rota);
+    const artigos = page.locator('article.projeto, article.destaque');
+    await expect(artigos).toHaveCount(rota === '/' ? 4 : PROJETOS.length);
+    const itens = await artigos.evaluateAll(lista => lista.map(artigo => {
+      const titulo = artigo.querySelector('h2, h3');
+      const capa = artigo.querySelector('.projeto-capa, .capa-tipografica');
+      return {
+        titulo: titulo.textContent,
+        acionadores: artigo.querySelectorAll('[data-demo]').length,
+        capaDepois: capa ? Boolean(titulo.compareDocumentPosition(capa) & globalThis.Node.DOCUMENT_POSITION_FOLLOWING) : null,
+      };
+    }));
+    for (const item of itens) {
+      const projeto = PROJETOS.find(p => p.titulo === item.titulo);
+      const temDemo = Boolean(projeto.demos?.length);
+      expect(item.acionadores, item.titulo).toBe(temDemo ? 1 : 0);
+      expect(item.capaDepois, item.titulo).toBe(temDemo ? true : null);
+    }
+    const botao = page.getByRole('button', { name: /^Assistir: HEALTH-SEC/ });
+    await botao.scrollIntoViewIfNeeded();
+    const imagem = artigos.first().locator('img');
+    await expect(imagem).toHaveJSProperty('complete', true);
+    await expect(imagem).toHaveJSProperty('naturalWidth', 0);
+    await botao.focus();
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('dialog').locator('video')).toHaveAttribute('src', 'midia/health-sec.mp4');
+    await page.keyboard.press('Escape');
+    await expect(botao).toBeFocused();
+  });
+}
+
+test('título e Assistir cabem na primeira tela sem sobreposição (CS-01)', async ({ page }) => {
+  await page.goto('/portfolio.html');
+  const primeiro = page.getByRole('article', { name: /HEALTH-SEC/ });
+  await expect(primeiro).toBeVisible();
+  await primeiro.evaluate(async artigo => {
+    await artigo.ownerDocument.fonts.ready;
+    await Promise.all(artigo.closest('li').getAnimations().map(a => a.finished));
+  });
+  expect(await page.evaluate(() => globalThis.scrollY)).toBe(0);
+  for (const alvo of [primeiro.getByRole('heading'), primeiro.getByText('Assistir', { exact: true })]) {
+    const medidas = await alvo.evaluate(el => {
+      const doc = el.ownerDocument;
+      const r = el.getBoundingClientRect();
+      const controle = el.closest('button') || el;
+      const livre = [r.left + 4, r.x + r.width / 2, r.right - 4].every(x =>
+        [r.top + 4, r.y + r.height / 2, r.bottom - 4].every(y => controle.contains(doc.elementFromPoint(x, y))));
+      return { topo: r.top, fim: r.bottom, altura: doc.documentElement.clientHeight, livre };
+    });
+    expect(medidas.topo).toBeGreaterThanOrEqual(0);
+    expect(medidas.fim).toBeLessThanOrEqual(medidas.altura);
+    expect(medidas.livre).toBe(true);
+  }
+});

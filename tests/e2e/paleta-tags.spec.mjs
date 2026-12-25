@@ -367,12 +367,9 @@ test.describe('Navegação Conectada: Paleta Ctrl+K e Tags Clicáveis (F3, RN06,
       globalThis.__semReload = true;
     });
 
-    const grupoCategoria = page.locator('#filtro-categoria');
-    const botaoSistemas = grupoCategoria.locator('[data-valor="sistemas"]');
-    const botaoTodas = grupoCategoria.locator('[data-valor="todas"]');
-
-    await botaoSistemas.click();
-    await expect(botaoSistemas).toHaveAttribute('aria-pressed', 'true');
+    const area = page.getByRole('combobox', { name: 'Área' });
+    await area.selectOption('sistemas');
+    await expect(area).toHaveValue('sistemas');
     await expect(page.locator('#lista-projetos > li')).toHaveCount(5);
 
     // Act — clicar na tag "C" dentro de um card de Sistemas em C
@@ -383,8 +380,7 @@ test.describe('Navegação Conectada: Paleta Ctrl+K e Tags Clicáveis (F3, RN06,
     expect(await page.evaluate(() => globalThis.__semReload)).toBe(true);
     await expect(page).toHaveURL(/\/portfolio\.html\?q=C$/);
     await expect(page.locator('#busca')).toHaveValue('C');
-    await expect(botaoTodas).toHaveAttribute('aria-pressed', 'true');
-    await expect(botaoSistemas).toHaveAttribute('aria-pressed', 'false');
+    await expect(area).toHaveValue('todas');
     await expect(page.getByRole('heading', { level: 2, name: 'Revitaliza Recife' })).toBeVisible();
     await expect(page.locator('#lista-projetos a[data-tag="C"]').first()).toHaveAttribute('aria-current', 'true');
 

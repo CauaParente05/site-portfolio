@@ -89,7 +89,6 @@ html:has(:focus-visible) { scroll-behavior: auto; }
     animation: none !important; opacity: 1; clip-path: none; transform: none;
 }
 .js .revelar-midia.sem-entrada { clip-path: none; }
-.projeto-capa .capa-acao:focus-visible { outline-offset: -4px; }
 dialog[open]:has(:focus-visible), dialog[open]:has(:focus-visible)::backdrop {
     animation-duration: 0s !important;
 }

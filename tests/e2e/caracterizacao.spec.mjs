@@ -177,9 +177,13 @@ test.describe('Caracterização do portfólio atual (F5, RNF03, RNF06)', () => {
 
     const status = page.getByRole('status').first();
     const campoBusca = page.getByLabel('Buscar projetos', { exact: true });
-    const grupoArea = page.getByRole('group', { name: 'Filtrar por área' });
-    const grupoPapel = page.getByRole('group', { name: 'Filtrar por participação' });
-    const botaoDemo = page.getByRole('button', { name: /Com demonstração/i });
+    const area = page.getByRole('combobox', { name: 'Área' });
+    const papel = page.getByRole('combobox', { name: 'Participação' });
+    const demo = page.getByRole('checkbox', { name: /Com demonstração/i });
+    const ordem = page.getByRole('combobox', { name: 'Ordenar' });
+    await expect(area).toHaveValue('todas');
+    await expect(area.getByRole('option').first()).toHaveText('Todas (21)');
+    expect(await campoBusca.evaluate(el => parseFloat(globalThis.getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(16);
 
     await expect(status).toContainText('Mostrando todos os 21 projetos');
 
@@ -189,9 +193,12 @@ test.describe('Caracterização do portfólio atual (F5, RNF03, RNF06)', () => {
     await expect(page.getByRole('heading', { level: 2, name: 'SENSE · SEBRAE-PE' })).toBeVisible();
     await expect(page.getByRole('heading', { level: 2, name: 'Prática FastAPI' })).toBeVisible();
 
-    await grupoArea.getByRole('button', { name: /Web e full-stack/i }).click();
-    await grupoPapel.getByRole('button', { name: 'Colaborei' }).click();
-    await botaoDemo.click();
+    await ordem.selectOption('az');
+    await expect(page.locator('#lista-projetos h2')).toHaveText(['Prática FastAPI', 'SENSE · SEBRAE-PE']);
+    await area.selectOption('web');
+    await papel.selectOption('colaborador');
+    await demo.check();
+    await expect(page).toHaveURL(/ordem=az/);
 
     await expect(page).toHaveURL(/q=FastAPI/);
     await expect(page).toHaveURL(/categoria=web/);
@@ -205,11 +212,37 @@ test.describe('Caracterização do portfólio atual (F5, RNF03, RNF06)', () => {
     await page.reload({ waitUntil: 'domcontentloaded' });
 
     await expect(campoBusca).toHaveValue('FastAPI');
-    await expect(grupoArea.getByRole('button', { name: /Web e full-stack/i })).toHaveAttribute('aria-pressed', 'true');
-    await expect(grupoPapel.getByRole('button', { name: 'Colaborei' })).toHaveAttribute('aria-pressed', 'true');
-    await expect(botaoDemo).toHaveAttribute('aria-pressed', 'true');
+    await expect(area).toHaveValue('web');
+    await expect(papel).toHaveValue('colaborador');
+    await expect(demo).toBeChecked();
+    await expect(ordem).toHaveValue('az');
     await expect(status).toContainText('Mostrando 1 de 21 projetos');
     await expect(page.getByRole('heading', { level: 2, name: 'SENSE · SEBRAE-PE' })).toBeVisible();
+  });
+
+  test('anuncia zero resultados e devolve o foco ao limpar', async ({ page }) => {
+    await page.goto('/portfolio.html?categoria=web&demo=1');
+    const busca = page.getByLabel('Buscar projetos', { exact: true });
+    await busca.fill('inexistente999');
+    const status = page.locator('#status-resultado[role=status]');
+    await expect(status).toContainText('0 de 21');
+    await expect(busca).toBeFocused();
+    await page.getByRole('button', { name: 'Mostrar todos os projetos' }).click();
+    await expect(busca).toBeFocused();
+    await expect(busca).toHaveValue('');
+    await expect(status).toContainText('todos os 21');
+    await expect(page).toHaveURL(/portfolio.html$/);
+  });
+
+  test('recupera catálogo após falha de carregamento', async ({ page, monitor }) => {
+    monitor.permitir404('/dados/projetos.js');
+    await page.route('**/dados/projetos.js', rota => rota.fulfill({ status: 404 }), { times: 1 });
+    await page.goto('/portfolio.html?q=FastAPI');
+    await expect(page.locator('#status-resultado')).toContainText('Não foi possível');
+    await expect(page.getByRole('main').getByRole('link', { name: /GitHub/ })).toBeVisible();
+    await page.getByRole('button', { name: 'Tentar novamente' }).click();
+    await expect(page.locator('#lista-projetos h2')).toHaveCount(2);
+    await expect(page.locator('#busca')).toHaveValue('FastAPI');
   });
 
   test('abre e fecha demonstrações de vídeo e terminal em portfolio.html', async ({ page }) => {

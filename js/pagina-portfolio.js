@@ -12,6 +12,7 @@ import { iniciarPortfolio } from './projetos.js';
 function iniciar() {
   iniciarComum();
   iniciarPortfolio();
+  document.querySelector('.filtros').hidden = false;
   iniciarDemos();
   iniciarEstudoCaso();
   iniciarAnimacoes();

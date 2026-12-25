@@ -63,6 +63,9 @@ test.describe('Estudos de Caso Técnicos e Deep-Link (F1, RN01, RN02, RN03, RNF0
     await expect(dialogo.getByRole('button', { name: 'Assistir' })).toBeVisible();
     const linkCodigo = dialogo.getByRole('link', { name: /Código/ });
     await expect(linkCodigo).toBeVisible();
+    await expect(linkCodigo).toHaveAccessibleName('Código (abre em nova aba)');
+    await expect(linkCodigo.locator('svg')).toHaveCount(1);
+    await expect(linkCodigo.locator('use')).toHaveAttribute('href', '#i-externo');
     await expect(linkCodigo).toHaveAttribute('href', 'https://github.com/CauaParente05/HEALTH-SEC');
     await expect(linkCodigo).toHaveAttribute('target', '_blank');
     await expect(linkCodigo).toHaveAttribute('rel', 'noopener noreferrer');
@@ -153,8 +156,20 @@ test.describe('Estudos de Caso Técnicos e Deep-Link (F1, RN01, RN02, RN03, RNF0
     const campoManual = dialogo.locator('#estudo-url-manual');
     await expect(campoManual).toBeVisible();
     await expect(campoManual).toBeFocused();
+    expect(await campoManual.evaluate(el => el.value.slice(el.selectionStart, el.selectionEnd)))
+      .toBe(await campoManual.inputValue());
     await expect(campoManual).toHaveValue(/\/portfolio\.html\?projeto=health-sec$/);
     await expect(dialogo.getByRole('status')).toHaveText('Copie o link manualmente');
+  });
+
+  test('abre estudo excluído pelos filtros e mantém a lista ao fechar', async ({ page }) => {
+    await page.goto('/portfolio.html?categoria=sistemas&ordem=az&projeto=health-sec');
+    await expect(page.getByRole('dialog', { name: /HEALTH-SEC/ })).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page).toHaveURL(/portfolio.html\?categoria=sistemas&ordem=az$/);
+    await expect(page.locator('#filtro-categoria')).toHaveValue('sistemas');
+    await expect(page.locator('#lista-projetos h2')).toHaveCount(5);
+    await expect(page.locator('#lista-projetos')).not.toContainText('HEALTH-SEC');
   });
 
   test('coexiste com filtros na URL (?categoria=web&projeto=health-sec) e preserva categoria ao fechar (RN02)', async ({
@@ -171,7 +186,7 @@ test.describe('Estudos de Caso Técnicos e Deep-Link (F1, RN01, RN02, RN03, RNF0
     await expect(dialogo.getByRole('heading', { level: 2, name: 'HEALTH-SEC · Sala de Vacina' })).toBeVisible();
 
     // Lista filtrada ao fundo permanece aplicada com categoria=web (6 projetos).
-    await expect(page.locator('#filtro-categoria [data-valor="web"]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#filtro-categoria')).toHaveValue('web');
     await expect(page.locator('#status-resultado')).toContainText('Mostrando 6 de 21 projetos');
     await expect(page.locator('#lista-projetos > li')).toHaveCount(6);
 
@@ -185,7 +200,7 @@ test.describe('Estudos de Caso Técnicos e Deep-Link (F1, RN01, RN02, RN03, RNF0
 
     await expect(dialogo).toHaveCount(0);
     await expect(page).toHaveURL(/\/portfolio\.html\?categoria=web$/);
-    await expect(page.getByRole('button', { name: /Web e full-stack/i })).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByRole('combobox', { name: 'Área' })).toHaveValue('web');
     await expect(page.locator('#lista-projetos > li')).toHaveCount(6);
     await expect(page.getByRole('heading', { level: 2, name: 'Revitaliza Recife' })).toHaveCount(0);
   });
@@ -213,6 +228,7 @@ test.describe('Estudos de Caso Técnicos e Deep-Link (F1, RN01, RN02, RN03, RNF0
 
     const acoes = dialogo.locator('.estudo-acoes');
     await expect(acoes).toContainText('Código privado');
+    expect(await acoes.getByText('Código privado').evaluate(el => el.tabIndex)).toBe(-1);
     await expect(acoes.locator('a')).toHaveCount(0);
     await expect(dialogo.locator('a[href*="github.com"]')).toHaveCount(0);
     await expect(dialogo.locator('[data-estudo-demo]')).toHaveCount(0);
@@ -287,4 +303,18 @@ test.describe('Estudos de Caso Técnicos e Deep-Link (F1, RN01, RN02, RN03, RNF0
     await expect(dialogo.locator('.estudo-status')).toHaveText('');
     await expect(page).toHaveURL(/\/portfolio\.html$/);
   });
+});
+
+test('destinos externos têm um símbolo e um aviso por nova aba', async ({ page }) => {
+  await page.goto('/portfolio.html');
+  const links = page.locator('.projeto-links a[target="_blank"]');
+  await expect(links.first()).toBeVisible();
+  for (const link of await links.all()) {
+    await expect(link.locator('svg')).toHaveCount(1);
+    await expect(link.locator('use')).toHaveAttribute('href', '#i-externo');
+    await expect(link).toHaveAccessibleName(/^[^(]+\(abre em nova aba\)$/);
+  }
+  for (const privado of await page.locator('.projeto-links .privado').all()) {
+    expect(await privado.evaluate(el => el.tabIndex)).toBe(-1);
+  }
 });

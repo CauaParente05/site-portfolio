@@ -6,15 +6,10 @@
 /* Com texto ampliado, nomes longos não devem alargar as colunas. */
 @media screen {
     .cv-folha, .bio-layout, .numeros, .stack { overflow-wrap: anywhere; }
-    .campo-select, .projeto-meta { flex-wrap: wrap; }
+    .projeto-meta { flex-wrap: wrap; }
     .linha-do-tempo li { grid-template-columns: min(6.5rem, 36%) 1fr; }
 
-    /* Com a navegação em várias linhas, a busca fixa ficaria sob o cabeçalho.
-       44rem ainda cabem na coluna de 706px do tablet com texto padrão. */
     .secao-lista { container-type: inline-size; }
-    @container (width < 44rem) {
-        .filtros { position: static; }
-    }
     #certificados-destaque, .contato .container { container-type: inline-size; }
     @container (width < 48rem) {
         #certificados-destaque .cert { grid-template-columns: minmax(0, 1fr) auto; gap: 0.75rem 1rem; overflow-wrap: anywhere; }
@@ -102,7 +97,6 @@ html.menu-aberto { overflow: hidden; }
     .cert-horas { display: block; grid-column: 2; grid-row: 1; }
     .rodape-topo { flex-direction: column; align-items: flex-start; }
     .rodape-dica { display: none; }
-    .filtros { position: static; }
     .dialogo-demo { width: 100vw; max-width: 100vw; max-height: 100vh; height: 100vh; margin: 0; border-radius: 0; }
     .demo-palco, .demo-abas, .demo-legenda { padding-inline: 12px; }
     .term-tela { height: 58vh; font-size: 0.76rem; }

@@ -34,11 +34,12 @@ const porData = (a, b) => b.data.localeCompare(a.data) || a.titulo.localeCompare
 function criarCapa(projeto, demo, carregamento = 'lazy') {
   const idDemo = slug(projeto.titulo);
   const rotulo = `${demo.rotulo}: ${projeto.titulo}`;
-  const acao = `<button type="button" class="capa-acao" data-demo="${idDemo}" aria-label="${escapar(rotulo)}">${icone(ICONE_DEMO[demo.tipo])}${escapar(demo.rotulo)}</button>`;
-  const selo = `<span class="capa-selo">${escapar(SELO_DEMO[demo.tipo])}</span>`;
+  const atributos = `type="button" data-demo="${idDemo}" aria-label="${escapar(rotulo)}" aria-haspopup="dialog"`;
+  const acao = `<button class="abrir-demo" ${atributos}><span class="capa-acao">${icone(ICONE_DEMO[demo.tipo])}${escapar(demo.rotulo)}</span></button>`;
+  const selo = `<span class="capa-selo" aria-hidden="true">${escapar(SELO_DEMO[demo.tipo])}</span>`;
 
   if (demo.capa) {
-    return `<div class="projeto-capa" data-demo="${idDemo}">
+    return `<div class="projeto-capa">
             <img src="${linkSeguro(demo.capa)}" alt="" loading="${carregamento}" decoding="async">${selo}${acao}</div>`;
   }
 
@@ -50,18 +51,9 @@ function criarCapa(projeto, demo, carregamento = 'lazy') {
     )
     .join('\n');
 
-  return `<div class="projeto-capa capa-terminal" data-demo="${idDemo}">
+  return `<div class="projeto-capa capa-terminal">
         <span class="mini-barra" aria-hidden="true"><i></i><i></i><i></i></span>
         <code aria-hidden="true">${linhas}<b class="cursor"></b></code>${selo}${acao}</div>`;
-}
-
-// Projetos sem demonstração recebem capa tipográfica para manter o ritmo visual da grade.
-function criarCapaTipografica(projeto) {
-  const rodape = projeto.privado ? 'Código privado' : CATEGORIAS[projeto.categoria];
-  return `<div class="capa-tipografica" aria-hidden="true">
-        <span>${projeto.tags.slice(0, 3).map(escapar).join(' · ')}</span>
-        <strong>${escapar(projeto.titulo)}</strong>
-        <span>${escapar(rodape)}</span></div>`;
 }
 
 /**
@@ -73,12 +65,12 @@ function criarCapaTipografica(projeto) {
  */
 export function criarPapel(projeto) {
   if (projeto.opensource) {
-    return `<span class="projeto-papel opensource">${icone('i-merge')}Open source</span>`;
+    return `<span class="projeto-papel opensource">Open source</span>`;
   }
   if (projeto.papel === 'colaborador') {
-    return `<span class="projeto-papel colaborador">${icone('i-pessoas')}Colaborador</span>`;
+    return `<span class="projeto-papel colaborador">Colaborador</span>`;
   }
-  return `<span class="projeto-papel">${icone('i-usuario')}Autor</span>`;
+  return `<span class="projeto-papel">Autor</span>`;
 }
 
 function criarLinks(projeto) {
@@ -86,26 +78,21 @@ function criarLinks(projeto) {
   const demo = projeto.demos?.[0];
   const links = [];
 
-  if (demo) {
-    links.push(
-      `<button type="button" class="botao-projeto" data-demo="${slug(projeto.titulo)}">${icone(ICONE_DEMO[demo.tipo])}${escapar(demo.rotulo)}</button>`,
-    );
-  }
   if (projeto.demo) {
     // Com demonstração embutida, o link externo assume estilo secundário.
     links.push(
-      `<a class="botao-projeto${demo ? ' secundario' : ''}" href="${linkSeguro(projeto.demo)}" target="_blank" rel="noopener noreferrer">${icone('i-play')}${escapar(projeto.demoTexto || 'Ver online')}${externo}</a>`,
+      `<a class="botao-projeto${demo ? ' secundario' : ''}" href="${linkSeguro(projeto.demo)}" target="_blank" rel="noopener noreferrer">${escapar(projeto.demoTexto || 'Ver online')}${externo}</a>`,
     );
   }
   if (validarEstudoDeCaso(projeto.estudoDeCaso).valido) {
     links.push(
-      `<button type="button" class="botao-projeto${demo || projeto.demo ? ' secundario' : ''}" data-estudo="${obterSlugProjeto(projeto)}" aria-haspopup="dialog" aria-label="Ler estudo de caso: ${escapar(projeto.titulo)}">${icone('i-camadas')}Estudo de caso</button>`,
+      `<button type="button" class="botao-projeto${demo || projeto.demo ? ' secundario' : ''}" data-estudo="${obterSlugProjeto(projeto)}" aria-haspopup="dialog" aria-label="Ler estudo de caso: ${escapar(projeto.titulo)}">Estudo de caso</button>`,
     );
   }
   links.push(
     projeto.privado
-      ? `<span class="botao-projeto privado" title="Repositório privado da organização">${icone('i-cadeado')}Código privado</span>`
-      : `<a class="botao-projeto secundario" href="${linkSeguro(projeto.repo)}" target="_blank" rel="noopener noreferrer">${icone('i-github', 'icone icone-cheio')}${escapar(projeto.repoTexto || 'Código')}${externo}</a>`,
+      ? `<span class="botao-projeto privado" title="Repositório privado da organização">Código privado</span>`
+      : `<a class="botao-projeto secundario" href="${linkSeguro(projeto.repo)}" target="_blank" rel="noopener noreferrer">${escapar(projeto.repoTexto || 'Código')}${externo}</a>`,
   );
 
   return links.join('');
@@ -132,12 +119,12 @@ function criarCard(projeto, nivelTitulo = 'h3', termoAtivo = '') {
   return `
         <li class="entrada">
             <article class="projeto" aria-labelledby="proj-${idProjeto}">
-                ${demo ? criarCapa(projeto, demo) : criarCapaTipografica(projeto)}
                 <div class="projeto-meta">
                     <span>${escapar(CATEGORIAS[projeto.categoria])}</span>
                     ${criarPapel(projeto)}
                 </div>
                 <${nivelTitulo} id="proj-${idProjeto}">${escapar(projeto.titulo)}</${nivelTitulo}>
+                ${demo ? criarCapa(projeto, demo) : ''}
                 <p class="projeto-contexto">${escapar(projeto.contexto)}</p>
                 <p class="projeto-descricao">${escapar(projeto.descricao)}</p>
                 ${criarTags(projeto, termoAtivo)}
@@ -166,7 +153,7 @@ function criarDestaque(projeto) {
                     <h3 id="dest-${idDestaque}">${escapar(projeto.titulo)}</h3>
                     <p class="projeto-contexto">${escapar(projeto.contexto)}</p>
                 </div>
-                <div class="destaque-midia revelar-midia">${demo ? criarCapa(projeto, demo) : criarCapaTipografica(projeto)}</div>
+                <div class="destaque-midia revelar-midia">${demo ? criarCapa(projeto, demo) : ''}</div>
                 <div class="destaque-info">
                     <p class="projeto-descricao">${escapar(resumo || projeto.descricao)}</p>
                     ${criarTags(projeto)}
@@ -205,7 +192,7 @@ export function iniciarInicio() {
 }
 
 /**
- * Inicializa a página de portfólio com chips de categoria, busca com debounce,
+ * Inicializa a página de portfólio com busca com debounce,
  * filtros por área/participação/demo, ordenação e sincronização com a URL.
  *
  * @returns {void}
@@ -219,22 +206,17 @@ export function iniciarPortfolio() {
   const status = document.getElementById('status-resultado');
   const limpar = document.getElementById('limpar-filtros');
   const vazio = document.getElementById('vazio');
-  const grupoCategoria = document.getElementById('filtro-categoria');
-  const grupoPapel = document.getElementById('filtro-papel');
-  const botaoDemo = document.getElementById('filtro-demo');
+  const campoCategoria = document.getElementById('filtro-categoria');
+  const campoPapel = document.getElementById('filtro-papel');
+  const campoDemo = document.getElementById('filtro-demo');
 
   const contar = (categoria) =>
     PROJETOS.filter((projeto) => categoria === 'todas' || projeto.categoria === categoria).length;
 
-  grupoCategoria.insertAdjacentHTML(
-    'beforeend',
-    ['todas', ...Object.keys(CATEGORIAS)]
-      .map(
-        (categoria) =>
-          `<button type="button" class="chip" data-valor="${categoria}" aria-pressed="false">${categoria === 'todas' ? 'Todas' : escapar(CATEGORIAS[categoria])} <span class="contador">${contar(categoria)}</span></button>`,
-      )
-      .join(''),
-  );
+  for (const categoria of ['todas', ...Object.keys(CATEGORIAS)]) {
+    const nome = categoria === 'todas' ? 'Todas' : CATEGORIAS[categoria];
+    campoCategoria.add(new Option(`${nome} (${contar(categoria)})`, categoria));
+  }
 
   const parametros = new URLSearchParams(window.location.search);
   const categoriaParam = parametros.get('categoria');
@@ -247,21 +229,9 @@ export function iniciarPortfolio() {
   };
 
   const metricas = calcularMetricasProjetos(PROJETOS);
-  const contadorDemo = botaoDemo.querySelector('.contador');
-  if (contadorDemo) contadorDemo.textContent = String(metricas.comDemo);
-  botaoDemo.addEventListener('click', () => {
-    estado.demo = !estado.demo;
-    renderizar();
-  });
-
+  document.getElementById('total-demo').textContent = String(metricas.comDemo);
   busca.value = estado.q;
   ordem.value = estado.ordem;
-
-  const marcarChips = (grupo, valor) => {
-    grupo.querySelectorAll('.chip').forEach((chip) => {
-      chip.setAttribute('aria-pressed', String(chip.dataset.valor === valor));
-    });
-  };
 
   const atualizarURL = () => {
     const queryMesclada = mesclarFiltrosPreservandoProjeto(estado, window.location.search);
@@ -290,30 +260,26 @@ export function iniciarPortfolio() {
     const filtrado = Boolean(
       estado.q || estado.categoria !== 'todas' || estado.papel !== 'todos' || estado.demo,
     );
-    botaoDemo.setAttribute('aria-pressed', String(estado.demo));
+    campoDemo.checked = estado.demo;
     limpar.hidden = !filtrado;
     status.innerHTML = filtrado
       ? `Mostrando <strong>${resultado.length}</strong> de ${PROJETOS.length} projetos`
       : `Mostrando todos os <strong>${PROJETOS.length}</strong> projetos`;
 
-    marcarChips(grupoCategoria, estado.categoria);
-    marcarChips(grupoPapel, estado.papel);
+    campoCategoria.value = estado.categoria;
+    campoPapel.value = estado.papel;
     atualizarURL();
   }
 
-  grupoCategoria.addEventListener('click', (evento) => {
-    const chip = evento.target.closest('.chip');
-    if (!chip) return;
-    estado.categoria = chip.dataset.valor;
-    renderizar();
-  });
-
-  grupoPapel.addEventListener('click', (evento) => {
-    const chip = evento.target.closest('.chip');
-    if (!chip) return;
-    estado.papel = chip.dataset.valor;
-    renderizar();
-  });
+  for (const campo of [campoCategoria, campoPapel, campoDemo, ordem]) {
+    campo.addEventListener('change', () => {
+      estado.categoria = campoCategoria.value;
+      estado.papel = campoPapel.value;
+      estado.demo = campoDemo.checked;
+      estado.ordem = ordem.value;
+      renderizar();
+    });
+  }
 
   let temporizadorBusca;
   busca.addEventListener('input', () => {
@@ -330,11 +296,6 @@ export function iniciarPortfolio() {
       estado.q = '';
       renderizar();
     }
-  });
-
-  ordem.addEventListener('change', () => {
-    estado.ordem = ordem.value;
-    renderizar();
   });
 
   const definirBuscaLimpa = (termo) => {

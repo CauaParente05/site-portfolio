@@ -97,18 +97,18 @@ function renderizarAcoes(projeto, slugProjeto) {
   if (acoes.demoExternaUrl) {
     const classeSecundaria = acoes.demoPrincipal ? ' secundario' : '';
     itens.push(
-      `<a class="botao-projeto${classeSecundaria}" href="${acoes.demoExternaUrl}" target="_blank" rel="noopener noreferrer">${icone('i-play')}${escapar(projeto.demoTexto || 'Ver online')}${externo}</a>`,
+      `<a class="botao-projeto${classeSecundaria}" href="${acoes.demoExternaUrl}" target="_blank" rel="noopener noreferrer">${escapar(projeto.demoTexto || 'Ver online')}${externo}</a>`,
     );
   }
 
   if (acoes.codigoUrl) {
     itens.push(
-      `<a class="botao-projeto secundario" href="${acoes.codigoUrl}" target="_blank" rel="noopener noreferrer">${icone('i-github', 'icone icone-cheio')}${escapar(acoes.codigoTexto)}${externo}</a>`,
+      `<a class="botao-projeto secundario" href="${acoes.codigoUrl}" target="_blank" rel="noopener noreferrer">${escapar(acoes.codigoTexto)}${externo}</a>`,
     );
   } else if (acoes.ehPrivado) {
     // RN03: projeto privado nunca renderiza link de repositório.
     itens.push(
-      `<span class="botao-projeto privado" title="Repositório privado da organização">${icone('i-cadeado')}Código privado</span>`,
+      `<span class="botao-projeto privado" title="Repositório privado da organização">Código privado</span>`,
     );
   }
 

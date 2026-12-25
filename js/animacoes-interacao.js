@@ -88,7 +88,7 @@ export function iniciarCartoesVivos() {
         cert.style.setProperty('--my', `${evento.clientY - r.top}px`);
       }
 
-      const capa = evento.target.closest?.('.projeto-capa, .capa-tipografica');
+      const capa = evento.target.closest?.('.projeto-capa');
       if (ativo && ativo !== capa) soltar();
       if (!capa) return;
 
@@ -171,7 +171,7 @@ export function iniciarLimpezaAoReduzir() {
     if (!estaReduzido()) return;
     document.querySelectorAll('.onda').forEach((onda) => onda.remove());
     document.querySelector('.aurora-cursor')?.classList.remove('ativa');
-    document.querySelectorAll('.foto-moldura, .projeto-capa, .capa-tipografica').forEach((elemento) => {
+    document.querySelectorAll('.foto-moldura, .projeto-capa').forEach((elemento) => {
       elemento.classList.remove('ativa');
       elemento.style.transform = '';
     });

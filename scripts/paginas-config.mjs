@@ -41,7 +41,10 @@ export const PAGINAS = [
     rotaAtiva: 'portfolio',
     arquivoTemplate: 'portfolio.html',
     arquivoSaida: 'portfolio.html',
-    scripts: [{ src: 'js/pagina-portfolio.js', module: true }],
+    scripts: [
+      { src: 'js/pagina-portfolio.js', module: true },
+      { src: 'js/falha-catalogo.js', module: true },
+    ],
     headExtra: '',
   },
   {
