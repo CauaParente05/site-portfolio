@@ -239,7 +239,7 @@ html[data-movimento="reduzido"] .tags .tag-link { transition: none; }
 
 /* Entrada dos cards: um só aparecer suave, também ao filtrar */
 .entrada { animation: surgir 260ms var(--ease-out) both; }
-@keyframes surgir { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes surgir { from { transform: translateY(3px); } to { opacity: 1; transform: none; } }
 
 /* ---------- Filtros, busca e chips ---------- */
 .topo-projetos { padding: 1.25rem 0; }

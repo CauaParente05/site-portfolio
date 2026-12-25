@@ -63,7 +63,7 @@ test('descrições e marca do rodapé com letras espaçadas cabem a 160 px útei
   await expect(page.locator('html')).toHaveJSProperty('scrollWidth', 160);
 });
 
-test('Atalho / mantém a busca visível sem fontes web e com texto a 200% (H2)', async ({ page, isMobile }) => {
+test('Atalho / mantém a busca visível e com texto a 200% (H2)', async ({ page, isMobile }) => {
   if (!isMobile) await page.setViewportSize({ width: 900, height: 720 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/portfolio.html');
@@ -95,6 +95,7 @@ test('Atalho / mantém a busca visível sem fontes web e com texto a 200% (H2)',
 
 for (const [rota, seletorTexto] of PAGINAS) {
   test(`Marca, títulos e leitura sem fontes web em ${rota} (RF-02, RF-06)`, async ({ page }) => {
+    await page.route('**/*.woff2', rotaFonte => rotaFonte.fulfill({ status: 204 }));
     await page.goto(rota);
     const marca = page.getByRole('link', { name: 'Cauã Parente, página inicial', exact: true });
     await expect(marca).toHaveCount(1);
@@ -109,9 +110,7 @@ for (const [rota, seletorTexto] of PAGINAS) {
 
     const icone = await page.locator('link[rel="icon"]').getAttribute('href');
     expect.soft(decodeURIComponent(icone).match(/<text\b[^>]*>(.*?)<\/text>/s)?.[1]).toBe('C');
-    const familias = await page.locator('link[rel="stylesheet"]').evaluateAll((links) =>
-      links.flatMap((link) => new URL(link.href).searchParams.getAll('family').map((f) => f.split(':')[0])),
-    );
+    const familias = await page.evaluate(() => [...globalThis.document.fonts].map(f => f.family.replaceAll('"', '')));
     expect.soft(familias.sort()).toEqual(['Geist', 'Geist Mono']);
 
     const titulo = page.getByRole('heading', { level: 1 });
@@ -135,7 +134,7 @@ for (const [rota, seletorTexto] of PAGINAS) {
     );
     expect.soft(Math.min(...tamanhos), 'Tamanho mínimo do texto comum').toBeGreaterThanOrEqual(16);
 
-    // A fixture substitui as fontes externas. Conferir o recorte local além do overflow da página.
+    // As fontes locais estão indisponíveis. Conferir o recorte local além do overflow da página.
     const cortes = await page.locator('html, .marca, main h1, .capa-acao').evaluateAll((elementos) =>
       elementos.filter((e) => e.scrollWidth > e.clientWidth + 1 ||
         (e.matches('.capa-acao') && e.scrollHeight > e.clientHeight + 1))
@@ -148,7 +147,8 @@ for (const [rota, seletorTexto] of PAGINAS) {
 for (const rota of ['/', '/portfolio.html']) {
   test(`ação principal única mesmo sem imagem em ${rota}`, async ({ page, monitor }) => {
     monitor.permitir404('/midia/health-sec.webp');
-    await page.route('**/midia/health-sec.webp', rotaImagem => rotaImagem.fulfill({ status: 404 }));
+    monitor.permitir404('/midia/health-sec-768.webp');
+    await page.route('**/midia/health-sec*.webp', rotaImagem => rotaImagem.fulfill({ status: 404 }));
     await page.goto(rota);
     const artigos = page.locator('article.projeto, article.destaque');
     await expect(artigos).toHaveCount(rota === '/' ? 4 : PROJETOS.length);

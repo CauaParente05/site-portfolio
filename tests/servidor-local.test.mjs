@@ -1,5 +1,6 @@
 import { describe, it, before, after } from 'node:test';
 import assert from 'node:assert/strict';
+import { gunzipSync } from 'node:zlib';
 import http from 'node:http';
 import {
   carregarRegrasHeaders,
@@ -86,7 +87,7 @@ describe('criarServidorLocal — comportamento HTTP ponta a ponta', () => {
    * @param {string} caminhoBruto Path bruto enviado na linha de requisição HTTP.
    * @param {Record<string, string>} [headers] Headers opcionais da requisição.
    * @param {string} [metodo] Método HTTP (padrão `GET`).
-   * @returns {Promise<{ status: number, headers: http.IncomingHttpHeaders }>} Status e headers recebidos.
+   * @returns {Promise<{ status: number, headers: http.IncomingHttpHeaders, corpo: Buffer }>} Status e headers recebidos.
    */
   function requisitarBruto(caminhoBruto, headers = {}, metodo = 'GET') {
     return new Promise((resolve, reject) => {
@@ -99,14 +100,37 @@ describe('criarServidorLocal — comportamento HTTP ponta a ponta', () => {
           headers: { Connection: 'close', ...headers },
         },
         (res) => {
-          res.resume();
-          res.on('end', () => resolve({ status: res.statusCode, headers: res.headers }));
+          const partes = [];
+          res.on('data', parte => partes.push(parte));
+          res.on('end', () => resolve({ status: res.statusCode, headers: res.headers, corpo: Buffer.concat(partes) }));
         },
       );
       req.on('error', reject);
       req.end();
     });
   }
+
+  it('negocia gzip sem alterar o conteúdo, HEAD ou os intervalos de bytes', async () => {
+    const aceita = { 'Accept-Encoding': 'br, gzip' };
+    for (const rota of ['/portfolio.html', '/css/site.min.css', '/js/comum.js']) {
+      const original = await requisitarBruto(rota, { 'Accept-Encoding': 'gzip;q=0' });
+      const comprimido = await requisitarBruto(rota, aceita);
+      assert.equal(original.headers['content-encoding'], undefined);
+      assert.equal(original.headers.vary, 'Accept-Encoding');
+      assert.equal(comprimido.headers['content-encoding'], 'gzip');
+      assert.ok(comprimido.corpo.length < original.corpo.length);
+      assert.deepEqual(gunzipSync(comprimido.corpo), original.corpo);
+      const head = await requisitarBruto(rota, aceita, 'HEAD');
+      assert.equal(head.headers['content-encoding'], 'gzip');
+      assert.equal(head.corpo.length, 0);
+      const parcial = await requisitarBruto(rota, { ...aceita, Range: 'bytes=0-15' });
+      assert.equal(parcial.status, 206);
+      assert.equal(parcial.headers['content-encoding'], undefined);
+      assert.deepEqual(parcial.corpo, original.corpo.subarray(0, 16));
+    }
+    const foto = await requisitarBruto('/assets/foto.webp', aceita);
+    assert.equal(foto.headers['content-encoding'], undefined);
+  });
 
   it('retorna 200 com CSP padrão em / e ignora header Host malicioso', async () => {
     const res = await requisitarBruto('/', { Host: 'malicioso inválido::://' });

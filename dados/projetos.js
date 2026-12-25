@@ -25,7 +25,7 @@ export const PROJETOS = [
     slug: 'health-sec',
     titulo: 'HEALTH-SEC · Sala de Vacina',
     demos: [
-      { tipo: 'video', rotulo: 'Assistir', src: 'midia/health-sec.mp4', capa: 'midia/health-sec.webp', legenda: 'Execução local com o banco MySQL e os dados de teste do próprio projeto: dashboard estatístico, estoque por lote e as funções da Etapa 05 rodando no banco.' },
+      { tipo: 'video', rotulo: 'Assistir', src: 'midia/health-sec.mp4', capa: 'midia/health-sec.webp', capaCompacta: 'midia/health-sec-768.webp', largura: 1280, altura: 800, legenda: 'Execução local com o banco MySQL e os dados de teste do próprio projeto: dashboard estatístico, estoque por lote e as funções da Etapa 05 rodando no banco.' },
     ],
     descricao: 'Sistema de gestão da sala de vacina de uma UBS, integrado a um banco MySQL. Reúne CRUDs, funções, procedures, triggers, views e um dashboard estatístico com 8 indicadores e gráficos em SVG desenhados à mão.',
     contexto: 'Projeto acadêmico em equipe · Banco de Dados',
@@ -42,7 +42,7 @@ export const PROJETOS = [
   {
     titulo: 'SENSE · SEBRAE-PE',
     demos: [
-      { tipo: 'video', rotulo: 'Assistir', src: 'midia/sense.mp4', capa: 'midia/sense.webp', legenda: 'Execução local com Docker e os clientes fictícios que a própria API cria: login, dashboard de saúde dos clientes, fila priorizada, alertas e o Mini Sebrae.' },
+      { tipo: 'video', rotulo: 'Assistir', src: 'midia/sense.mp4', capa: 'midia/sense.webp', largura: 1280, altura: 800, legenda: 'Execução local com Docker e os clientes fictícios que a própria API cria: login, dashboard de saúde dos clientes, fila priorizada, alertas e o Mini Sebrae.' },
     ],
     descricao: 'MVP de inteligência de dados que calcula o Customer Health Score de forma preditiva, identifica risco de churn e prioriza o atendimento da equipe de CX em um dashboard reativo.',
     contexto: 'Projeto em equipe para o SEBRAE-PE',
@@ -59,7 +59,7 @@ export const PROJETOS = [
   {
     titulo: 'JC REC.O · Jornal do Commercio',
     demos: [
-      { tipo: 'video', rotulo: 'Assistir', src: 'midia/jc-reco.mp4', capa: 'midia/jc-reco.webp', legenda: 'Gravação de uma execução local do projeto, com conteúdo de exemplo cadastrado para a demonstração.' },
+      { tipo: 'video', rotulo: 'Assistir', src: 'midia/jc-reco.mp4', capa: 'midia/jc-reco.webp', largura: 1280, altura: 720, legenda: 'Gravação de uma execução local do projeto, com conteúdo de exemplo cadastrado para a demonstração.' },
     ],
     descricao: 'Sistema de recomendação de notícias criado para o Jornal do Commercio. O objetivo é encurtar o caminho do leitor até o conteúdo que procura e tornar o layout mais convidativo.',
     contexto: 'Projeto em equipe · CESAR School, Projetos 2',
@@ -74,7 +74,7 @@ export const PROJETOS = [
   {
     titulo: 'SushiEmCasa',
     demos: [
-      { tipo: 'video', rotulo: 'Assistir', src: 'midia/sushiemcasa.mp4', capa: 'midia/sushiemcasa.webp', legenda: 'Gravação de uma execução local do projeto, com conteúdo de exemplo cadastrado para a demonstração.' },
+      { tipo: 'video', rotulo: 'Assistir', src: 'midia/sushiemcasa.mp4', capa: 'midia/sushiemcasa.webp', largura: 1280, altura: 720, legenda: 'Gravação de uma execução local do projeto, com conteúdo de exemplo cadastrado para a demonstração.' },
     ],
     descricao: 'Aplicação web de delivery de sushi desenvolvida para uma cliente real, com cardápio, agenda de disponibilidade, acompanhamento de pedidos e um painel para a administradora.',
     contexto: 'Projeto em equipe para cliente real',
@@ -88,7 +88,7 @@ export const PROJETOS = [
   {
     titulo: 'Revitaliza Recife',
     demos: [
-      { tipo: 'jogo', rotulo: 'Jogar', src: 'jogos/revitaliza/', capa: 'midia/revitaliza.webp', proporcao: '1280 / 720', legenda: 'O código original em C foi compilado para WebAssembly. Use o mouse nos menus e Espaço para rolar o dado.' },
+      { tipo: 'jogo', rotulo: 'Jogar', src: 'jogos/revitaliza/', capa: 'midia/revitaliza.webp', largura: 1200, altura: 675, proporcao: '1280 / 720', legenda: 'O código original em C foi compilado para WebAssembly. Use o mouse nos menus e Espaço para rolar o dado.' },
       { tipo: 'imagem', rotulo: 'Avatares', src: 'midia/revitaliza-avatares.webp', legenda: 'Escolha de avatar: Frevo, Manguebeat, Monumento ou Tecnologia.' },
     ],
     descricao: 'Jogo de tabuleiro digital no estilo Monopoly, ambientado na revitalização do Recife Antigo e do Porto Digital. O tabuleiro é uma lista duplamente encadeada circular, as cartas ficam em uma tabela hash e o ranking final é ordenado com Insertion Sort.',
@@ -120,7 +120,7 @@ export const PROJETOS = [
   {
     titulo: 'Metroid Leveling',
     demos: [
-      { tipo: 'jogo', rotulo: 'Jogar', src: 'jogos/metroid/', capa: 'midia/metroid.webp', proporcao: '1000 / 600', legenda: 'O código original em C foi compilado para WebAssembly. Controles: A e D andam, W pula, Espaço ataca.' },
+      { tipo: 'jogo', rotulo: 'Jogar', src: 'jogos/metroid/', capa: 'midia/metroid.webp', largura: 1100, altura: 660, proporcao: '1000 / 600', legenda: 'O código original em C foi compilado para WebAssembly. Controles: A e D andam, W pula, Espaço ataca.' },
       { tipo: 'imagem', rotulo: 'Introdução', src: 'midia/metroid-intro.webp', legenda: 'Abertura do jogo, que conta a origem dos portais.' },
     ],
     descricao: 'Demo de um jogo de plataforma inspirado em Hollow Knight, com a estética de Solo Leveling. O jogador controla Helena, que investiga os portais responsáveis por trazer monstros ao mundo.',
@@ -135,7 +135,7 @@ export const PROJETOS = [
   {
     titulo: 'Brasilino',
     demos: [
-      { tipo: 'video', rotulo: 'Ver o PR', src: 'midia/brasilino-pr.mp4', capa: 'midia/brasilino-pr.webp', legenda: 'Alterações do pull request #112, aceito no repositório oficial.' },
+      { tipo: 'video', rotulo: 'Ver o PR', src: 'midia/brasilino-pr.mp4', capa: 'midia/brasilino-pr.webp', largura: 1280, altura: 720, legenda: 'Alterações do pull request #112, aceito no repositório oficial.' },
     ],
     descricao: 'Biblioteca que permite programar Arduino com comandos em português. Contribuí com o tipo "frase" (String) e com funções avançadas de Serial, e o pull request foi aceito no repositório oficial.',
     contexto: 'Contribuição open source · PR #112 aceito',
@@ -152,7 +152,7 @@ export const PROJETOS = [
   {
     titulo: 'Caça as Estrelas',
     demos: [
-      { tipo: 'video', rotulo: 'Assistir', src: 'midia/caca-estrelas.mp4', capa: 'midia/caca-estrelas.webp', legenda: 'Site do projeto, com a proposta do jogo e a foto do protótipo físico.' },
+      { tipo: 'video', rotulo: 'Assistir', src: 'midia/caca-estrelas.mp4', capa: 'midia/caca-estrelas.webp', largura: 1280, altura: 720, legenda: 'Site do projeto, com a proposta do jogo e a foto do protótipo físico.' },
     ],
     descricao: 'Jogo figital pensado para incluir pessoas com deficiência motora. O controle é feito pelo sopro, um recurso comum em fisioterapia, captado por sensores de pressão e exibido em uma tela LCD.',
     contexto: 'CESAR School · Projetos 1',
@@ -315,7 +315,7 @@ export const PROJETOS = [
   {
     titulo: 'Jogo do Número Secreto',
     demos: [
-      { tipo: 'site', rotulo: 'Jogar', src: 'https://jogo-pearl-chi.vercel.app', capa: 'midia/numero-secreto.webp', proporcao: '16 / 9', legenda: 'Versão publicada na Vercel, carregada aqui dentro.' },
+      { tipo: 'site', rotulo: 'Jogar', src: 'https://jogo-pearl-chi.vercel.app', capa: 'midia/numero-secreto.webp', largura: 1200, altura: 675, proporcao: '16 / 9', legenda: 'Versão publicada na Vercel, carregada aqui dentro.' },
     ],
     descricao: 'Jogo web em que o jogador tenta adivinhar um número entre 1 e 50. Meu primeiro contato com lógica em JavaScript, Git e GitHub.',
     contexto: 'Curso Alura',

@@ -2,8 +2,7 @@ import { test as base, expect } from '@playwright/test';
 
 /**
  * Fixture base do Playwright com monitoramento automático (`monitor`) de erros
- * de console, `pageerror`, violações de CSP e interceptação determinística de
- * Google Fonts (F5, RNF03).
+ * de console, `pageerror`, violações de CSP (F5, RNF03).
  */
 export const test = base.extend({
   monitor: [
@@ -11,21 +10,6 @@ export const test = base.extend({
       const errosConsole = [];
       const errosPagina = [];
       const rotas404Permitidas = new Set();
-
-      await page.route('https://fonts.googleapis.com/**', (rota) =>
-        rota.fulfill({
-          status: 200,
-          contentType: 'text/css; charset=utf-8',
-          body: '',
-        }),
-      );
-
-      await page.route('https://fonts.gstatic.com/**', (rota) =>
-        rota.fulfill({
-          status: 200,
-          body: '',
-        }),
-      );
 
       await page.addInitScript(() => {
         globalThis.__violacoesCsp = [];
