@@ -8,6 +8,21 @@ export function iniciarMenuMobile(raiz) {
   const botaoMenu = document.getElementById('botao-menu');
   const menu = document.getElementById('menu');
 
+  // A navegação continua nativa, inclusive se o navegador ignorar o prefetch.
+  const antecipados = new Set();
+  const antecipar = ({ target }) => {
+    const link = target.closest('a');
+    if (!link || link.origin !== location.origin || link.pathname === location.pathname) return;
+    if (navigator.connection?.saveData || /2g/.test(navigator.connection?.effectiveType)) return;
+    const href = link.pathname + link.search;
+    if (antecipados.has(href)) return;
+    antecipados.add(href);
+    document.head.append(Object.assign(document.createElement('link'), { rel: 'prefetch', as: 'document', href }));
+  };
+  for (const evento of ['pointerover', 'pointerdown', 'focusin']) {
+    menu?.addEventListener(evento, antecipar, { passive: true });
+  }
+
   const definirMenu = (aberto) => {
     if (!menu || !botaoMenu) return;
     const devolverFoco = !aberto && menu.contains(document.activeElement);

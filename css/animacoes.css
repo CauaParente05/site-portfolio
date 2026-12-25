@@ -27,37 +27,17 @@
     100% { transform: translate(-6vw, 12vh) scale(0.92); }
 }
 
-/* ---------- Entrada do topo (uma vez por visita) ----------
-   O nome sobe de uma máscara (protagonista), a foto se revela de
-   baixo para cima e o resto chega logo depois, só com um leve
-   deslize. A classe .pronto entra quando as fontes carregam, para
-   o texto não trocar de fonte no meio do movimento. */
-.js .hero-nome .linha > span { transform: translateY(110%); animation: rede-seguranca 0s linear 2.5s forwards; }
-.js [data-entrada] { opacity: 0; animation: rede-seguranca 0s linear 2.5s forwards; }
-.js .hero-foto .foto-moldura { clip-path: inset(100% 0 0 0); animation: rede-seguranca 0s linear 2.5s forwards; }
-
-.js.pronto .hero-nome .linha > span { animation: linha-sobe 700ms var(--ease-out) both; }
-.js.pronto [data-entrada] { animation: entra 700ms var(--ease-out) var(--atraso, 0ms) both; }
-.js.pronto .hero-foto .foto-moldura { animation: revela-baixo 850ms var(--ease-in-out) 100ms both; }
-.js.pronto .hero-foto img { animation: assenta 850ms var(--ease-out) 100ms backwards; }
-
-@keyframes rede-seguranca { to { opacity: 1; transform: none; clip-path: inset(0); } }
-@keyframes linha-sobe { from { transform: translateY(110%); } to { transform: none; } }
-@keyframes entra { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+/* Movimento leve sem ocultar o conteúdo inicial. */
+.js .hero-foto img { animation: assenta 360ms var(--ease-out); }
 @keyframes aparece { from { opacity: 0; } to { opacity: 1; transform: none; clip-path: inset(0); } }
-@keyframes revela-baixo { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
-@keyframes assenta { from { transform: scale(1.14); } }
+@keyframes assenta { from { transform: scale(1.035); } }
 
 /* ---------- Títulos subindo palavra por palavra (classe adicionada por js/animacoes-entrada.js) ---------- */
 .palavra { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 0.12em 0.14em 0; margin: 0 -0.12em -0.14em 0; }
 .palavra > span { display: inline-block; transition: transform 1000ms var(--ease-out) var(--atraso, 0ms); }
 .js .dividido:not(.em-cena) .palavra > span { transform: translateY(110%); }
 
-/* ---------- Revelação das capas ao rolar: a única revelação por rolagem do site ---------- */
-.js .revelar-midia { clip-path: inset(100% 0 0 0); }
-/* depois de revelada, sem recorte: assim a inclinação 3D da capa não tem as quinas cortadas */
-.js .revelar-midia.visivel { clip-path: none; animation: revela-baixo 1100ms var(--ease-in-out) backwards; }
-.js .revelar-midia.visivel img { animation: assenta 1400ms var(--ease-out) backwards; }
+.js .revelar-midia.visivel img { animation: assenta 360ms var(--ease-out); }
 
 /* ---------- Linha do tempo desenhada conforme a rolagem ---------- */
 @supports (animation-timeline: view()) {
@@ -74,12 +54,7 @@ html.arcade body::before {
 }
 html.arcade h1, html.arcade h2 { text-shadow: 0 0 14px rgba(157, 120, 255, 0.7); }
 
-/* ---------- Transição entre páginas (opt-in @view-transition declarado em <style> no head.html) ---------- */
-.cabecalho { view-transition-name: cabecalho; }
-::view-transition-old(root) { animation: 160ms ease both vt-sai; }
-::view-transition-new(root) { animation: 300ms var(--ease-out) both vt-entra; }
-@keyframes vt-sai { to { opacity: 0; } }
-@keyframes vt-entra { from { opacity: 0; transform: translateY(8px); } }
+html:has(#contato:target) { scroll-behavior: auto; }
 
 /* Tab revela o grupo permanentemente. Reativar o ambiente não repete a abertura. */
 html:has(:focus-visible) { scroll-behavior: auto; }
@@ -93,7 +68,7 @@ dialog[open]:has(:focus-visible), dialog[open]:has(:focus-visible)::backdrop {
     animation-duration: 0s !important;
 }
 
-/* Movimento reduzido inclui os cursores e as entradas ainda aguardando fontes. */
+/* Movimento reduzido inclui os cursores e as entradas dos elementos. */
 html[data-movimento="reduzido"] { scroll-behavior: auto; }
 html[data-movimento="reduzido"] *,
 html[data-movimento="reduzido"] *::before,
@@ -122,7 +97,3 @@ html[data-movimento="reduzido"].js .dividido .palavra > span,
 html[data-movimento="reduzido"] :is(button:active, .botao:active, .marca-logo, .projeto-capa img, a .icone) {
     transform: none !important;
 }
-html[data-movimento="reduzido"]::view-transition-group(*),
-html[data-movimento="reduzido"]::view-transition-old(*),
-html[data-movimento="reduzido"]::view-transition-new(*) { animation: none !important; }
-html[data-movimento="reduzido"]::view-transition-old(*) { display: none; }

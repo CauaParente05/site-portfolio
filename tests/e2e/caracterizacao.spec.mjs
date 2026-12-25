@@ -245,10 +245,11 @@ test.describe('Caracterização do portfólio atual (F5, RNF03, RNF06)', () => {
     const status = page.locator('#status-resultado');
     await expect(status).toContainText('Carregando');
     await expect(page.locator('.filtros')).toBeHidden();
+    await expect(page.locator('#lista-projetos h2')).toHaveCount(21);
     const topo = await status.evaluate(elemento => elemento.getBoundingClientRect().top);
     liberar();
     await expect(page.locator('.filtros')).toBeVisible();
-    await expect(page.locator('#fontes-catalogo')).toHaveJSProperty('media', 'all');
+    await expect(page.locator('#lista-projetos h2')).toHaveCount(21);
     expect(await status.evaluate(elemento => elemento.getBoundingClientRect().top)).toBeCloseTo(topo, 0);
   });
 

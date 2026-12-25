@@ -49,6 +49,8 @@ O site nasceu na disciplina de Introdução à Computação da **CESAR School** 
 
 Requer **Node.js ≥ 20**.
 
+Edite as folhas originais em `css/` e rode `npm run build` após as alterações. O build agrupa as folhas de `ESTILOS_COMUNS` na ordem definida em `scripts/paginas-config.mjs` e gera `css/site.min.css`. O currículo carrega também `css/curriculo.css`. O servidor local negocia gzip para arquivos de texto a partir de 1 KiB.
+
 ```bash
 # Instalar dependências de desenvolvimento (ESLint, Playwright, axe-core)
 npm install
@@ -56,10 +58,10 @@ npm install
 # Subir servidor local com os headers reais do vercel.json (http://127.0.0.1:4173)
 npm run dev
 
-# Montar HTMLs na raiz, robots.txt e sitemap.xml a partir de src/ e dados/
+# Gerar HTML, CSS compartilhado, robots.txt e sitemap.xml
 npm run build
 
-# Validar CSP (hash SHA-256 em LF), privacidade, limites <= 400 linhas e sincronia HTML/SEO
+# Validar CSP (hash SHA-256 em LF), privacidade, limites <= 400 linhas e sincronia HTML/CSS/SEO
 npm run check
 
 # Rodar ESLint (incluindo regras de JSDoc e separação de camadas)

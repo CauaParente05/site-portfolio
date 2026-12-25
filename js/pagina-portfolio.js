@@ -10,8 +10,6 @@ import { iniciarEstudoCaso } from './estudo-caso.js';
 import { iniciarPortfolio } from './projetos.js';
 
 function iniciar() {
-  // O catálogo pode pintar com a fonte do sistema enquanto a folha externa chega.
-  document.getElementById('fontes-catalogo').media = 'all';
   iniciarComum();
   iniciarPortfolio();
   document.querySelector('.filtros').hidden = false;

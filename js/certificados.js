@@ -71,12 +71,10 @@ export function preencherNumerosCertificados() {
 /**
  * Renderiza a lista de certificados em destaque na página inicial.
  *
- * @returns {void}
+ * @returns {string} Itens em destaque.
  */
-export function iniciarCertificadosInicio() {
-  const alvo = document.getElementById('certificados-destaque');
-  if (!alvo) return;
-  alvo.innerHTML = CERTIFICADOS.filter((certificado) => certificado.destaque)
+export function renderizarCertificadosInicio() {
+  return CERTIFICADOS.filter((certificado) => certificado.destaque)
     .map((certificado) => criarCertificado(certificado, 'h3'))
     .join('');
 }

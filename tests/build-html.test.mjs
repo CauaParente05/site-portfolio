@@ -29,7 +29,7 @@ const ROTAS_ESPERADAS = [
   'curriculo.html',
   '404.html',
 ];
-const ARTEFATOS_BUILD_ESPERADOS = [...ROTAS_ESPERADAS, 'robots.txt', 'sitemap.xml'];
+const ARTEFATOS_BUILD_ESPERADOS = [...ROTAS_ESPERADAS, 'robots.txt', 'sitemap.xml', 'css/site.min.css'];
 
 function criarDiretorioTemporario(t, prefixo = 'build-html-') {
   const diretorio = fs.mkdtempSync(path.join(os.tmpdir(), prefixo));
@@ -40,6 +40,7 @@ function criarDiretorioTemporario(t, prefixo = 'build-html-') {
 }
 
 function copiarTemplatesParaTemporario(diretorioDestino) {
+  fs.cpSync(path.join(DIRETORIO_RAIZ_PROJETO, 'css'), path.join(diretorioDestino, 'css'), { recursive: true });
   fs.cpSync(path.join(DIRETORIO_RAIZ_PROJETO, 'src'), path.join(diretorioDestino, 'src'), {
     recursive: true,
   });
@@ -56,10 +57,8 @@ describe('Normalização LF e montagem determinística de HTML (Task 1.3)', () =
     const primeiro = PROJETOS.toSorted((a, b) => b.data.localeCompare(a.data) || a.titulo.localeCompare(b.titulo, 'pt-BR'))[0];
     for (const [rota, html] of montarHtmlPaginas()) {
       const capas = [...html.matchAll(/<link rel="preload" as="image" href="([^"]+)"/g)].map(item => item[1]);
-      assert.deepEqual(capas, rota === 'portfolio.html' ? [primeiro.demos[0].capa] : []);
-      if (rota === 'portfolio.html') {
-        assert.match(html, /fonts\.googleapis\.com\/css2[^>]+media="print, \(scripting: none\)"/);
-      }
+      assert.deepEqual(capas, rota === 'portfolio.html' ? [primeiro.demos[0].capa] : rota === 'index.html' ? ['assets/foto.webp'] : []);
+      assert.equal(html.includes('rel="preload" href="assets/geist.woff2" as="font"'), rota !== 'portfolio.html');
     }
   });
 
@@ -175,20 +174,22 @@ describe('Injeção de métricas, ano do rodapé e navegação ativa (RN08, RN09
 });
 
 describe('Estilos extras, selo de disponibilidade e página de currículo (F2, RN03, RN04, RN05)', () => {
-  it('inclui css/curriculo.css após css/responsivo.css apenas em curriculo.html', () => {
+  it('inclui css/curriculo.css após css/site.min.css apenas em curriculo.html', () => {
     const paginas = montarHtmlPaginas({ diretorioRaiz: DIRETORIO_RAIZ_PROJETO });
     const linkCurriculo = '<link rel="stylesheet" href="css/curriculo.css">';
-    const linkResponsivo = '<link rel="stylesheet" href="css/responsivo.css">';
+    const linkComum = '<link rel="stylesheet" href="css/site.min.css">';
 
     for (const [rota, html] of paginas.entries()) {
+      assert.equal(html.match(/<link rel="stylesheet"/g)?.length, rota === 'curriculo.html' ? 2 : 1);
+      assert.ok(html.includes(linkComum));
       if (rota === 'curriculo.html') {
-        const posResponsivo = html.indexOf(linkResponsivo);
+        const posComum = html.indexOf(linkComum);
         const posCurriculo = html.indexOf(linkCurriculo);
-        assert.ok(posResponsivo !== -1, 'curriculo.html deve incluir css/responsivo.css');
+        assert.ok(posComum !== -1, 'curriculo.html deve incluir css/site.min.css');
         assert.ok(posCurriculo !== -1, 'curriculo.html deve incluir css/curriculo.css');
         assert.ok(
-          posCurriculo > posResponsivo,
-          'css/curriculo.css deve ser carregado após css/responsivo.css',
+          posCurriculo > posComum,
+          'css/curriculo.css deve ser carregado após css/site.min.css',
         );
       } else {
         assert.ok(!html.includes(linkCurriculo), `${rota} não deve incluir css/curriculo.css`);
@@ -308,6 +309,19 @@ describe('Escrita em disco e verificação de sincronia (construirHtml / verific
     const sincroniaCRLF = verificarSincroniaHtml({ diretorioRaiz: dirTemp, diretorioSaida: dirTemp });
     assert.equal(sincroniaCRLF.sincronizado, true, 'CRLF em disco não deve gerar falso positivo');
     assert.deepEqual(sincroniaCRLF.erros, []);
+  });
+
+  it('preserva os URLs relativos e detecta edições de CSS pendentes de build', (t) => {
+    const raiz = criarDiretorioTemporario(t);
+    copiarTemplatesParaTemporario(raiz);
+    construirHtml({ diretorioRaiz: raiz });
+    const css = fs.readFileSync(path.join(raiz, 'css/site.min.css'), 'utf8');
+    assert.ok(css.includes("url('../assets/geist.woff2')"));
+    assert.ok(css.includes('data:image/svg+xml'));
+    fs.appendFileSync(path.join(raiz, 'css/base.css'), '.exemplo { color: red; }');
+    const resultado = verificarSincroniaHtml({ diretorioRaiz: raiz });
+    assert.equal(resultado.sincronizado, false);
+    assert.match(resultado.erros[0], /site\.min\.css/);
   });
 
   it('falha com diagnóstico claro quando um HTML ou arquivo SEO em disco diverge ou está ausente', (t) => {

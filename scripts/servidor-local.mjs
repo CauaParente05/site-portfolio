@@ -1,3 +1,5 @@
+import { pipeline } from 'node:stream';
+import { createGzip } from 'node:zlib';
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -129,13 +131,11 @@ function responder404(res, metodo, headersSeguranca, diretorioRaiz) {
 
 function transmitirArquivo(res, metodo, caminhoArquivo, opcoesStream) {
   if (metodo === 'HEAD') return res.end();
-  const stream = fs.createReadStream(caminhoArquivo, opcoesStream);
-  stream.on('error', () => {
-    if (!res.headersSent) res.writeHead(500);
-    res.end();
+  const etapas = [fs.createReadStream(caminhoArquivo, opcoesStream)];
+  if (res.getHeader('Content-Encoding') === 'gzip') etapas.push(createGzip());
+  pipeline([...etapas, res], (erro) => {
+    if (erro) res.destroy(erro);
   });
-  stream.pipe(res);
-  return undefined;
 }
 
 /**
@@ -201,11 +201,19 @@ export function criarServidorLocal(opcoes = {}) {
       return transmitirArquivo(res, metodo, arquivoFinal, { start: intervalo.inicio, end: intervalo.fim });
     }
 
+    // Negocie apenas documentos de texto completos. Range sempre usa os bytes originais.
+    const comprimir = tipoMime.startsWith('text/') && estatisticas.size >= 1024;
+    if (comprimir) res.setHeader('Vary', 'Accept-Encoding');
+    const aceitaGzip = (req.headers['accept-encoding'] ?? '').split(',').some((item) => {
+      const [nome, peso = '1'] = item.trim().split(/\s*;\s*q=/i);
+      return nome.toLowerCase() === 'gzip' && Number(peso) > 0;
+    });
+    if (comprimir && aceitaGzip) res.setHeader('Content-Encoding', 'gzip');
+    else res.setHeader('Content-Length', estatisticas.size);
     res.writeHead(200, {
       ...headersSeguranca,
       'Content-Type': tipoMime,
       'Accept-Ranges': 'bytes',
-      'Content-Length': estatisticas.size,
     });
     return transmitirArquivo(res, metodo, arquivoFinal);
   });
