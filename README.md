@@ -13,7 +13,7 @@ Dos 21 projetos do [catálogo](https://site-portfolio-pied-iota.vercel.app/portf
 | Estudo de caso | O que fiz |
 | --- | --- |
 | [Revitaliza Recife](https://site-portfolio-pied-iota.vercel.app/portfolio.html?projeto=revitaliza-recife) | Em C, carreguei as 24 casas do tabuleiro em uma lista circular e implementei as cartas de ação. |
-| [HEALTH-SEC](https://site-portfolio-pied-iota.vercel.app/portfolio.html?projeto=health-sec) | Escrevi 14 consultas SQL e implementei em Java o cadastro de lotes e profissionais para a sala de vacina de uma UBS. |
+| [HEALTH-SEC](https://site-portfolio-pied-iota.vercel.app/portfolio.html?projeto=health-sec) | Escrevi 4 consultas SQL (11 a 14) e implementei em Java o cadastro de lotes e profissionais para a sala de vacina de uma UBS. |
 | [SENSE · SEBRAE-PE](https://site-portfolio-pied-iota.vercel.app/portfolio.html?projeto=sense-sebrae-pe) | Conectei o portal simulado à API de telemetria e usei a pontuação de saúde do cliente para definir a prioridade na fila de atendimento. |
 | [CESAR 30 anos](https://site-portfolio-pied-iota.vercel.app/portfolio.html?projeto=cesar-30-anos) | Programei mecânicas em C# e animei elementos gráficos na Unity com a equipe da FORJA. |
 

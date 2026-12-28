@@ -36,7 +36,7 @@ export const PROJETOS = [
     repo: 'https://github.com/CauaParente05/HEALTH-SEC',
     data: '2026-11',
     destaque: true,
-    resumoDestaque: 'Escrevi 14 consultas SQL e implementei o cadastro de lotes e profissionais em Java.',
+    resumoDestaque: 'Escrevi 4 consultas SQL (11 a 14) e implementei o cadastro de lotes e profissionais em Java.',
     estudoDeCaso: ESTUDOS_CASO['health-sec'],
   },
   {
